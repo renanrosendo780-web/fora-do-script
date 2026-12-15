@@ -287,7 +287,40 @@ body.fd-on{overflow:hidden}
 .fd-shop .fd-scene-note{color:#f1ece1;border-left-color:#b4bea7;text-shadow:0 2px 9px #1a241e}
 .fd-shop .fd-scene-note small{color:#e6e7d8}
 .fd-shop .fd-scene-note strong{font-size:clamp(22px,3.1vw,38px)}
-</style></head>
+</style><style>
+/* Edição 01 · papel e tinta */
+.fd-shop[data-flight] .fd-art{animation-duration:4.3s}
+.fd-shop[data-flight] .fd-shelves{animation-duration:3.28s}
+.fd-display:not([hidden]) .fd-book{animation:fd-book-reveal 1.55s cubic-bezier(.16,1,.3,1) both}
+@keyframes fd-book-reveal{from{opacity:0;scale:.86;filter:brightness(.62)}to{opacity:1;scale:1;filter:brightness(1)}}
+.fd-pages:not([hidden]) .fd-paper{animation:fd-paper-reveal .55s ease-out both}
+@keyframes fd-paper-reveal{from{opacity:.15;translate:0 12px}to{opacity:1;translate:0 0}}
+.fd-paper{width:min(91vw,960px);height:min(70svh,580px);--hq-ink:#171513;--hq-paper:#f3edda;--hq-color:#f5d66f;background:var(--hq-paper)}
+.fd-paper .fd-col{display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);overflow:auto;padding:clamp(12px,2.3vw,24px);background:radial-gradient(#78613b30 .55px,transparent .75px) 0 0/5px 5px,var(--hq-paper);color:var(--hq-ink)}
+.fd-paper .fd-col small{margin:0;color:var(--hq-ink);font:850 10px/1.25 ui-monospace,monospace;letter-spacing:.14em}
+.fd-paper .fd-col h2{font:900 italic clamp(26px,4.6vw,59px)/.92 Impact,"Arial Black",Arial,sans-serif;letter-spacing:-.045em;margin:0;color:var(--hq-ink);text-wrap:balance}
+.fd-paper .fd-hq-panel{position:relative;margin:0;min-height:102px;flex:1;isolation:isolate;border:2px solid var(--hq-ink);background:#211e1b;overflow:hidden}
+.fd-paper .fd-hq-panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 43%);position:absolute;inset:0}
+.fd-paper .fd-hq-panel figcaption{position:absolute;z-index:1;right:7px;bottom:8px;max-width:83%;margin:0;padding:6px 9px;border:2px solid var(--hq-ink);box-shadow:2px 2px var(--hq-ink);background:var(--hq-paper);font:750 clamp(12px,1.5vw,18px)/1.18 Arial,sans-serif;color:var(--hq-ink)}
+.fd-paper .fd-hq-panel .fd-bubble{right:auto;left:7px;border-radius:10px 11px 11px 2px}
+.fd-paper .fd-col .fd-mini{background:var(--hq-color);border:1px solid var(--hq-ink);color:var(--hq-ink);max-width:none;align-self:flex-start;margin:0;padding:4px 7px;font:850 clamp(10px,1.25vw,13px)/1.2 ui-monospace,monospace}
+.fd-paper #fd-right .fd-hq-panel{min-height:135px}
+.fd-paper .fd-hq-mark{position:absolute;z-index:2;right:10px;top:10px;max-width:54%;padding:4px 8px;background:var(--hq-color);color:var(--hq-ink);border:2px solid var(--hq-ink);box-shadow:2px 2px var(--hq-ink);font:900 italic clamp(13px,2.2vw,30px)/1 Impact,"Arial Black",sans-serif;letter-spacing:.025em;rotate:-6deg}
+@media(max-width:600px){
+.fd-paper{grid-template-columns:1fr;grid-template-rows:minmax(0,1.65fr) minmax(0,1fr);height:min(69svh,535px);width:90vw}
+.fd-paper::before{display:none}
+.fd-paper .fd-leaf{left:0;width:100%;transform-origin:left}
+.fd-paper .fd-col{padding:9px 11px;gap:5px}
+.fd-paper #fd-right{padding-top:0}
+.fd-paper #fd-right .fd-hq-panel{min-height:82px}
+.fd-paper .fd-col h2{font-size:clamp(23px,7vw,36px);line-height:.94}
+.fd-paper .fd-hq-panel{min-height:80px}
+.fd-paper .fd-hq-panel figcaption{font-size:12px;padding:4px 6px;right:5px;bottom:5px;max-width:90%}
+.fd-paper .fd-hq-panel .fd-bubble{left:5px;right:auto}
+.fd-paper .fd-hq-mark{font-size:13px;right:7px;top:6px}
+}
+@media(max-height:550px) and (max-width:600px){.fd-paper{height:64svh}.fd-paper .fd-hq-panel{min-height:70px}.fd-paper #fd-right .fd-hq-panel{min-height:70px}}
+</style><link rel="preload" as="image" href="renan-hq-01.webp"><link rel="preload" as="image" href="renan-hq-02.webp"></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 <div class="wrap" id="topo">
@@ -471,20 +504,22 @@ body.fd-on{overflow:hidden}
  const enter=$('fd-enter'), shortcut=$('fd-open-shortcut'), open=$('fd-open'), controls=$('fd-controls'), next=$('fd-next'), prev=$('fd-prev'), paper=$('fd-paper'), book=$('fd-book'), eye=$('fd-eye'), end=$('fd-projects'), skip=$('fd-skip'), caption=$('fd-caption');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const pages=[
- {label:'01 / Quem sou',title:'Quem tá por trás do código?',body:'Sou Renan Rosendo, desenvolvedor de Brasília.',tag:'Desenvolvimento web · IA aplicada · automação',glyph:'〈 / 〉'},
- {label:'02 / Meu processo',title:'Como eu trabalho',body:'Começo pelo problema. Faço um protótipo, testo o que funciona e ajusto o que precisa.',tag:'Ideia → protótipo → teste',glyph:'01 → 02'},
- {label:'03 / A seguir',title:'Projetos em Ação',body:'Vire a página para ver na prática.',tag:'Próximo capítulo',glyph:'↗'}
+ {label:'01 / Origem',title:'Quem tá por trás do código?',body:'Sou Renan Rosendo, desenvolvedor de Brasília.',tag:'Web · IA aplicada · automação',name:'A cidade',img1:'renan-hq-01.webp',img2:'renan-hq-02.webp',alt1:'Renan com cabelo cacheado e traje azul e amarelo no alto de um prédio.',alt2:'Renan sobrevoa os telhados num disco metálico.',bubble:'É daqui que eu tiro minhas ideias.',mark:'BRASÍLIA',focus:'50% 38%'},
+ {label:'02 / Bastidores',title:'Como eu trabalho',body:'Antes do código, eu tento entender o problema.',tag:'Ideia → protótipo → teste',name:'No laboratório',img1:'renan-hq-03.webp',img2:'renan-hq-04.webp',alt1:'Renan estuda esboços e fluxos numa mesa de trabalho.',alt2:'Renan testa uma interface feita de luz.',bubble:'Faço um protótipo, testo e ajusto.',mark:'CLIC!',focus:'54% 49%'},
+ {label:'03 / Próximo capítulo',title:'Projetos em ação',body:'É aqui que as ideias saem do papel.',tag:'Vire para ver os projetos',name:'A próxima página',img1:'renan-hq-05.webp',img2:'renan-hq-06.webp',alt1:'Renan se vira para uma passagem iluminada por um raio.',alt2:'Renan lança um raio amarelo.',bubble:'Agora, na prática.',mark:'ZAP!',focus:'51% 45%'}
  ];
  $('fd-cover').src=document.querySelector('.cover-painting').src;
  let scene='off', page=0, turn=false, timer=0, xrot=6,yrot=-19, drag=null, touchBase=null;
  function stop(){clearTimeout(timer);timer=0;}
  function renderPage(){
    let p=pages[page];
-   $('fd-left').innerHTML='<small>'+p.label+'</small><h2>'+p.title+'</h2><p>'+p.body+'</p><p class="fd-mini">'+p.tag+'</p>';
-   $('fd-right').innerHTML='<div class="fd-graphic" aria-hidden="true"><span>'+p.glyph+'</span></div>';
+   let panel=(img,alt,body,bubble=false)=>'<figure class="fd-hq-panel"><img src="'+img+'" alt="'+alt+'" width="740" height="320" decoding="async" style="--focus:'+p.focus+'"><figcaption'+(bubble?' class="fd-bubble"':'')+'>'+body+'</figcaption>'+(bubble?'<span class="fd-hq-mark" aria-hidden="true">'+p.mark+'</span>':'')+'</figure>';
+   $('fd-left').innerHTML='<small>'+p.label+'</small><h2>'+p.title+'</h2>'+panel(p.img1,p.alt1,p.body)+'<p class="fd-mini">'+p.tag+'</p>';
+   $('fd-right').innerHTML=panel(p.img2,p.alt2,p.bubble,true);
    [...$('fd-dots').children].forEach((d,i)=>i===page?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));
    prev.disabled=page===0; next.textContent=page===2?'Entrar nos projetos →':'Virar página →';
    caption.textContent='Folha '+(page+1)+' de 3 · Arraste ou use as setas';
+   if(page+1<pages.length){for(const url of [pages[page+1].img1,pages[page+1].img2]){const preload=new Image();preload.src=url;}}
  }
  function draw(n, focus=true){
   stop();scene=n;app.dataset.scene=n;
@@ -498,7 +533,7 @@ body.fd-on{overflow:hidden}
  function launch(){
   if(scene!=='shop'||enter.disabled)return;
   enter.disabled=true;panels.shop.dataset.flight='';caption.textContent='A porta abre. A câmera entra pela galeria.';
-  timer=setTimeout(()=>draw('book'),reduced.matches?1:3450);
+  timer=setTimeout(()=>draw('book'),reduced.matches?1:4380);
  }
  function offer(focus=true){if(scene==='book'){open.hidden=false;if(focus)open.focus();}}
  function exit(){
