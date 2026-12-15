@@ -812,7 +812,7 @@ function lowerLid(cx,cy,ww,hh,x){
  const cubic=(u,a,b,c,d)=>{const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d;};
  let lo=0,hi=1;
  for(let i=0;i<12;i++){
-  const mid=(lo+hi)*.5,px=cubic(mid,cx-ww,cx-.4*ww,cx+.51*ww,cx+ww);
+  const mid=(lo+hi)*.5,px=cubic(mid,cx-ww,cx-.38*ww,cx+.51*ww,cx+ww);
   if(px<x)lo=mid;else hi=mid;
  }
  return cubic((lo+hi)*.5,cy+7,cy+hh*1.19,cy+hh*.87,cy-4);
@@ -877,9 +877,23 @@ function redReveal(t){
  return E(.72,1.36,t)*(1-E(1.43,2.11,t))*.94;
 }
 /* DIRECT GAZE END */
-function eye(t){const astate=eyeState(t),{opening,spin,tear}=astate;let cy=H*.475,cx=W*.5,ww=W*.463,hh=ww*.36*opening*m(1,.49,squint)+.3,r=ww*.423,lx=look[0],ly=look[1];
+/* BLINK START */
+function blinkAt(t){
+ const ramp=(x)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ const f=u=>u<0||u>.32?0:ramp(u/.11)*(1-ramp((u-.17)/.15));
+ if(t<3)return f(t-1.80);
+ if(t<7.8)return f(t-4.36);
+ const k=Math.floor((t-7.8)/13.8),a=t-7.8-k*13.8;
+ return Math.max(f(a-.035),f(a-(k%2===0?4.24:4.93)),f(a-9.12));
+}
+function upperLidControls(w,h,b){
+ const f=(x,y)=>x+(y-x)*b*.995;
+ return [w*f(-.65,-.38),h*f(-.87,1.19),w*f(.44,.51),h*f(-1.34,.87)];
+}
+/* BLINK END */
+function eye(t){const astate=eyeState(t),{opening,spin,tear}=astate;let cy=H*.475,cx=W*.5,ww=W*.463,hh=ww*.36*opening*m(1,.49,squint)+.3,r=ww*.423,lx=look[0],ly=look[1],blink=blinkAt(t),upper=upperLidControls(ww,hh,blink);
 g.clearRect(0,0,W,H);
-g.save();g.translate(cx,cy);g.beginPath();g.moveTo(-ww,7);g.bezierCurveTo(-ww*.65,-hh*.87,ww*.44,-hh*1.34,ww,-4);g.bezierCurveTo(ww*.51,hh*.87,-ww*.38,hh*1.19,-ww,7);g.closePath();g.clip();
+g.save();g.translate(cx,cy);g.beginPath();g.moveTo(-ww,7);g.bezierCurveTo(...upper,ww,-4);g.bezierCurveTo(ww*.51,hh*.87,-ww*.38,hh*1.19,-ww,7);g.closePath();g.clip();
 let sc=g.createRadialGradient(-ww*.18,-hh*.3,2,0,7,ww*1.12);sc.addColorStop(0,'#f4e4d5');sc.addColorStop(.60,'#c7adb3');sc.addColorStop(1,'#4f252c');g.fillStyle=sc;g.fillRect(-ww,-hh*1.5,ww*2,hh*3);
 for(let i=0;i<17;i++){let sign=i%2?-1:1,s=(rnd(i+77)-.5)*hh;line([[sign*ww,s], [sign*ww*.85,s*.87-3],[sign*ww*.72,s*.46+6]],'#62333e50',.8)}
 /* Iris wraps on a 3D spherical cap; gaze rotates its normal, not an image sticker. */
@@ -913,8 +927,10 @@ g.globalAlpha=(ease(2.17,2.38,t)-ease(2.52,2.95,t))*.57;
 line(projectedRing(m(.51,1.16,ease(2.24,2.89,t))),'#ff677e',3);g.globalAlpha=1;
 g.beginPath();let pc=cappt(0,0);g.ellipse(pc[0],pc[1],r*.22,r*.22,0,0,2*PI);g.fillStyle='#09070e';g.fill();g.beginPath();g.ellipse(pc[0]-r*.267,pc[1]-r*.34,r*.173,r*.078,-.36,0,2*PI);const spot=g.createRadialGradient(pc[0]-r*.29,pc[1]-r*.35,1,pc[0]-r*.267,pc[1]-r*.34,r*.16);
 spot.addColorStop(0,'#fff8f0df');spot.addColorStop(.55,'#ffdacda2');spot.addColorStop(1,'#ffd9d21c');g.fillStyle=spot;g.fill();g.restore();
-function lid(lo,w,color){let sign=lo?1:-1;g.beginPath();g.moveTo(cx-ww,cy+7);if(lo)g.bezierCurveTo(cx-ww*.4,cy+hh*1.19,cx+ww*.51,cy+hh*.87,cx+ww,cy-4);else g.bezierCurveTo(cx-ww*.65,cy-hh*.87,cx+ww*.44,cy-hh*1.34,cx+ww,cy-4);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
-lid(false,8,'#04030a');lid(true,4,'#1b0911');if(opening>.1){line([[cx-ww*.80,cy-hh*.75],[cx-ww*.46,cy-hh*1.20],[cx+ww*.18,cy-hh*1.37],[cx+ww*.70,cy-hh*.92]],'#09040b',4);}
+function lid(lo,w,color){let sign=lo?1:-1;g.beginPath();g.moveTo(cx-ww,cy+7);if(lo)g.bezierCurveTo(cx-ww*.38,cy+hh*1.19,cx+ww*.51,cy+hh*.87,cx+ww,cy-4);else g.bezierCurveTo(cx+upper[0],cy+upper[1],cx+upper[2],cy+upper[3],cx+ww,cy-4);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+lid(false,8+blink*2,'#04030a');lid(true,4,'#1b0911');
+if(blink>.35){g.globalAlpha=.40*blink;g.beginPath();g.moveTo(cx-ww*.82,cy+hh*.27);g.quadraticCurveTo(cx,cy+hh*.64,cx+ww*.83,cy+hh*.2);g.strokeStyle='#684754';g.lineWidth=2.3;g.stroke();g.globalAlpha=1;}
+if(opening>.1){line([[cx-ww*.80,cy-hh*.75],[cx-ww*.46,cy-hh*1.20],[cx+ww*.18,cy-hh*1.37],[cx+ww*.70,cy-hh*.92]],'#09040b',4);}
 drawBlood(t,cx,cy,ww,hh);
 }
 const burnStage=document.getElementById('fd-burn-stage'),cut=document.getElementById('fd-burn-clip-shape'),
@@ -964,12 +980,12 @@ function render(now){
  lastFrame=now;
  look=look.map((v,i)=>stepGaze(v,aim[i],dt,contact!==null));
  squint=stepGaze(squint,near?1:0,dt,false);
- scene.style?.setProperty('--fd-red',redReveal(secs));paintBurn(secs); eye(secs);shell.dataset.frame='original';shell.dataset.phase=eyeState(secs).phase;shell.dataset.blood=bloodState(secs).phase;
+ scene.style?.setProperty('--fd-red',redReveal(secs));paintBurn(secs); eye(secs);shell.dataset.frame='original';shell.dataset.phase=eyeState(secs).phase;shell.dataset.blood=bloodState(secs).phase;const lidAmount=blinkAt(secs);shell.dataset.lid=lidAmount>.88?'closed':lidAmount>.02?'moving':'open';
  queue();
 }
 function reset(){
  cancelAnimationFrame(frame);frame=0;start=null;lastFrame=null;contact=null;releasedAt=-Infinity;look=[0,0];aim=[0,0];near=false;squint=0;
- delete shell.dataset.render;delete shell.dataset.frame;delete shell.dataset.phase;delete shell.dataset.blood;
+ delete shell.dataset.render;delete shell.dataset.frame;delete shell.dataset.phase;delete shell.dataset.blood;delete shell.dataset.lid;
  if(!scene.hidden&&!reduced.matches){shell.dataset.render='original-preview';queue();}
 }
 function point(e){
