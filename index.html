@@ -632,6 +632,32 @@ body:not(.fd-on){background:#100b10}
 }
 @media(max-width:360px){.kam-hero.ak-hero{min-height:727px}.kam-visual{height:396px}}
 @media(prefers-reduced-motion:reduce){.kam-visual *, .kam-visual *::before, .kam-visual *::after{animation:none!important;transition:none!important}.kam-visual[data-kam-play] .kam-card{pointer-events:auto}.kam-replay{display:none!important}}
+/* Visual beats: emerge, hold, warp from the mask, then release each dossier. */
+.kam-refraction,.kam-eye-ant,.kam-hand-gate{position:absolute;pointer-events:none;transform:translate(-50%,-50%);transform-origin:center}
+.kam-refraction{left:var(--eye-x,62%);top:var(--eye-y,22%);width:var(--refine-diameter,118px);height:var(--refine-diameter,118px);z-index:3;opacity:var(--eye-warp,0)}
+.kam-eye-ant{left:var(--eye-x,62%);top:var(--eye-y,22%);width:clamp(80px,32%,230px);height:auto;overflow:visible;z-index:4;opacity:0}
+.kam-eye-ant path{fill:none;stroke:#dfb8d6;stroke-width:2;opacity:.68;stroke-linecap:round}
+.kam-eye-ant path:nth-child(2){stroke:#c472a5;opacity:.72;stroke-width:3}
+.kam-eye-ant path:nth-child(3){stroke:#7a4f98;opacity:.75;stroke-width:2.4}
+.kam-eye-ant .kam-eye-core{fill:#ffc1a4;stroke:#f83e54;stroke-width:1.4}
+.kam-hand-gate{left:var(--hand-x,45%);top:var(--hand-y,62%);width:clamp(91px,29%,197px);aspect-ratio:1.15;opacity:0;border-radius:50%;background:radial-gradient(ellipse at center,#07050d 9%,#1c1025 31%,#322043df 40%,#8b5e9d55 49%,transparent 68%);z-index:4}
+.kam-hand-gate::after{content:"";position:absolute;inset:11%;border:.8px solid transparent;border-top-color:#df9dbb;border-right-color:#a86cb2;border-radius:50%;filter:blur(.33px);transform:rotate(-30deg)}
+.kam-visual[data-kam-play]{--cue-emerge:.60s;--cue-eye:2.65s;--cue-gate:3.25s;--cue-file-1:3.82s;--cue-file-2:4.29s}
+.kam-visual[data-kam-play] .kam-iris{animation:kam-open 5.42s cubic-bezier(.2,.63,.38,1) both}
+.kam-visual[data-kam-play] .kam-spin{animation:kam-turn 5.42s cubic-bezier(.22,.55,.36,1) both}
+.kam-visual[data-kam-play] .kam-obito{animation:kam-step 1.60s var(--cue-emerge) cubic-bezier(.19,.5,.25,1) both}
+.kam-visual[data-kam-play] .kam-portal-front{animation:kam-ripple 1.09s 1.04s ease-out both}
+.kam-visual[data-kam-play] .kam-eye-ant{animation:kam-eye-distort 1.66s var(--cue-eye) cubic-bezier(.15,.52,.31,1) both}
+.kam-visual[data-kam-play] .kam-hand-gate{animation:kam-hand 2.10s var(--cue-gate) cubic-bezier(.18,.61,.42,1) both}
+.kam-visual[data-kam-play] .kam-card--one{animation:kam-dossier .93s var(--cue-file-1) cubic-bezier(.27,.56,.30,1.04) both}
+.kam-visual[data-kam-play] .kam-card--two{animation:kam-dossier .94s var(--cue-file-2) cubic-bezier(.25,.60,.37,1.05) both}
+@keyframes kam-open{0%{opacity:0;transform:translate(-50%,-50%) scale(.035,.025) rotate(-57deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.03,.83) rotate(-14deg)}34%{opacity:1;transform:translate(-50%,-50%) scale(.88,.98) rotate(0)}46%,61%{opacity:.26;transform:translate(-50%,-50%) scale(.78,.88) rotate(5deg)}73%{opacity:.53;transform:translate(-50%,-50%) scale(.94,.9)}100%{opacity:.94;transform:translate(-50%,-50%) scale(1)}}
+@keyframes kam-turn{0%{transform:rotate(-400deg)}40%{transform:rotate(-114deg)}50%{transform:rotate(-66deg)}71%{transform:rotate(27deg)}100%{transform:rotate(24deg)}}
+@keyframes kam-step{0%{opacity:0;transform:translate(-43%,-8%) scale(.12,.29) rotate(-36deg);clip-path:ellipse(7% 12% at 26% 43%)}19%{opacity:.92;transform:translate(-29%,-6%) scale(.52,.74) rotate(-17deg);clip-path:ellipse(30% 59% at 53% 44%)}56%{opacity:1;transform:translate(-6%,-1%) scale(.96,1) rotate(-2.7deg);clip-path:ellipse(65% 81% at 49% 49%)}83%{transform:translate(1%,.2%) scale(1.014,1) rotate(.6deg);clip-path:ellipse(85% 85% at 50% 50%)}100%{opacity:1;transform:none;clip-path:ellipse(85% 85% at 50% 50%)}}
+@keyframes kam-eye-distort{0%{opacity:0;transform:translate(-50%,-50%) rotate(-107deg) scale(.055,.13)}14%{opacity:1;transform:translate(-50%,-50%) rotate(-41deg) scale(.32,.39)}37%{opacity:.96;transform:translate(-50%,-50%) rotate(42deg) scale(.77,.68)}67%{opacity:.65;transform:translate(-50%,-50%) rotate(122deg) scale(1.19,.83)}100%{opacity:0;transform:translate(-50%,-50%) rotate(174deg) scale(1.46,1.1)}}
+@keyframes kam-hand{0%{opacity:0;transform:translate(-50%,-50%) rotate(-61deg) scale(.12)}24%,67%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(48deg) scale(.30)}}
+@keyframes kam-dossier{0%{opacity:0;transform:translate(var(--kam-from-x,52px),var(--kam-from-y,-145px)) rotate(-116deg) scale(.10,.23)}23%{opacity:.96;transform:translate(calc(var(--kam-from-x,52px) * .6 + var(--arc-left)),calc(var(--kam-from-y,-145px) * .66 + var(--arc-top))) rotate(var(--roll)) scale(.67,.85)}66%{opacity:1;transform:translate(2%,6%) rotate(3deg) scale(1.054)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.kam-refraction,.kam-eye-ant,.kam-hand-gate{display:none!important}}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -650,6 +676,14 @@ body:not(.fd-on){background:#100b10}
  <div class="kam-particles" aria-hidden="true"></div>
  <img class="kam-obito" src="obito-kamui-2d.webp" alt="Obito Uchiha com a máscara laranja e o manto da Akatsuki, saindo do Kamui" width="760" height="1140" loading="eager" decoding="async">
  <div class="kam-portal-front" aria-hidden="true"></div>
+ <canvas class="kam-refraction" aria-hidden="true"></canvas>
+ <svg class="kam-eye-ant" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+  <path d="M70 70c1-8 12-10 18-2 11 15-5 33-25 29-25-6-34-36-16-56 20-23 63-28 84 0"/>
+  <path d="M70 70c-5 5-12 2-14-5-4-15 17-23 30-13 17 13 15 41-4 55-22 16-53 9-67-10"/>
+  <path d="M70 70c5 4 3 10-2 13-15 9-32-1-36-18-5-23 11-42 34-46 27-5 52 12 59 36"/>
+  <circle class="kam-eye-core" cx="70" cy="70" r="2.2"/>
+ </svg>
+ <div class="kam-hand-gate" aria-hidden="true"></div>
  <nav class="kam-dock" aria-label="Projetos revelados pelo Kamui">
   <a class="kam-card kam-card--one" href="#projeto-tupa"><small>Missão 01</small><strong>Tupã</strong></a>
   <a class="kam-card kam-card--two" href="#projeto-jarvis"><small>Missão 02</small><strong>JARVIS</strong></a>
@@ -1007,7 +1041,7 @@ body:not(.fd-on){background:#100b10}
  }
  function finishAkatsuki(){
   clearTimeout(akSwitch);clearTimeout(akClear);
-  delete akCurtain.dataset.flight;akCurtain.hidden=true;akFlying=false;
+  delete akCurtain.dataset.flight;akCurtain.hidden=true;akFlying=false;document.dispatchEvent(new Event('akatsuki:ready'));
  }
  reduced.addEventListener('change',()=>{if(akFlying&&reduced.matches){if(scene!=='off')openProjects();finishAkatsuki();}});
 
@@ -1295,45 +1329,95 @@ reduced.addEventListener('change',reset);reset();
 })();
 </script><script>
 (()=>{
- const hero=document.getElementById('ak-hero'), art=document.getElementById('kam-visual'), image=art.querySelector('.kam-obito'), replay=document.getElementById('kam-replay');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let timer=0,frame=0,seen=false;
+ const hero=document.getElementById('ak-hero'),art=document.getElementById('kam-visual'),image=art.querySelector('.kam-obito'),replay=document.getElementById('kam-replay');
+ const cv=art.querySelector('.kam-refraction'),g=cv.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),dock=[...art.querySelectorAll('.kam-card')];
+ /* KAMUI CUES START */
+ const KAM_CUES={emerge:.60,settle:2.20,eye:2.65,gate:3.25,file1:3.82,file2:4.29,done:5.48};
+ const envelope=(a,b,t)=>{const q=Math.max(0,Math.min(1,(t-a)/(b-a)));return q*q*(3-2*q);};
+ const kamWarp=t=>envelope(KAM_CUES.eye,2.98,t)*(1-envelope(3.55,4.34,t));
+ function kamStage(t){
+  return t<KAM_CUES.emerge?'portal':t<KAM_CUES.settle?'emerge':t<KAM_CUES.eye?'settle':t<KAM_CUES.file1?'eye':t<KAM_CUES.file2?'first-file':t<KAM_CUES.done?'second-file':'done';
+ }
+ /* KAMUI CUES END */
+ const set=(key,n)=>art.style.setProperty(key,n);
+ for(const [key,val] of Object.entries({'--cue-emerge':KAM_CUES.emerge,'--cue-eye':KAM_CUES.eye,'--cue-gate':KAM_CUES.gate,'--cue-file-1':KAM_CUES.file1,'--cue-file-2':KAM_CUES.file2}))set(key,val+'s');
+ let frame=0,seen=false,measurements=null,lastPhase='';
  const dust=art.querySelector('.kam-particles');
  for(let i=0;i<24;i++){
-   const x=18+(i*47)%80,y=7+(i*23)%75,s=1+i%4;
-   const node=document.createElement('i');
-   node.style.cssText='--px:'+x+'%;--py:'+y+'%;--sz:'+s+'px;--dx:'+(48-x)*2+'px;--dy:'+(40-y)*3+'px;--lag:'+(i%8*.07)+'s';
-   dust.append(node);
+  const x=18+(i*47)%80,y=7+(i*23)%75,s=1+i%4,node=document.createElement('i');
+  node.style.cssText='--px:'+x+'%;--py:'+y+'%;--sz:'+s+'px;--dx:'+(48-x)*2+'px;--dy:'+(40-y)*3+'px;--lag:'+(i%8*.07)+'s';
+  dust.append(node);
  }
  function stop(){
-   clearTimeout(timer);cancelAnimationFrame(frame);delete art.dataset.kamPlay;
+  cancelAnimationFrame(frame);frame=0;delete art.dataset.kamPlay;art.dataset.kamStage='done';lastPhase='';set('--eye-warp','0');g?.clearRect(0,0,cv.width,cv.height);
  }
  function measure(){
-   const box=art.querySelector('.kam-iris').getBoundingClientRect(), x=box.left+box.width*.50,y=box.top+box.height*.61;
-   for(const card of art.querySelectorAll('.kam-card')){
-     const r=card.getBoundingClientRect();
-     card.style.setProperty('--kam-from-x',(x-r.left-r.width/2)+'px');
-     card.style.setProperty('--kam-from-y',(y-r.top-r.height/2)+'px');
-   }
+  const stage=art.getBoundingClientRect(),i=image.getBoundingClientRect(),style=getComputedStyle(image),iw=image.naturalWidth,ih=image.naturalHeight;
+  if(!iw||!ih||!i.width||!i.height)return null;
+  const scale=Math.min(i.width/iw,i.height/ih),pos=style.objectPosition.split(' '),part=(v,f)=>v?.endsWith('%')?parseFloat(v)/100:f;
+  const left=i.left-stage.left+(i.width-iw*scale)*part(pos[0],.55),top=i.top-stage.top+(i.height-ih*scale)*part(pos[1],1);
+  const sx=iw*.566,sy=ih*.184,ex=left+sx*scale,ey=top+sy*scale;
+  const hx=left+iw*.153*scale,hy=top+ih*.651*scale;
+  set('--eye-x',ex+'px');set('--eye-y',ey+'px');set('--hand-x',hx+'px');set('--hand-y',hy+'px');
+  const radius=Math.max(34,Math.min(stage.width*.21,91)), dpr=Math.min(devicePixelRatio||1,1.32);
+  set('--refine-diameter',2*radius+'px');cv.width=cv.height=Math.round(2*radius*dpr);
+  for(const card of dock){
+   const r=card.getBoundingClientRect();
+   card.style.setProperty('--kam-from-x',(hx+stage.left-r.left-r.width/2)+'px');
+   card.style.setProperty('--kam-from-y',(hy+stage.top-r.top-r.height/2)+'px');
+  }
+  return {sx,sy,scale,radius,dpr};
+ }
+ function refraction(strength,t){
+  if(!g||!measurements)return;
+  const {sx,sy,scale,radius,dpr}=measurements,c=cv.width/2;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  if(strength<.02)return;
+  g.translate(c,c);
+  const rings=12,front=envelope(KAM_CUES.eye,3.38,t);
+  const rIn=radius*dpr;
+  for(let j=rings;j>0;j--){
+   const r=(j/rings)*rIn,prev=(j-1)/rings*rIn,q=j/rings;
+   const sweep=Math.max(0,1-q*.92)*front;
+   g.save();g.beginPath();g.arc(0,0,r+.4,0,Math.PI*2);
+   if(j>1)g.arc(0,0,prev,0,Math.PI*2);
+   g.clip('evenodd');
+   g.globalAlpha=strength*(1-q*q*.93);
+   g.rotate(sweep*sweep*2.45*strength);
+   const s=scale*dpr;
+   g.drawImage(image,-sx*s,-sy*s,image.naturalWidth*s,image.naturalHeight*s);
+   g.restore();
+  }
  }
  function play(){
-   stop();
-   if(reduced.matches||!image.complete||!image.naturalWidth)return;
-   measure();
-   frame=requestAnimationFrame(()=>{art.dataset.kamPlay='on';timer=setTimeout(stop,3790);});
+  stop();
+  if(reduced.matches||!image.complete||!image.naturalWidth)return;
+  measurements=measure();
+  if(!measurements)return;
+  frame=requestAnimationFrame(begin);
+  function begin(now){art.dataset.kamPlay='on';animation(now,now);}
+ }
+ function animation(now,start){
+  const t=(now-start)/1000;if(t>=KAM_CUES.done){stop();return;}
+  const phase=kamStage(t);
+  if(phase!==lastPhase){art.dataset.kamStage=phase;lastPhase=phase;}
+  const e=kamWarp(t);set('--eye-warp',e.toFixed(4));
+  if(t>=KAM_CUES.eye&&t<4.4)refraction(e,t);
+  frame=requestAnimationFrame(n=>animation(n,start));
  }
  if(typeof IntersectionObserver==='function'){
-   const obs=new IntersectionObserver(entries=>{
-    if(seen||!entries.some(e=>e.isIntersecting&&e.intersectionRatio>.29))return;
-    if(!image.complete)return;
-    seen=true;obs.disconnect();play();
-   },{threshold:[.3,.52]});
-   obs.observe(hero);
-   image.addEventListener('load',()=>{if(seen)return;obs.unobserve(hero);obs.observe(hero);},{once:true});
+  const obs=new IntersectionObserver(entries=>{
+   if(seen||!entries.some(e=>e.isIntersecting&&e.intersectionRatio>.29)||!image.complete||document.querySelector('#ak-transition:not([hidden])'))return;
+   seen=true;obs.disconnect();play();
+  },{threshold:[.3,.52]});
+  obs.observe(hero);
+  document.addEventListener('akatsuki:ready',()=>{if(!seen){obs.unobserve(hero);obs.observe(hero);}});
+  image.addEventListener('load',()=>{if(seen)return;obs.unobserve(hero);obs.observe(hero);},{once:true});
  }
- replay.addEventListener('click',play);
+ replay.addEventListener('click',()=>{hero.scrollIntoView({block:'start',behavior:'instant'});play();});
  art.addEventListener('focusin',e=>{if(e.target.closest('.kam-card'))stop();});
  reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
+ window.addEventListener('resize',()=>{if(art.dataset.kamPlay)stop();},{passive:true});
 })();
 </script></body>
 </html>
