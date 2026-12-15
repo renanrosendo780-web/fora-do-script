@@ -481,7 +481,13 @@ body.fd-on{overflow:hidden}
 .fd-am-splash{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--fd-red,0);background:radial-gradient(ellipse at center,#8d092b57,rgba(24,0,9,.65) 57%,#070104b3 90%);}
 .fd-head-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #fd-sound{min-height:44px;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.fd-am-splash,#fd-sound{display:none!important}}
+/* PUPIL FLARE: foreground light, independent of the paper and the eye mask. */
+.fd-pupil-flare{position:absolute;left:var(--flare-x,50%);top:var(--flare-y,50%);width:0;height:0;z-index:8;pointer-events:none;opacity:var(--pupil-flare,0)}
+.fd-pupil-flare::before,.fd-pupil-flare::after,.fd-pupil-flare svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.fd-pupil-flare::before{content:"";width:min(120vw,1080px);height:clamp(150px,40vw,410px);background:radial-gradient(ellipse at center,#fff3e9 0%,#ffaaa5 3%,#ff2a36ea 8%,#f20d31aa 23%,#f418444a 43%,#f31c4d21 59%,transparent 73%)}
+.fd-pupil-flare::after{content:"";width:120vw;height:clamp(12px,3.8vw,34px);transform:translate(-50%,-50%) scaleX(var(--flare-stretch,.3));background:radial-gradient(ellipse at center,#fff8ee 1%,#ffd8cf 12%,#ff4d61ed 28%,#dc163979 47%,transparent 69%);filter:drop-shadow(0 0 10px #ed003a)}
+.fd-pupil-flare svg{width:clamp(70px,24vw,200px);height:auto;overflow:visible;transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(0 0 5px #fff4db) drop-shadow(0 0 15px #ff3256)}
+@media(prefers-reduced-motion:reduce){.fd-pupil-flare,.fd-am-splash,#fd-sound{display:none!important}}
 #fd-burn-rim{filter:drop-shadow(0 0 5px #1d101f)}
 #fd-burn-flames{filter:drop-shadow(0 0 2px #69536380) drop-shadow(2px -4px 6px #010103)}
 #fd-burn-flecks{filter:none}
@@ -652,6 +658,7 @@ body.fd-on{overflow:hidden}
  <audio id="fd-am-audio" src="amaterasu-cena.m4a" preload="none" aria-hidden="true"></audio>
  <div id="fd-fire" class="fd-scene fd-fire" hidden>
   <div class="fd-am-splash" aria-hidden="true"></div>
+  <div class="fd-pupil-flare" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><path fill="#fff1e6" d="M60 7Q63 53 71 56L118 60L71 64Q63 67 60 113Q57 67 49 64L2 60L49 56Q57 53 60 7Z"/></svg></div>
   <div class="fd-burn-stage" id="fd-burn-stage" aria-hidden="true">
    <svg class="fd-burn-defs" width="0" height="0" aria-hidden="true"><defs><clipPath id="fd-burn-clip" clipPathUnits="objectBoundingBox"><path id="fd-burn-clip-shape" d="M0 0H1V1H0Z"/></clipPath></defs></svg>
    <div class="fd-fire-spread" id="fd-fire-spread"></div>
@@ -926,6 +933,21 @@ function redReveal(t){
  return E(.96,1.30,t)*(1-E(1.39,2.16,t))*.98;
 }
 /* DIRECT GAZE END */
+/* PUPIL FLARE TIMING START */
+function pupilFlareAt(t,opening,blink){
+ return ease(1.40,1.65,t)*(1-ease(1.72,2.32,t))*ease(.48,.84,opening)*(1-blink*.68);
+}
+function paintPupilFlare(t){
+ const state=eyeState(t), glow=pupilFlareAt(t,state.opening,blinkAt(t));
+ scene.style.setProperty('--pupil-flare',glow.toFixed(4));
+ if(glow<=.001)return;
+ const box=cv.getBoundingClientRect(), stage=scene.getBoundingClientRect();
+ const [dx,dy]=projectEye(look[0],look[1],W*.463);
+ scene.style.setProperty('--flare-x',(box.left-stage.left+box.width*(.50+dx/W)).toFixed(2)+'px');
+ scene.style.setProperty('--flare-y',(box.top-stage.top+box.height*(.475+dy/H)).toFixed(2)+'px');
+ scene.style.setProperty('--flare-stretch',(.26+.74*ease(1.40,1.69,t)).toFixed(3));
+}
+/* PUPIL FLARE TIMING END */
 /* BLINK START */
 function blinkAt(t){
  const ramp=(x)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -1029,12 +1051,12 @@ function render(now){
  lastFrame=now;
  look=look.map((v,i)=>stepGaze(v,aim[i],dt,contact!==null));
  squint=stepGaze(squint,near?1:0,dt,false);
- scene.style?.setProperty('--fd-red',redReveal(secs));paintBurn(secs); eye(secs);shell.dataset.frame='original';shell.dataset.phase=eyeState(secs).phase;shell.dataset.blood=bloodState(secs).phase;const lidAmount=blinkAt(secs);shell.dataset.lid=lidAmount>.88?'closed':lidAmount>.02?'moving':'open';
+ scene.style?.setProperty('--fd-red',redReveal(secs));paintBurn(secs); eye(secs);paintPupilFlare(secs);shell.dataset.frame='original';shell.dataset.phase=eyeState(secs).phase;shell.dataset.blood=bloodState(secs).phase;const lidAmount=blinkAt(secs);shell.dataset.lid=lidAmount>.88?'closed':lidAmount>.02?'moving':'open';
  queue();
 }
 function reset(){
  cancelAnimationFrame(frame);frame=0;start=null;lastFrame=null;contact=null;releasedAt=-Infinity;look=[0,0];aim=[0,0];near=false;squint=0;
- delete shell.dataset.render;delete shell.dataset.frame;delete shell.dataset.phase;delete shell.dataset.blood;delete shell.dataset.lid;
+ scene.style.setProperty('--pupil-flare','0');delete shell.dataset.render;delete shell.dataset.frame;delete shell.dataset.phase;delete shell.dataset.blood;delete shell.dataset.lid;
  if(!scene.hidden&&!reduced.matches){shell.dataset.render='original-preview';queue();}
 }
 function point(e){
