@@ -658,6 +658,12 @@ body:not(.fd-on){background:#100b10}
 @keyframes kam-hand{0%{opacity:0;transform:translate(-50%,-50%) rotate(-61deg) scale(.12)}24%,67%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(48deg) scale(.30)}}
 @keyframes kam-dossier{0%{opacity:0;transform:translate(var(--kam-from-x,52px),var(--kam-from-y,-145px)) rotate(-116deg) scale(.10,.23)}23%{opacity:.96;transform:translate(calc(var(--kam-from-x,52px) * .6 + var(--arc-left)),calc(var(--kam-from-y,-145px) * .66 + var(--arc-top))) rotate(var(--roll)) scale(.67,.85)}66%{opacity:1;transform:translate(2%,6%) rotate(3deg) scale(1.054)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.kam-refraction,.kam-eye-ant,.kam-hand-gate{display:none!important}}
+.kam-body.kam-obito{position:absolute}
+.kam-body .kam-source,.kam-body .kam-rig-surface,.kam-body .kam-rig-soft{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;object-position:inherit}
+.kam-body .kam-rig-surface,.kam-body .kam-rig-soft{opacity:0;pointer-events:none}
+.kam-body[data-rig="on"] .kam-rig-surface{opacity:1}
+.kam-body[data-rig="soft"] .kam-rig-soft{opacity:1}
+.kam-body[data-rig] .kam-source{opacity:0}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -674,7 +680,7 @@ body:not(.fd-on){background:#100b10}
  </defs><circle cx="250" cy="250" r="249" fill="url(#kam-hole)"/>
  <g class="kam-spin"><path d="M263.0 250.0 L265.6 257.1 L266.3 263.6 L265.4 270.1 L262.8 276.5 L258.7 282.4 L253.3 287.5 L246.7 291.6 L239.2 294.6 L230.9 296.2 L222.2 296.5 L213.3 295.2 L204.4 292.5 L195.8 288.4 L187.6 282.9 L180.1 276.1 L173.4 268.2 L167.6 259.2 L163.0 249.4 L159.6 238.8 L157.4 227.6 L156.6 216.1 L157.2 204.3 L159.1 192.5 L162.4 180.8 L167.0 169.3 L172.9 158.2 L180.0 147.6 L188.2 137.8 L197.5 128.6 L207.8 120.4 L218.9 113.0 L230.8 106.7 L243.3 101.5 L256.4 97.4 L269.9 94.4 L283.7 92.6 L297.7 91.9 L311.8 92.5 L326.0 94.2 L340.0 97.1 L353.8 101.1 L367.4 106.2 L380.6 112.3 L393.4 119.5 L405.7 127.7 L417.4 136.8 L428.5 146.8 L438.9 157.6 L448.6 169.1 L457.5 181.4 L465.6 194.2 L472.8 207.6 L479.1 221.4 L484.5 235.2 L484.5 235.2 L478.0 213.5 L469.6 193.3 L459.4 174.3 L447.7 156.8 L434.6 140.8 L420.2 126.4 L404.7 113.7 L388.4 102.7 L371.4 93.6 L354.0 86.3 L336.2 80.9 L318.3 77.4 L300.6 75.6 L283.1 75.7 L266.0 77.4 L249.6 80.8 L233.9 85.7 L219.2 92.0 L205.4 99.6 L192.8 108.3 L181.4 118.1 L171.3 128.7 L162.6 140.1 L155.3 152.0 L149.4 164.2 L144.9 176.8 L141.8 189.4 L140.2 201.9 L139.9 214.2 L140.9 226.1 L143.2 237.6 L146.6 248.4 L151.0 258.6 L156.5 267.9 L162.7 276.2 L169.7 283.6 L177.3 289.9 L185.4 295.1 L193.8 299.2 L202.4 302.1 L211.0 303.8 L219.5 304.3 L227.7 303.8 L235.5 302.1 L242.7 299.5 L249.3 295.9 L255.0 291.5 L259.7 286.4 L263.4 280.8 L265.9 274.8 L267.2 268.6 L267.2 262.5 L265.8 256.6 L263.0 250.0Z" fill="url(#kam-blade)" opacity="0.9"/><path d="M254.0 262.4 L248.0 267.0 L242.0 269.7 L235.5 270.7 L228.6 270.2 L221.7 268.0 L215.1 264.3 L209.2 259.1 L204.2 252.7 L200.2 245.2 L197.5 236.9 L196.1 227.9 L196.2 218.5 L197.7 209.0 L200.7 199.5 L205.1 190.3 L210.9 181.6 L218.0 173.5 L226.3 166.3 L235.6 160.0 L245.7 154.9 L256.7 150.9 L268.2 148.2 L280.2 146.8 L292.4 146.7 L304.7 148.0 L317.0 150.6 L329.1 154.5 L340.9 159.7 L352.2 166.1 L363.0 173.7 L373.0 182.3 L382.4 191.9 L390.8 202.4 L398.4 213.7 L405.0 225.7 L410.6 238.3 L415.1 251.4 L418.6 265.0 L420.9 278.8 L422.2 292.9 L422.4 307.0 L421.4 321.3 L419.5 335.4 L416.4 349.5 L412.3 363.4 L407.3 376.9 L401.2 390.2 L394.3 403.0 L386.4 415.4 L377.8 427.3 L368.3 438.6 L358.2 449.3 L347.4 459.3 L336.5 468.5 L336.5 468.5 L355.7 455.3 L372.7 440.7 L387.9 424.8 L401.2 407.8 L412.5 390.0 L421.8 371.4 L429.0 352.3 L434.3 333.0 L437.5 313.7 L438.7 294.5 L438.0 275.6 L435.5 257.3 L431.3 239.7 L425.4 223.0 L418.0 207.3 L409.2 192.7 L399.3 179.5 L388.3 167.6 L376.4 157.1 L363.8 148.1 L350.7 140.6 L337.2 134.7 L323.5 130.3 L309.8 127.5 L296.2 126.1 L282.9 126.2 L270.0 127.6 L257.6 130.4 L246.0 134.3 L235.1 139.3 L225.2 145.3 L216.2 152.2 L208.3 159.9 L201.4 168.1 L195.8 176.8 L191.3 185.8 L187.9 195.1 L185.8 204.3 L184.9 213.5 L185.0 222.5 L186.3 231.1 L188.6 239.2 L191.9 246.6 L196.0 253.4 L200.9 259.3 L206.4 264.2 L212.4 268.1 L218.7 270.9 L225.1 272.5 L231.6 273.0 L237.8 272.2 L243.5 270.2 L248.7 267.1 L254.0 262.4Z" fill="url(#kam-blade)" opacity="0.845"/><path d="M239.5 257.6 L233.2 253.3 L228.8 248.4 L225.8 242.4 L224.3 235.6 L224.4 228.3 L226.0 220.9 L229.3 213.7 L234.0 207.0 L240.1 201.0 L247.3 196.0 L255.6 192.1 L264.7 189.4 L274.4 188.2 L284.4 188.4 L294.6 190.1 L304.6 193.3 L314.4 197.8 L323.7 203.8 L332.4 211.0 L340.2 219.5 L347.1 228.9 L352.9 239.3 L357.6 250.5 L361.0 262.2 L363.2 274.5 L364.0 287.0 L363.6 299.7 L361.8 312.5 L358.8 325.1 L354.6 337.5 L349.1 349.5 L342.5 361.1 L334.8 372.1 L326.1 382.5 L316.5 392.1 L306.1 400.9 L295.0 408.9 L283.1 415.9 L270.7 422.1 L257.8 427.3 L244.5 431.5 L230.9 434.7 L217.0 436.9 L203.0 438.1 L188.8 438.3 L174.7 437.6 L160.6 435.8 L146.6 433.2 L132.8 429.6 L119.2 425.1 L106.0 419.8 L93.1 413.7 L80.6 406.9 L68.9 399.8 L68.9 399.8 L87.9 414.4 L107.4 426.4 L127.7 436.1 L148.4 443.5 L169.3 448.7 L190.3 451.7 L211.0 452.5 L231.4 451.2 L251.1 448.0 L269.9 442.9 L287.8 436.0 L304.5 427.5 L320.0 417.5 L334.0 406.3 L346.5 394.0 L357.4 380.7 L366.7 366.8 L374.3 352.3 L380.3 337.4 L384.5 322.4 L387.1 307.5 L388.1 292.7 L387.6 278.2 L385.6 264.3 L382.2 251.0 L377.6 238.5 L371.8 226.9 L365.0 216.3 L357.4 206.7 L348.9 198.2 L339.9 191.0 L330.4 184.9 L320.6 180.1 L310.5 176.5 L300.5 174.2 L290.5 173.0 L280.8 173.0 L271.4 174.2 L262.5 176.4 L254.3 179.6 L246.7 183.6 L239.9 188.5 L234.0 194.0 L229.1 200.1 L225.2 206.6 L222.4 213.4 L220.7 220.2 L220.1 227.1 L220.7 233.7 L222.4 239.8 L225.1 245.4 L228.8 250.2 L233.4 254.0 L239.5 257.6Z" fill="url(#kam-blade)" opacity="0.79"/><path d="M239.5 242.4 L241.7 235.0 L245.1 229.4 L249.9 224.7 L256.0 221.2 L263.0 219.1 L270.6 218.5 L278.5 219.5 L286.4 222.1 L294.0 226.2 L301.0 231.8 L307.1 238.7 L312.2 246.7 L316.2 255.7 L318.8 265.5 L320.1 275.8 L319.8 286.4 L318.1 297.2 L315.0 307.9 L310.4 318.2 L304.4 328.1 L297.2 337.4 L288.8 345.9 L279.3 353.5 L268.9 360.1 L257.7 365.5 L245.9 369.8 L233.5 372.9 L220.8 374.7 L207.8 375.3 L194.8 374.6 L181.7 372.7 L168.8 369.6 L156.2 365.3 L143.9 360.0 L132.1 353.5 L120.8 346.1 L110.1 337.7 L100.1 328.5 L90.8 318.5 L82.2 307.8 L74.5 296.5 L67.6 284.6 L61.5 272.3 L56.3 259.5 L52.0 246.3 L48.6 232.9 L46.1 219.3 L44.4 205.6 L43.6 191.7 L43.7 177.8 L44.6 164.0 L46.3 150.3 L48.7 136.9 L51.6 124.1 L51.6 124.1 L43.3 147.1 L37.8 170.0 L34.8 192.7 L34.2 215.1 L35.9 237.1 L39.8 258.3 L45.8 278.6 L53.6 297.8 L63.2 315.7 L74.4 332.1 L86.9 347.0 L100.6 360.2 L115.3 371.7 L130.7 381.4 L146.7 389.2 L163.0 395.1 L179.4 399.3 L195.8 401.6 L211.9 402.2 L227.6 401.1 L242.6 398.5 L257.0 394.4 L270.4 389.0 L282.9 382.3 L294.2 374.6 L304.4 366.0 L313.4 356.6 L321.1 346.6 L327.4 336.1 L332.5 325.3 L336.2 314.4 L338.6 303.4 L339.8 292.6 L339.7 282.0 L338.5 271.8 L336.2 262.1 L332.8 253.1 L328.6 244.7 L323.6 237.2 L317.8 230.5 L311.5 224.8 L304.7 220.1 L297.6 216.4 L290.3 213.9 L282.9 212.4 L275.7 212.0 L268.7 212.6 L262.1 214.3 L256.1 217.0 L250.9 220.6 L246.5 224.9 L243.2 229.9 L241.0 235.5 L239.5 242.4Z" fill="url(#kam-blade)" opacity="0.735"/><path d="M254.0 237.6 L261.7 237.5 L268.2 239.0 L274.1 242.3 L279.3 247.1 L283.4 253.2 L286.2 260.4 L287.6 268.3 L287.4 276.6 L285.6 285.2 L282.2 293.5 L277.3 301.4 L271.0 308.7 L263.4 315.1 L254.7 320.4 L245.1 324.5 L234.7 327.3 L223.8 328.6 L212.6 328.6 L201.3 327.0 L190.1 324.0 L179.1 319.6 L168.6 313.8 L158.6 306.8 L149.4 298.5 L141.1 289.3 L133.7 279.0 L127.3 268.0 L122.0 256.3 L117.9 244.0 L115.0 231.3 L113.2 218.3 L112.6 205.1 L113.2 191.9 L114.9 178.7 L117.7 165.7 L121.6 152.8 L126.5 140.4 L132.4 128.3 L139.2 116.7 L146.9 105.6 L155.4 95.1 L164.5 85.2 L174.4 75.9 L184.8 67.4 L195.8 59.6 L207.3 52.4 L219.2 46.1 L231.5 40.5 L244.1 35.6 L256.9 31.6 L269.9 28.2 L283.0 25.6 L296.0 23.7 L308.4 22.4 L308.4 22.4 L283.4 21.5 L259.4 23.4 L236.4 27.7 L214.5 34.3 L193.8 43.0 L174.6 53.7 L156.9 66.0 L141.0 79.8 L126.9 94.9 L114.8 111.1 L104.6 128.0 L96.5 145.5 L90.4 163.4 L86.4 181.4 L84.3 199.3 L84.1 216.8 L85.7 233.9 L89.0 250.2 L93.9 265.7 L100.2 280.2 L107.9 293.6 L116.6 305.8 L126.4 316.6 L136.9 326.1 L148.0 334.2 L159.6 340.8 L171.5 346.0 L183.6 349.8 L195.6 352.2 L207.4 353.2 L218.9 353.0 L230.0 351.5 L240.5 348.9 L250.4 345.2 L259.5 340.6 L267.7 335.2 L275.0 329.0 L281.4 322.2 L286.7 315.0 L291.0 307.4 L294.2 299.6 L296.3 291.7 L297.4 283.8 L297.4 276.2 L296.3 268.8 L294.3 261.9 L291.4 255.6 L287.7 250.0 L283.2 245.3 L278.2 241.5 L272.7 238.7 L266.9 237.2 L261.0 236.9 L254.0 237.6Z" fill="url(#kam-blade)" opacity="0.68"/><circle cx="250" cy="250" r="16" fill="#0a050e"/><circle cx="250" cy="250" r="222" transform="rotate(53 250 250)" stroke="#bb8cba" opacity=".34" fill="none" stroke-dasharray="92 167 54 292" stroke-width="2"/></g></svg>
  <div class="kam-particles" aria-hidden="true"></div>
- <img class="kam-obito" src="obito-kamui-2d.webp" alt="Obito Uchiha com a máscara laranja e o manto da Akatsuki, saindo do Kamui" width="760" height="1140" loading="eager" decoding="async">
+ <div class="kam-obito kam-body"><img class="kam-source" src="obito-kamui-2d.webp" alt="Obito Uchiha com a máscara laranja e o manto da Akatsuki, saindo do Kamui" width="760" height="1140" loading="eager" decoding="async"><canvas class="kam-rig-surface" width="560" height="840" aria-hidden="true"></canvas><canvas class="kam-rig-soft" width="416" height="624" aria-hidden="true"></canvas></div>
  <div class="kam-portal-front" aria-hidden="true"></div>
  <canvas class="kam-refraction" aria-hidden="true"></canvas>
  <svg class="kam-eye-ant" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
@@ -1329,7 +1335,7 @@ reduced.addEventListener('change',reset);reset();
 })();
 </script><script>
 (()=>{
- const hero=document.getElementById('ak-hero'),art=document.getElementById('kam-visual'),image=art.querySelector('.kam-obito'),replay=document.getElementById('kam-replay');
+ const hero=document.getElementById('ak-hero'),art=document.getElementById('kam-visual'),image=art.querySelector('.kam-source'),replay=document.getElementById('kam-replay');
  const cv=art.querySelector('.kam-refraction'),g=cv.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),dock=[...art.querySelectorAll('.kam-card')];
  /* KAMUI CUES START */
  const KAM_CUES={emerge:.60,settle:2.20,eye:2.65,gate:3.25,file1:3.82,file2:4.29,done:5.48};
@@ -1342,6 +1348,134 @@ reduced.addEventListener('change',reset);reset();
  const set=(key,n)=>art.style.setProperty(key,n);
  for(const [key,val] of Object.entries({'--cue-emerge':KAM_CUES.emerge,'--cue-eye':KAM_CUES.eye,'--cue-gate':KAM_CUES.gate,'--cue-file-1':KAM_CUES.file1,'--cue-file-2':KAM_CUES.file2}))set(key,val+'s');
  let frame=0,seen=false,measurements=null,lastPhase='';
+ /* OBITO RIG MATH START */
+ const KEYS=[
+  // seconds, shoulder, elbow, wrist, grasp, head, weight shift
+  [0,-25,34,-17,.10,-7,-.9],[.6,-25,34,-17,.10,-7,-.9],[1.14,-19,28,-14,.22,-4,-.45],
+  [1.88,-15,22,-7,.20,3,1],[2.23,-19,18,-3,.14,0,0],[2.66,-17,18,-6,.16,-3,0],
+  [3.06,-13,18,-4,.22,3,-.1],[3.38,-16,24,9,.26,5,.12],
+  [3.74,6,-12,7,0,2,.47],[3.86,5,-10,2,.16,1,.5],
+  [3.99,-1,-1,-11,1,-2,-.4],[4.18,-15,25,-14,.72,-1,-.5],
+  [4.29,3,-7,6,.11,1,.37],[4.37,5,-11,0,.08,1,.50],
+  [4.49,1,-4,-9,.92,-2,-.45],[4.70,-16,27,-13,.81,-2,-.63],
+  [4.95,-10,15,-3,.40,1,.29],[5.25,-2,3,0,.04,0,0],[5.42,0,0,0,0,0,0]
+ ];
+ const easeRig=(a,b,x)=>{const z=Math.max(0,Math.min(1,(x-a)/(b-a)));return z*z*(3-2*z);};
+ function poseAt(t){
+  let b=1;while(b<KEYS.length-1&&t>KEYS[b][0])++b;
+  const prev=KEYS[b-1],next=KEYS[b],u=easeRig(prev[0],next[0],t);
+  return prev.slice(1).map((v,i)=>v+(next[i+1]-v)*u);
+ }
+ const mixRig=(a,b,n)=>a+(b-a)*n;
+ function makeJoints(pose){
+  const rad=pose.map((n,i)=>i===3||i===5?n:n*Math.PI/180);
+  const [s,e,w,grip,n,body]=rad;
+  const rot=(x,y,t)=>[x,y,Math.cos(t),Math.sin(t)];
+  return {s:rot(.435,.304,s),e:rot(.263,.505,e),w:rot(.182,.589,w),n:rot(.622,.285,n),grip,body};
+ }
+ function transform(p,b){const x=p[0]-b[0],y=(p[1]-b[1])*1.5;return [b[0]+x*b[2]-y*b[3],b[1]+(x*b[3]+y*b[2])/1.5];}
+ function skin(x,y,j){
+  const edge=y<.51?mixRig(.455,.358,easeRig(.29,.51,y)):mixRig(.358,.324,easeRig(.51,.79,y));
+  const arm=(1-easeRig(edge-.041,edge+.085,x))*easeRig(.254,.354,y)*(1-easeRig(.792,.855,y));
+  const head=easeRig(.35,.45,x)*(1-easeRig(.245,.36,y));
+  const eb=easeRig(.412,.533,y),wr=easeRig(.555,.627,y);
+  const flex=easeRig(.646,.789,y)*(1-easeRig(.295,.352,x))*j.grip;
+  // Compress the tip row back toward the knuckles as the hand closes.
+  const folded=[x+(.160-x)*flex*.37,y-(y-.642)*flex*.41];
+  const wrist=transform(folded,j.w);
+  const w=[mixRig(folded[0],wrist[0],wr),mixRig(folded[1],wrist[1],wr)];
+  const elbow=transform(w,j.e);
+  const q=[mixRig(w[0],elbow[0],eb),mixRig(w[1],elbow[1],eb)];
+  const shoulder=transform(q,j.s), skull=transform([x,y],j.n);
+  const cloak=easeRig(.36,.99,y)*(1-arm), sway=j.body*(.013+.01*Math.sin(x*7));
+  return [mixRig(x,shoulder[0],arm)+(skull[0]-x)*head+sway*cloak,mixRig(y,shoulder[1],arm)+(skull[1]-y)*head+j.body*.007*(1-easeRig(.68,1,y))];
+ }
+ /* OBITO RIG MATH END */
+ const rigSurface=art.querySelector('.kam-rig-surface'),body=art.querySelector('.kam-body');
+ let renderer=null,rigTried=false,rigPose=null,rigAnchor=null,rigLast=-1,rigLost=false;
+ function softRig(){
+  const canvas=art.querySelector('.kam-rig-soft'),g2=canvas.getContext('2d',{alpha:true});
+  if(!g2)return null;
+  const cols=13,rows=22,W=canvas.width,H=canvas.height,pts=[],tri=[];
+  for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++)pts.push(c/cols,r/rows);
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   const a=r*(cols+1)+c,b=a+cols+1;
+   tri.push([a,b,a+1],[a+1,b,b+1]);
+  }
+  const iw=image.naturalWidth,ih=image.naturalHeight;
+  const mesh=tri.map(ids=>{
+   const [i,j,k]=ids.map(v=>v*2),x=pts[i]*W,y=pts[i+1]*H;
+   const u=pts[j]*W-x,v=pts[j+1]*H-y,z=pts[k]*W-x,w=pts[k+1]*H-y,inv=1/(u*w-v*z);
+   const loX=Math.max(0,Math.min(x,x+u,x+z)-1.7),loY=Math.max(0,Math.min(y,y+v,y+w)-1.7);
+   const hiX=Math.min(W,Math.max(x,x+u,x+z)+1.7),hiY=Math.min(H,Math.max(y,y+v,y+w)+1.7);
+   return {i,j,k,x,y,u,v,z,w,inv,box:[loX*iw/W,loY*ih/H,(hiX-loX)*iw/W,(hiY-loY)*ih/H,loX,loY,hiX-loX,hiY-loY]};
+  });
+  return {g2,canvas,W,H,pts,mesh,pos:new Float32Array(pts.length)};
+ }
+ function paintSoft(r){
+  const {g2,W,H,mesh,pos}=r;
+  g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,W,H);
+  for(const t of mesh){
+   const X=pos[t.i]*W,Y=pos[t.i+1]*H,bX=pos[t.j]*W,bY=pos[t.j+1]*H,cX=pos[t.k]*W,cY=pos[t.k+1]*H;
+   const U=bX-X,V=bY-Y,Z=cX-X,T=cY-Y;
+   const a=(U*t.w-Z*t.v)*t.inv,b=(V*t.w-T*t.v)*t.inv,c=(Z*t.u-U*t.z)*t.inv,d=(T*t.u-V*t.z)*t.inv;
+   if(a*d-b*c<.014)continue;
+   const mx=(X+bX+cX)/3,my=(Y+bY+cY)/3,q=1.045;
+   g2.save();g2.beginPath();g2.moveTo(mx+(X-mx)*q,my+(Y-my)*q);g2.lineTo(mx+(bX-mx)*q,my+(bY-my)*q);g2.lineTo(mx+(cX-mx)*q,my+(cY-my)*q);g2.closePath();g2.clip();
+   g2.setTransform(a,b,c,d,X-a*t.x-c*t.y,Y-b*t.x-d*t.y);
+   g2.drawImage(image,...t.box);g2.restore();
+  }
+ }
+ function initRig(){
+  if(rigTried)return renderer;rigTried=true;
+  try{
+   const gl=rigSurface.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,depth:false,stencil:false});
+   if(!gl)return renderer=softRig();
+   const vertex='attribute vec2 tex;attribute vec2 outPos;varying vec2 uv;void main(){uv=tex;gl_Position=vec4(outPos.x*2.0-1.0,1.0-outPos.y*2.0,0.0,1.0);}';
+   const frag='precision mediump float;varying vec2 uv;uniform sampler2D sheet;void main(){gl_FragColor=texture2D(sheet,uv);}';
+   function shader(kind,source){const sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+   const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return renderer=softRig();gl.useProgram(program);
+   const cols=30,rows=47,pts=[],faces=[];
+   for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++)pts.push(c/cols,r/rows);
+   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=r*(cols+1)+c,b=a+cols+1;faces.push(a,b,a+1,a+1,b,b+1);}
+   const uv=new Float32Array(pts),pos=new Float32Array(pts.length);
+   const bind=(name,buf)=>{const id=gl.getAttribLocation(program,name);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,2,gl.FLOAT,false,0,0);};
+   const uvBuf=gl.createBuffer();bind('tex',uvBuf);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+   const posBuf=gl.createBuffer();bind('outPos',posBuf);gl.bufferData(gl.ARRAY_BUFFER,pos.byteLength,gl.DYNAMIC_DRAW);
+   const idx=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(faces),gl.STATIC_DRAW);
+   const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.clearColor(0,0,0,0);
+   if(gl.getError()!==gl.NO_ERROR)return renderer=softRig();
+   return renderer={gl,pts,pos,posBuf,count:faces.length};
+  }catch{try{return renderer=softRig();}catch{return null;}}
+ }
+ rigSurface.addEventListener('webglcontextlost',()=>{rigLost=true;delete body.dataset.rig;});
+ function drawRig(t,now){
+  rigPose=makeJoints(poseAt(t));
+  if(!renderer||rigLost||now-rigLast<(renderer.gl?20:31))return;
+  const {gl,pts,pos,posBuf,count}=renderer;rigLast=now;
+  for(let n=0;n<pts.length;n+=2){const v=skin(pts[n],pts[n+1],rigPose);pos[n]=v[0];pos[n+1]=v[1];}
+  if(!gl){paintSoft(renderer);body.dataset.rig='soft';return;}
+  gl.viewport(0,0,rigSurface.width,rigSurface.height);
+  gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,pos);
+  gl.clear(gl.COLOR_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+  body.dataset.rig='on';
+ }
+ function placeRigMarks(p,t){
+  if(!renderer||rigLost||!p||!rigAnchor||!measurements)return;
+  const {left,top,drawW,drawH,from}=rigAnchor;
+  const eye=skin(.566,.184,p),hand=skin(.153,.651,p);
+  set('--eye-x',left+eye[0]*drawW+'px');set('--eye-y',top+eye[1]*drawH+'px');
+  set('--hand-x',left+hand[0]*drawW+'px');set('--hand-y',top+hand[1]*drawH+'px');
+  for(let i=0;i<dock.length;i++){
+   if(t>=[KAM_CUES.file1,KAM_CUES.file2][i])continue;
+   dock[i].style.setProperty('--kam-from-x',(left+hand[0]*drawW-from[i][0])+'px');
+   dock[i].style.setProperty('--kam-from-y',(top+hand[1]*drawH-from[i][1])+'px');
+  }
+ }
+
  const dust=art.querySelector('.kam-particles');
  for(let i=0;i<24;i++){
   const x=18+(i*47)%80,y=7+(i*23)%75,s=1+i%4,node=document.createElement('i');
@@ -1349,7 +1483,7 @@ reduced.addEventListener('change',reset);reset();
   dust.append(node);
  }
  function stop(){
-  cancelAnimationFrame(frame);frame=0;delete art.dataset.kamPlay;art.dataset.kamStage='done';lastPhase='';set('--eye-warp','0');g?.clearRect(0,0,cv.width,cv.height);
+  cancelAnimationFrame(frame);frame=0;delete art.dataset.kamPlay;art.dataset.kamStage='done';lastPhase='';set('--eye-warp','0');g?.clearRect(0,0,cv.width,cv.height);delete body.dataset.rig;rigLast=-1;
  }
  function measure(){
   const stage=art.getBoundingClientRect(),i=image.getBoundingClientRect(),style=getComputedStyle(image),iw=image.naturalWidth,ih=image.naturalHeight;
@@ -1361,11 +1495,13 @@ reduced.addEventListener('change',reset);reset();
   set('--eye-x',ex+'px');set('--eye-y',ey+'px');set('--hand-x',hx+'px');set('--hand-y',hy+'px');
   const radius=Math.max(34,Math.min(stage.width*.21,91)), dpr=Math.min(devicePixelRatio||1,1.32);
   set('--refine-diameter',2*radius+'px');cv.width=cv.height=Math.round(2*radius*dpr);
+  const from=[];
   for(const card of dock){
-   const r=card.getBoundingClientRect();
+   const r=card.getBoundingClientRect();from.push([r.left-stage.left+r.width/2,r.top-stage.top+r.height/2]);
    card.style.setProperty('--kam-from-x',(hx+stage.left-r.left-r.width/2)+'px');
    card.style.setProperty('--kam-from-y',(hy+stage.top-r.top-r.height/2)+'px');
   }
+  rigAnchor={left,top,drawW:iw*scale,drawH:ih*scale,from};
   return {sx,sy,scale,radius,dpr};
  }
  function refraction(strength,t){
@@ -1394,6 +1530,7 @@ reduced.addEventListener('change',reset);reset();
   if(reduced.matches||!image.complete||!image.naturalWidth)return;
   measurements=measure();
   if(!measurements)return;
+  initRig();
   frame=requestAnimationFrame(begin);
   function begin(now){art.dataset.kamPlay='on';animation(now,now);}
  }
@@ -1401,6 +1538,7 @@ reduced.addEventListener('change',reset);reset();
   const t=(now-start)/1000;if(t>=KAM_CUES.done){stop();return;}
   const phase=kamStage(t);
   if(phase!==lastPhase){art.dataset.kamStage=phase;lastPhase=phase;}
+  drawRig(t,now);placeRigMarks(rigPose,t);
   const e=kamWarp(t);set('--eye-warp',e.toFixed(4));
   if(t>=KAM_CUES.eye&&t<4.4)refraction(e,t);
   frame=requestAnimationFrame(n=>animation(n,start));
