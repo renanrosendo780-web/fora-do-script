@@ -320,7 +320,7 @@ body.fd-on{overflow:hidden}
 .fd-paper .fd-hq-mark{font-size:13px;right:7px;top:6px}
 }
 @media(max-height:550px) and (max-width:600px){.fd-paper{height:64svh}.fd-paper .fd-hq-panel{min-height:70px}.fd-paper #fd-right .fd-hq-panel{min-height:70px}}
-</style><link rel="preload" as="image" href="renan-hq-01.webp"><link rel="preload" as="image" href="renan-hq-02.webp"><style>
+</style><link rel="preload" as="image" href="renan-hq-01.webp"><link rel="preload" as="image" href="renan-hq-disco.webp"><style>
 /* A revista é um volume montado com seis faces; não aplique filtros que achatem a rotação. */
 .fd-book{--depth:clamp(19px,6.9vw,31px);--half:calc(var(--depth) / 2);--trim:#121b31;
   --paper-edge:repeating-linear-gradient(90deg,#d6bea0 0 .7px,#f5e8ce .8px 2.4px,#bb9e7a 2.5px 3px,#f7ebd5 3.1px 3.9px);
@@ -345,6 +345,27 @@ body.fd-on{overflow:hidden}
 .fd-paper .fd-col{position:relative;box-shadow:inset 2px 0 1px #271a1131}
 .fd-paper .fd-leaf{box-shadow:3px 4px 0 #8e7c60,6px 8px 16px #0008}
 @media(max-width:600px){.fd-paper{--spread-edge:10px;box-shadow:3px 12px 0 #101725,3px 14px 0 #080b13,3px 22px 35px #000a}}
+</style><style>
+.fd-pages:not([hidden]) .fd-paper{animation-duration:.78s}
+.fd-paper .fd-hq-panel{display:grid;grid-template-rows:minmax(65px,1fr) auto;min-height:0;background:var(--hq-paper)}
+.fd-paper #fd-right .fd-hq-panel{min-height:0}
+.fd-paper .fd-hq-visual{position:relative;isolation:isolate;min-height:0;overflow:hidden;background:#211e1b}
+.fd-paper .fd-hq-visual img[src="renan-hq-disco.webp"]{object-position:56% 42%}
+.fd-paper .fd-hq-panel figcaption{position:static;max-width:none;margin:0;border:0;border-top:2px solid var(--hq-ink);box-shadow:none;color:var(--hq-ink);background:var(--hq-paper);font-weight:650;line-height:1.34;padding:8px 10px}
+.fd-paper .fd-hq-panel .fd-bubble{position:relative;inset:auto;margin:6px 7px 7px;border:1.5px solid var(--hq-ink);padding:5px 9px}
+.fd-paper .fd-leaf{border:1px solid #4f4032;overflow:hidden;background:linear-gradient(90deg,#5d4c35,#f3eada 12%,#ede0c5 72%,#ae926b)}
+.fd-paper .fd-leaf::before{content:"";position:absolute;inset:6% 7%;border:2px solid #302922;background:var(--turn-ink) center/cover no-repeat;opacity:.5;backface-visibility:hidden}
+.fd-paper[data-turn="next"] .fd-leaf{animation:fd-turn-forward 1.15s cubic-bezier(.36,.05,.57,.96) both}
+.fd-paper[data-turn="prev"] .fd-leaf{left:0;transform-origin:right;animation:fd-turn-backward 1.15s cubic-bezier(.36,.05,.57,.96) both}
+@keyframes fd-turn-forward{0%{opacity:1;transform:rotateY(0) skewY(0)}32%{transform:rotateY(-39deg) skewY(-2deg)}56%{opacity:1;transform:rotateY(-101deg) skewY(2.5deg)}93%{opacity:.65}100%{opacity:0;transform:rotateY(-176deg) skewY(0)}}
+@keyframes fd-turn-backward{0%{opacity:1;transform:rotateY(0) skewY(0)}32%{transform:rotateY(39deg) skewY(2deg)}56%{opacity:1;transform:rotateY(101deg) skewY(-2.5deg)}93%{opacity:.65}100%{opacity:0;transform:rotateY(176deg) skewY(0)}}
+@media(max-width:600px){
+.fd-paper{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);height:min(71svh,548px)}
+.fd-paper .fd-hq-panel figcaption{font-size:12px;line-height:1.28;padding:5px 7px}
+.fd-paper .fd-hq-panel .fd-bubble{margin:5px 6px;padding:4px 6px}
+.fd-paper .fd-leaf{width:100%}
+}
+@media(max-height:560px) and (max-width:600px){.fd-paper{height:65svh}.fd-paper .fd-hq-panel{min-height:125px}}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -529,16 +550,16 @@ body.fd-on{overflow:hidden}
  const enter=$('fd-enter'), shortcut=$('fd-open-shortcut'), open=$('fd-open'), controls=$('fd-controls'), next=$('fd-next'), prev=$('fd-prev'), paper=$('fd-paper'), book=$('fd-book'), eye=$('fd-eye'), end=$('fd-projects'), skip=$('fd-skip'), caption=$('fd-caption');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const pages=[
- {label:'01 / Origem',title:'Quem tá por trás do código?',body:'Sou Renan Rosendo, desenvolvedor de Brasília.',tag:'Web · IA aplicada · automação',name:'A cidade',img1:'renan-hq-01.webp',img2:'renan-hq-02.webp',alt1:'Renan com cabelo cacheado e traje azul e amarelo no alto de um prédio.',alt2:'Renan sobrevoa os telhados num disco metálico.',bubble:'É daqui que eu tiro minhas ideias.',mark:'BRASÍLIA',focus:'50% 38%'},
- {label:'02 / Bastidores',title:'Como eu trabalho',body:'Antes do código, eu tento entender o problema.',tag:'Ideia → protótipo → teste',name:'No laboratório',img1:'renan-hq-03.webp',img2:'renan-hq-04.webp',alt1:'Renan estuda esboços e fluxos numa mesa de trabalho.',alt2:'Renan testa uma interface feita de luz.',bubble:'Faço um protótipo, testo e ajusto.',mark:'CLIC!',focus:'54% 49%'},
- {label:'03 / Próximo capítulo',title:'Projetos em ação',body:'É aqui que as ideias saem do papel.',tag:'Vire para ver os projetos',name:'A próxima página',img1:'renan-hq-05.webp',img2:'renan-hq-06.webp',alt1:'Renan se vira para uma passagem iluminada por um raio.',alt2:'Renan lança um raio amarelo.',bubble:'Agora, na prática.',mark:'ZAP!',focus:'51% 45%'}
+ {label:'01 / Origem',title:'Quem tá por trás do código?',body:'Sou Renan Rosendo, desenvolvedor de Brasília. Crio sites e protótipos com HTML, CSS, JavaScript e Node.js.',tag:'Web · IA aplicada · automação',img1:'renan-hq-01.webp',img2:'renan-hq-disco.webp',alt1:'Renan com cabelo cacheado e traje azul e amarelo no alto de um prédio.',alt2:'Renan sobrevoa Brasília em um disco circular de metal com um aro azul iluminado.',bubble:'Gosto de descobrir onde a tecnologia pode simplificar o dia a dia. É daí que vêm minhas ideias de IA e automação.',mark:'BRASÍLIA',focus:'50% 43%'},
+ {label:'02 / Bastidores',title:'Como eu trabalho',body:'Primeiro, entendo quem vai usar e onde a pessoa trava. Esboço o caminho mais simples e faço um protótipo antes de gastar tempo com os detalhes.',tag:'Entender → esboçar → testar → ajustar',img1:'renan-hq-03.webp',img2:'renan-hq-04.webp',alt1:'Renan estuda esboços e fluxos numa mesa de trabalho.',alt2:'Renan testa uma interface feita de luz.',bubble:'Testo o fluxo no celular. Se um botão confunde, um texto não cabe ou a tela demora a responder, ajusto e testo de novo.',mark:'CLIC!',focus:'54% 49%'},
+ {label:'03 / Próximo capítulo',title:'Projetos em ação',body:'No Tupã, meu foco é facilitar o estudo. No JARVIS, é juntar rotinas e lembretes pra reduzir tarefas repetidas.',tag:'Vire para ver os projetos',img1:'renan-hq-05.webp',img2:'renan-hq-06.webp',alt1:'Renan se vira para uma passagem iluminada por um raio.',alt2:'Renan lança um raio amarelo.',bubble:'No Ponto Solidário, a ideia é ajudar quem quer contribuir a encontrar uma causa perto de casa. Agora, veja como cada projeto tomou forma.',mark:'ZAP!',focus:'51% 45%'}
  ];
  $('fd-cover').src=document.querySelector('.cover-painting').src;
  let scene='off', page=0, turn=false, timer=0, xrot=13,yrot=-31, drag=null, touchBase=null;
  function stop(){clearTimeout(timer);timer=0;}
  function renderPage(){
    let p=pages[page];
-   let panel=(img,alt,body,bubble=false)=>'<figure class="fd-hq-panel"><img src="'+img+'" alt="'+alt+'" width="740" height="320" decoding="async" style="--focus:'+p.focus+'"><figcaption'+(bubble?' class="fd-bubble"':'')+'>'+body+'</figcaption>'+(bubble?'<span class="fd-hq-mark" aria-hidden="true">'+p.mark+'</span>':'')+'</figure>';
+   let panel=(img,alt,body,bubble=false)=>'<figure class="fd-hq-panel"><div class="fd-hq-visual"><img src="'+img+'" alt="'+alt+'" width="740" height="320" decoding="async" style="--focus:'+p.focus+'">'+(bubble?'<span class="fd-hq-mark" aria-hidden="true">'+p.mark+'</span>':'')+'</div><figcaption'+(bubble?' class="fd-bubble"':'')+'>'+body+'</figcaption></figure>';
    $('fd-left').innerHTML='<small>'+p.label+'</small><h2>'+p.title+'</h2>'+panel(p.img1,p.alt1,p.body)+'<p class="fd-mini">'+p.tag+'</p>';
    $('fd-right').innerHTML=panel(p.img2,p.alt2,p.bubble,true);
    [...$('fd-dots').children].forEach((d,i)=>i===page?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));
@@ -573,8 +594,10 @@ body.fd-on{overflow:hidden}
   if(page===2&&d===1){draw('fire');return;}
   if(page+d<0||page+d>=pages.length)return;
   if(reduced.matches){page+=d;renderPage();return;}
-  turn=true;paper.dataset.turn=d>0?'next':'prev';
-  timer=setTimeout(()=>{page+=d;renderPage();timer=setTimeout(()=>{delete paper.dataset.turn;turn=false;},310);},260);
+  turn=true;
+  paper.style.setProperty('--turn-ink','url("'+(d>0?pages[page].img2:pages[page].img1)+'")');
+  paper.dataset.turn=d>0?'next':'prev';
+  timer=setTimeout(()=>{page+=d;renderPage();timer=setTimeout(()=>{delete paper.dataset.turn;turn=false;},610);},540);
  }
  enter.onclick=launch;shortcut.onclick=()=>offer();open.onclick=()=>draw('pages');skip.onclick=exit;end.onclick=exit;prev.onclick=()=>step(-1);next.onclick=()=>step(1);
  book.ondblclick=e=>{e.preventDefault();offer();};
