@@ -548,84 +548,49 @@ body.fd-on{overflow:hidden}
 @keyframes ak-fly{0%{transform:translate(calc(-50% + var(--ak-x0)),calc(-50% + var(--ak-y0))) rotate(var(--ak-lean)) scale(.12);opacity:0}18%{opacity:1}51%{transform:translate(calc(-50% + var(--ak-mid-x)),calc(-50% + var(--ak-mid-y))) rotate(var(--ak-lean)) scale(.91);opacity:1}100%{transform:translate(calc(-50% + var(--ak-x1)),calc(-50% + var(--ak-y1))) rotate(calc(var(--ak-lean) * -.5)) scale(1.23);opacity:1}}
 @keyframes ak-flap{from{transform:skewY(-14deg) scaleY(.56)}to{transform:skewY(7deg) scaleY(1.12)}}
 @media(prefers-reduced-motion:reduce){#ak-transition{display:none!important}}
+/* No interruption of the dark chapter; the legacy white pages live inside Resumo. */
+body:not(.fd-on){background:#100b10}
+#topo.wrap{color:#f3e5de}
+#projetos.ak-chapter{margin-top:0;scroll-margin-top:0}
+.ak-hero{min-height:clamp(490px,63vw,680px);background:#120b15}
+.ak-hero .ak-land{object-fit:cover;object-position:64% 45%}
+.ak-hero::after{background:linear-gradient(90deg,#09070de0 0%,#09070d94 31%,#09070d1a 64%,transparent 86%),linear-gradient(0deg,#0e080deb 0%,#0e080d53 30%,transparent 65%)}
+.ak-hero h2{font-family:Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.055em;font-style:italic;font-size:clamp(3rem,9vw,7.9rem);text-shadow:2px 4px #0b070e,0 9px 28px #060409}
+.ak-quick a:last-child{background:#160b14b8;border-color:#ad6272}
+.ak-resumo{border:1px solid #693446;background:#1b1019;margin:0 0 14px;color:#fff0e9}
+.ak-resumo>summary{min-height:70px;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr) 24px;align-items:center;gap:14px;padding:14px 19px;cursor:pointer;list-style:none;background:#21141e;color:#fff0e9;border:none;box-shadow:none;}
+.ak-resumo>summary::-webkit-details-marker{display:none}
+.ak-resumo>summary span{font:800 1.25rem/1 system-ui,sans-serif}
+.ak-resumo>summary small{font:500 .87rem/1.3 system-ui,sans-serif;color:#d8b7c2;text-transform:none;letter-spacing:0}
+.ak-resumo>summary>b::before{content:"+";font:700 22px/1 ui-monospace,monospace;color:#ff8f9b}
+.ak-resumo[open]>summary>b::before{content:"−"}
+.ak-resumo>summary:focus-visible{outline:2px solid #ff8f9b;outline-offset:-4px}
+.ak-resumo-pages{padding:clamp(12px,3vw,35px);background:#f6f6f4;color:#111}
+.ak-resumo-pages .bar a{color:#111}
+.ak-resumo-pages .method{margin-bottom:16px}
+.ak-footer.end{color:#f3dce3;background:#100b10;border-color:#683445;gap:12px}
+.ak-footer.end>a{color:#ffb9c7}
+@media(max-width:660px){
+ .ak-hero{min-height:clamp(505px,124vw,570px);padding:22px 15px}
+ .ak-hero .ak-land{height:78%;object-position:87% center}
+ .ak-hero::after{background:linear-gradient(0deg,#09060cef 6%,#09060ce1 24%,#09060c56 52%,transparent 84%)}
+ .ak-hero h2{font-size:clamp(2.7rem,12vw,4.6rem)}
+ .ak-hero .ak-dek{margin:.75rem 0 1.05rem}
+ .ak-quick{gap:5px}.ak-quick a{padding:9px 7px;font-size:.62rem;letter-spacing:.085em}
+}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 <div class="wrap" id="topo">
-  <header class="bar">
-    <a class="brand" href="#topo" aria-label="Renan Rosendo, início"><span aria-hidden="true">RR</span><strong>Renan<br>Rosendo</strong></a>
-    <div class="issue">Portfólio / Edição 01<br>Brasília, DF</div>
-    <nav class="subnav" aria-label="Navegação"><a href="#sobre">Sobre</a><a class="progress-wide" href="#processo">Processo</a><a href="#projetos">Projetos</a><a href="https://www.linkedin.com/in/renan-rosendo-5262b2428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
-  </header>
   <main id="leitura">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="intro">
-        <p class="kicker">Capítulo 01 · Apresentação</p>
-        <h2 class="headline" id="hero-title" tabindex="-1"><span class="line">O código</span><span class="line">ganha</span><i>vida.</i></h2>
-        <p class="dek">Sou Renan Rosendo. Desenvolvo para a web e uso IA e automação em projetos de educação, organização e comércio.</p>
-        <div class="actions"><a class="cta" href="#projetos">Ver projetos ↓</a><button type="button" id="start" class="cta secondary">Ver abertura ▶</button></div>
-      </div>
-      <figure class="folio" id="abertura" aria-label="Ilustração da HQ"><div class="artbox"><img class="cover-still" src="capa.svg" alt="Ilustração original de uma viajante em uma cidade noturna"></div></figure>
-    </section>
-    <div class="runline"><span>Desenvolvimento web / IA aplicada / Automação</span><span>Edição pública</span><span>Renan Rosendo © 2026</span></div>
-    <section class="outro" id="sobre" aria-labelledby="about-title">
-      <div><p class="kicker">Capítulo 02 · Sobre e contato</p><h2 id="about-title">Renan Rosendo</h2><p>Gosto de transformar uma ideia em algo que dá pra abrir, testar e melhorar. Estou construindo minha trajetória em desenvolvimento web, IA aplicada e automação.</p><div class="chips" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span></div></div>
-      <div class="contact"><a class="cta" href="https://www.linkedin.com/in/renan-rosendo-5262b2428/" target="_blank" rel="noopener noreferrer">Fale comigo no LinkedIn ↗</a></div>
-    </section>
-
-<section class="expanded method" id="processo" aria-labelledby="processo-title">
-  <div class="subhead"><div><p class="kicker">Capítulo 03 · Processo</p><h2 id="processo-title">Como eu<br>trabalho</h2></div><div class="rule" aria-hidden="true"></div></div>
-  <ol class="steps">
-    <li><span aria-hidden="true">01</span><h3>Recortar</h3><p>Escolher um problema específico e começar por um recorte que dá pra ver e testar.</p></li>
-    <li><span aria-hidden="true">02</span><h3>Prototipar</h3><p>Fazer uma versão que alguém consiga abrir e usar antes de investir no acabamento.</p></li>
-    <li><span aria-hidden="true">03</span><h3>Testar</h3><p>Conferir o fluxo, a leitura no celular e o que acontece quando uma etapa falha.</p></li>
-    <li><span aria-hidden="true">04</span><h3>Revisar</h3><p>Separar o que já funciona do que ainda é experimento. Preservar a versão anterior quando algo muda.</p></li>
-  </ol>
-  <div class="chapter-note"><b>O que quero construir a seguir</b><p>Interfaces que funcionem bem em telas pequenas, automações que economizem etapas e ferramentas de IA que deixem claro quando não sabem responder.</p></div>
-</section>
-
     <section class="ak-chapter" id="projetos" aria-labelledby="ak-title">
 <div class="ak-hero" tabindex="-1" id="ak-hero" aria-labelledby="ak-title">
-  <svg class="ak-land" viewBox="0 0 1000 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" role="presentation">
-    <defs>
-      <linearGradient id="ak-sky" x2=".2" y2="1"><stop stop-color="#180918"/><stop offset=".57" stop-color="#75203c"/><stop offset="1" stop-color="#180b23"/></linearGradient>
-      <radialGradient id="ak-moon"><stop stop-color="#f47d78"/><stop offset=".68" stop-color="#ba3f53"/><stop offset="1" stop-color="#842c48"/></radialGradient>
-      <linearGradient id="ak-cloak" x2=".9" y2="1"><stop stop-color="#382538"/><stop offset=".22" stop-color="#201524"/><stop offset=".66" stop-color="#100a14"/><stop offset="1" stop-color="#251024"/></linearGradient>
-      <pattern id="ak-rain" width="42" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(11)"><path d="M4 5v29m15 4v15m17-44v21" stroke="#ffc3c7" opacity=".19" stroke-width="1"/></pattern>
-      <pattern id="ak-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0V5" stroke="#d48699" opacity=".17" stroke-width="1"/></pattern>
-      <path id="ak-cloud-path" d="M4 43c6-9 20-7 26-17C36 11 48 6 60 9c9 2 13 8 14 14 9-9 23-8 31-1 6 5 8 11 6 17 10 1 15 8 11 13-7 8-28 8-40 7H23C8 59 0 54 4 43Z"/>
-      <path id="ak-far-bird" d="M0 13Q12 4 26 8L32 12L38 8Q50 4 64 13L49 13l-7 4-7-1-3 4-4-4-7 1-7-4Z"/>
-    </defs>
-    <path fill="url(#ak-sky)" d="M0 0h1000v600H0Z"/>
-    <circle cx="735" cy="222" r="209" fill="#9b3754" opacity=".19"/><circle cx="735" cy="222" r="181" fill="url(#ak-moon)" stroke="#ff8986" stroke-opacity=".55"/>
-    <circle cx="735" cy="222" r="175" fill="url(#ak-hatch)" opacity=".63"/>
-    <g fill="#6b2443" opacity=".44"><path d="m468 155 116-12 50 8 89-5 30 10 165 3-35 10-133-2-121 13-87-5-74 1Zm75 73 130-14 96 5 178-4-56 13-81 13-134-7-100 10-43-4Zm80 73 77-11 89 7 158-11-53 17-162 3-42 11Z"/></g>
-    <path fill="#2b142b" d="M0 381l76-24 26 7 72-35 65 20 41-27 52 10 47-17 126 60 48-4 53 14 58-43 62 26 57-39 39 29 52-11 54-35 72 33V600H0Z"/>
-    <path fill="#1b1122" d="m0 459 74-54 51 22 88-38 119 49 72-17 88 52 58-25 68 9 76-28 30 25 81-42 78 24 117-52v216H0Z"/>
-    <g fill="#201121" stroke="#56263b" stroke-width="2"><path d="m849 461 39-18 43 17-12 4h-60Z M868 464h43v65h-43Z M852 483l39-16 42 15-13 5h-57Z M843 513l50-21 54 23-17 5h-71Z"/><path d="m931 472 25-16 28 13-7 6h-40Z M946 476h23v48h-23Z M929 495l27-15 32 14-6 7h-46Z"/></g>
-    <g fill="#170b16"><use href="#ak-far-bird" transform="translate(539 125) rotate(-14) scale(.77)"/><use href="#ak-far-bird" transform="translate(812 106) rotate(16) scale(.68)"/><use href="#ak-far-bird" transform="translate(918 149) rotate(22) scale(1.1)"/><use href="#ak-far-bird" transform="translate(589 230) rotate(-8) scale(.48)"/></g>
-    <g stroke="#8b495b" stroke-width="1.55" stroke-linejoin="round">
-      <path d="M646 341c-17 8-38 27-44 51l-37 208h343l-49-204c-7-25-33-45-57-54l-20 45-43 17-51-21Z" fill="url(#ak-cloak)"/>
-      <path d="M673 345l-26-36 14-3-13-25 15-4-10-31 19-11 3-26 29-15 30 4 20-10 27 19 18 1 7 32 13 5-12 26 7 22-13 32-27 25Z" fill="#18101c"/>
-      <path d="M683 257q57-23 99 5l-2 49-19 31-62 1-20-31Z" fill="#75424e"/>
-      <path d="M676 250q58-25 112 1l-5 21q-49-14-104 3Z" fill="#211521"/>
-      <path d="M703 247q28-6 54-3l3 15q-26-2-56 5Z" fill="#785763"/><path d="M714 256q14-12 30-2" fill="none" stroke="#221729"/><path d="m718 260 26-15" stroke="#442936"/>
-      <path d="M677 273q9-11 24-11l-13 62-8-3-10-33Zm79-11 21-2 19 13-12 48-10 10Z" fill="#18101c"/>
-      <path d="M694 287q12-6 27 1l-1 6q-16-1-25-2Zm49 0q13-8 27-4l-1 7q-13 4-27 3Z" fill="#e46568" stroke="#452330"/>
-      <circle cx="710" cy="290" r="2.6" fill="#301326" stroke="none"/><circle cx="754" cy="289" r="2.6" fill="#301326" stroke="none"/>
-      <path d="M700 299l10 13m53-15-8 14" fill="none" stroke="#422032"/>
-      <path d="m655 320 42 10 36 21 30-14 32-19 15 69-60 63-27 150h-37l16-168-44-45Z" fill="#1c1223"/>
-      <path d="m660 332 20 36 55 37 53-38 7-36-32 25-27 24-24-23Z" fill="#2d182b"/><path d="m735 405-19 195m-87-194-27 169m227-164 34 168" fill="none" stroke="#4b2d46" stroke-width="2"/>
-      <g fill="#ad284d" stroke="#f1a1a3" stroke-width="2.9"><use href="#ak-cloud-path" transform="translate(589 440) rotate(-12) scale(.7)"/><use href="#ak-cloud-path" transform="translate(763 482) rotate(12) scale(.68)"/></g>
-    </g>
-    <path fill="url(#ak-rain)" d="M0 0h1000v600H0Z"/>
-    <path d="M0 524q231-46 402-5t337 7q143-53 261-1v75H0Z" fill="#1c1024" opacity=".54"/>
-  </svg>
+  <img class="ak-land" src="capitulo-akatsuki-2d.webp" width="1747" height="900" loading="eager" decoding="async" alt="" aria-hidden="true">
   <div class="ak-intro">
-    <p class="ak-eyebrow">Capítulo 04 · Akatsuki</p>
-    <h2 id="ak-title">Sob a <br>lua rubra</h2>
-    <p class="ak-dek">Meus projetos e as habilidades que usei pra tirar cada ideia do papel.</p>
-    <nav class="ak-quick" aria-label="Neste capítulo"><a href="#missoes">Ver projetos ↓</a><a href="#skills">Minhas skills ↓</a></nav>
+    <p class="ak-eyebrow">Fora do Script / Capítulo 04</p>
+    <h2 id="ak-title">Arquivo<br>Akatsuki</h2>
+    <p class="ak-dek">Projetos e habilidades em desenvolvimento web, IA e automação.</p>
+    <nav class="ak-quick" aria-label="Neste capítulo"><a href="#missoes">Ver projetos ↓</a><a href="#skills">Minhas skills ↓</a><a href="#resumo">Resumo ↓</a></nav>
   </div>
 </div>
 <div class="ak-rail" aria-hidden="true"><span>Fora do Script / Arquivo de missões</span><span>Renan Rosendo · Brasília, DF</span></div>
@@ -675,8 +640,45 @@ body.fd-on{overflow:hidden}
 </section>
 <div class="ak-signoff"><span>Fim do capítulo / Fora do Script</span><a href="#ak-hero">Voltar ao início do capítulo ↑</a></div>
 </section>
+    <details class="ak-resumo" id="resumo">
+      <summary><span>Resumo</span><small>Sobre mim, contato e como eu trabalho</small><b aria-hidden="true"></b></summary>
+      <div class="ak-resumo-pages">
+  <header class="bar">
+    <a class="brand" href="#topo" aria-label="Renan Rosendo, início"><span aria-hidden="true">RR</span><strong>Renan<br>Rosendo</strong></a>
+    <div class="issue">Portfólio / Edição 01<br>Brasília, DF</div>
+    <nav class="subnav" aria-label="Navegação"><a href="#sobre">Sobre</a><a class="progress-wide" href="#processo">Processo</a><a href="#projetos">Projetos</a><a href="https://www.linkedin.com/in/renan-rosendo-5262b2428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
+  </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="kicker">Capítulo 01 · Apresentação</p>
+        <h2 class="headline" id="hero-title" tabindex="-1"><span class="line">O código</span><span class="line">ganha</span><i>vida.</i></h2>
+        <p class="dek">Sou Renan Rosendo. Desenvolvo para a web e uso IA e automação em projetos de educação, organização e comércio.</p>
+        <div class="actions"><a class="cta" href="#projetos">Ver projetos ↓</a><button type="button" id="start" class="cta secondary">Ver abertura ▶</button></div>
+      </div>
+      <figure class="folio" id="abertura" aria-label="Ilustração da HQ"><div class="artbox"><img class="cover-still" src="capa.svg" alt="Ilustração original de uma viajante em uma cidade noturna"></div></figure>
+    </section>
+    <div class="runline"><span>Desenvolvimento web / IA aplicada / Automação</span><span>Edição pública</span><span>Renan Rosendo © 2026</span></div>
+    <section class="outro" id="sobre" aria-labelledby="about-title">
+      <div><p class="kicker">Capítulo 02 · Sobre e contato</p><h2 id="about-title">Renan Rosendo</h2><p>Gosto de transformar uma ideia em algo que dá pra abrir, testar e melhorar. Estou construindo minha trajetória em desenvolvimento web, IA aplicada e automação.</p><div class="chips" aria-label="Tecnologias"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span></div></div>
+      <div class="contact"><a class="cta" href="https://www.linkedin.com/in/renan-rosendo-5262b2428/" target="_blank" rel="noopener noreferrer">Fale comigo no LinkedIn ↗</a></div>
+    </section>
+
+<section class="expanded method" id="processo" aria-labelledby="processo-title">
+  <div class="subhead"><div><p class="kicker">Capítulo 03 · Processo</p><h2 id="processo-title">Como eu<br>trabalho</h2></div><div class="rule" aria-hidden="true"></div></div>
+  <ol class="steps">
+    <li><span aria-hidden="true">01</span><h3>Recortar</h3><p>Escolher um problema específico e começar por um recorte que dá pra ver e testar.</p></li>
+    <li><span aria-hidden="true">02</span><h3>Prototipar</h3><p>Fazer uma versão que alguém consiga abrir e usar antes de investir no acabamento.</p></li>
+    <li><span aria-hidden="true">03</span><h3>Testar</h3><p>Conferir o fluxo, a leitura no celular e o que acontece quando uma etapa falha.</p></li>
+    <li><span aria-hidden="true">04</span><h3>Revisar</h3><p>Separar o que já funciona do que ainda é experimento. Preservar a versão anterior quando algo muda.</p></li>
+  </ol>
+  <div class="chapter-note"><b>O que quero construir a seguir</b><p>Interfaces que funcionem bem em telas pequenas, automações que economizem etapas e ferramentas de IA que deixem claro quando não sabem responder.</p></div>
+</section>
+
+      </div>
+    </details>
   </main>
-  <footer class="end"><span>Edição pública / Fora do Script</span><a href="#capa" class="book-return" id="voltar-capa">Voltar à capa</a></footer>
+  <footer class="end ak-footer"><span>Renan Rosendo / Fora do Script</span><a href="https://www.linkedin.com/in/renan-rosendo-5262b2428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#capa" class="book-return" id="voltar-capa">Voltar à capa</a></footer>
   
 </div>
 <noscript><p class="wrap">A animação precisa de JavaScript. Os projetos e o contato continuam disponíveis.</p></noscript>
@@ -801,7 +803,17 @@ body.fd-on{overflow:hidden}
  <footer class="fd-foot"><div id="fd-caption" class="fd-caption" aria-live="polite"></div><button id="fd-enter" class="fd-primary" type="button">Entrar na loja ↗</button><button type="button" id="fd-open-shortcut" hidden>Mostrar abrir HQ</button><div class="fd-turn-controls" id="fd-controls" hidden><button type="button" id="fd-prev" aria-label="Página anterior">←</button><div id="fd-dots" class="fd-dots" aria-hidden="true"><b></b><b></b><b></b></div><button type="button" id="fd-next">Virar página →</button></div></footer>
 </section>
 <div id="ak-transition" aria-hidden="true" hidden><div class="ak-blackout"></div></div>
-<script>(()=>{
+<script>
+(()=>{
+ const panel=document.getElementById('resumo');
+ const wantsSummary=()=>['#resumo','#sobre','#processo','#hero-title','#abertura'].includes(location.hash);
+ function syncSummary(){panel.open=wantsSummary();}
+ document.querySelector('.ak-quick a[href="#resumo"]').addEventListener('click',()=>{panel.open=true;});
+ window.addEventListener('hashchange',syncSummary);
+ window.addEventListener('popstate',syncSummary);
+ syncSummary();
+})();
+</script><script>(()=>{
  const $=id=>document.getElementById(id), app=$('fd-cine'), main=document.querySelector('.wrap'), old=$('capa');
  const panels={shop:$('fd-shop'),book:$('fd-display'),pages:$('fd-pages'),fire:$('fd-fire')};
  const enter=$('fd-enter'), shortcut=$('fd-open-shortcut'), open=$('fd-open'), controls=$('fd-controls'), next=$('fd-next'), prev=$('fd-prev'), paper=$('fd-paper'), book=$('fd-book'), eye=$('fd-eye'), end=$('fd-projects'), skip=$('fd-skip'), caption=$('fd-caption');
