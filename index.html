@@ -450,6 +450,11 @@ body.fd-on{overflow:hidden}
 .fd-eye[data-render="webgl"] .fd-eye-lids{background:#4c2a38;box-shadow:inset 0 14px 28px #25101a,inset 0 -8px 12px #55343c,0 6px 24px #000a}
 .fd-eye[data-render="webgl"] .fd-eye-lids::after,.fd-eye[data-render="sphere-canvas"] .fd-eye-lids::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 14px 24px #140b13b3,inset 0 -7px 10px #341d25ad;border-radius:inherit}
 @media(prefers-reduced-motion:reduce){.fd-eye[data-render="webgl"] #fd-globe,.fd-eye[data-render="sphere-canvas"] #fd-globe-cpu{display:none}.fd-eye[data-render="webgl"] .fd-iris,.fd-eye[data-render="sphere-canvas"] .fd-iris{visibility:visible}}
+.fd-eye[data-render="original-preview"]{transform:none;transition:none}
+.fd-eye[data-render="original-preview"] .fd-eye-lids{overflow:visible;clip-path:none;animation:none;border:0;background:none;box-shadow:none}
+.fd-eye[data-render="original-preview"] .fd-iris,.fd-eye[data-render="original-preview"] .fd-uchiha-ink{visibility:hidden}
+.fd-eye[data-render="original-preview"] #fd-globe-cpu{display:block;inset:-11% 0 auto;height:122%;width:100%}
+.fd-eye[data-render="original-preview"] .fd-uchiha-tear{left:59%;top:59%}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -712,148 +717,62 @@ body.fd-on{overflow:hidden}
 })();
 </script><script>
 (()=>{
- const canvas=document.getElementById('fd-globe'), eye=document.getElementById('fd-eye'), scene=document.getElementById('fd-fire');
- if(!canvas||!eye||!scene||typeof MutationObserver!=='function')return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let frame=0,gl=null,ready=false,failed=false,uni=null, aimX=0,aimY=0,frag=null;
- const vertex='attribute vec2 p; varying vec2 coord; void main(){coord=p; gl_Position=vec4(p,0.,1.);}';
- const pixel=`
- precision mediump float;
- varying vec2 coord;
- uniform float invAspect;
- uniform vec2 gaze;
- uniform sampler2D mark;
- float soft(float a,float v,float w){return exp(-pow((v-a)/w,2.));}
- void main(){
-   vec2 p=coord*vec2(.96,.96*invAspect);
-   float z=sqrt(max(.001,1.-dot(p,p)));
-   vec3 n=normalize(vec3(p,z));
-   vec3 look=normalize(vec3(gaze,1.));
-   vec3 right=normalize(cross(vec3(0.,1.,0.),look));
-   vec3 up=cross(look,right);
-   vec2 q=vec2(dot(n,right),dot(n,up))/.408;
-   float r=length(q),a=atan(q.y,q.x);
-   float fiber=.5+.22*sin(a*49.+r*18.)+.15*sin(a*83.-r*10.)+.13*sin(a*24.+sin(r*18.)*2.6);
-   float fine=.5+.5*sin(a*120.+sin(r*26.)*1.7);
-   float bands=sin(r*77.+a*4.)*.027;
-   vec3 red=mix(vec3(.43,.025,.061),vec3(.86,.18,.21),clamp(fiber+bands,0.,1.));
-   red+=fine*.045*vec3(1.,.23,.28);
-   red=mix(red,vec3(.20,.018,.038),smoothstep(.73,1.01,r)*.87);
-   red=mix(red,vec3(.47,.066,.095),soft(.40,r,.18)*.29);
-   float symbol=texture2D(mark,vec2(.5+q.x*.49,.5-q.y*.49)).a;
-   red=mix(red,vec3(.036,.012,.022),symbol*.98);
-   float inner=1.-smoothstep(.19,.214,r);
-   red=mix(red,vec3(.021,.008,.017),inner);
-   float side=abs(n.x);
-   float vessels=pow(max(0.,sin(46.*n.y+8.*n.x+2.*sin(17.*n.x+10.*n.y))),13.)*.10*smoothstep(.47,1.,side);
-   vec3 white=mix(vec3(.83,.79,.72),vec3(.61,.35,.39),smoothstep(.56,.98,side)*.53+vessels);
-   vec3 colour=mix(red,white,smoothstep(.979,1.015,r));
-   float lum=.68+.32*max(0.,dot(n,normalize(vec3(-.30,.62,.85))));
-   float lid=1.-.20*pow(abs(coord.y),2.45);
-   colour*=lum*lid;
-   vec2 glint=q-vec2(-.32,.46);
-   float focal=exp(-dot(glint*vec2(1.15,1.7),glint*vec2(1.15,1.7))*45.)*.61;
-   vec2 glint2=q-vec2(.4,-.32);
-   float rim=exp(-dot(glint2,glint2)*95.)*.14;
-   float crescent=soft(.92,r,.04)*smoothstep(.15,.95,q.y)*.13;
-   float wet=focal+rim+crescent;
-   colour=mix(colour,vec3(.99,.90,.86),clamp(wet,0.,.72));
-   gl_FragColor=vec4(colour,1.);
- }`;
- function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
- function init(){
-  if(ready||failed)return;
-  try{
-   gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});if(!gl)throw Error('WebGL indisponível');
-   const pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,vertex));frag=shader(gl.FRAGMENT_SHADER,pixel);gl.attachShader(pr,frag);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
-   const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-   const tex=document.createElement('canvas');tex.width=256;tex.height=256;
-   const ctx=tex.getContext('2d');ctx.scale(1.6,1.6);ctx.fillStyle='#000';const blade=new Path2D(document.getElementById('fd-itachi-blade').getAttribute('d'));
-   for(let i=0;i<3;i++){ctx.save();ctx.translate(80,80);ctx.rotate(i*Math.PI*2/3);ctx.translate(-80,-80);ctx.fill(blade);ctx.restore();}
-   const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);
-   uni={aspect:gl.getUniformLocation(pr,'invAspect'),gaze:gl.getUniformLocation(pr,'gaze')};gl.uniform1i(gl.getUniformLocation(pr,'mark'),0);
-   ready=true; eye.dataset.render='webgl';
-  }catch(e){failed=true; delete eye.dataset.render;}
- }
- function draw(){
-  frame=0;
-  if(scene.hidden||reduced.matches)return;
-  if(!ready)init();if(!ready)return;
-  const w=eye.clientWidth,h=eye.clientHeight;if(!w||!h)return;
-  const scale=Math.min(window.devicePixelRatio||1,1.7,1100/w), cw=Math.round(w*scale),ch=Math.round(h*scale);
-  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;gl.viewport(0,0,cw,ch);}
-  gl.uniform1f(uni.aspect,h/w);gl.uniform2f(uni.gaze,aimX,aimY);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- }
- function enqueue(){if(!scene.hidden&&!frame&&!failed&&!reduced.matches)frame=requestAnimationFrame(draw);}
- function point(e){const b=eye.getBoundingClientRect();if(!b.width||!b.height)return;aimX=.23*Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width/2)));aimY=-.087*Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/(b.height/2)));enqueue();}
- new MutationObserver(()=>{if(!scene.hidden){aimX=0;aimY=0;enqueue();}}).observe(scene,{attributes:true,attributeFilter:['hidden']});
- scene.addEventListener('pointermove',point,{passive:true});scene.addEventListener('pointerdown',point,{passive:true});
- window.addEventListener('resize',enqueue,{passive:true});reduced.addEventListener?.('change',enqueue);
- canvas.addEventListener('webglcontextlost',()=>{failed=true;delete eye.dataset.render;});
-})();
-</script><script>
-(()=>{
-const eye=document.getElementById('fd-eye'), scene=document.getElementById('fd-fire'), canvas=document.getElementById('fd-globe-cpu');
-if(!eye||!scene||!canvas||typeof MutationObserver!=='function')return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let ctx,tex,field,bitmap,frame=0,ax=0,ay=0,w=0,h=0;
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-function texture(){
- const tc=document.createElement('canvas');tc.width=tc.height=256;
- const t=tc.getContext('2d',{willReadFrequently:true});if(!t)return null;
- t.scale(1.6,1.6);t.fillStyle='#000';const blade=new Path2D(document.getElementById('fd-itachi-blade').getAttribute('d'));
- for(let k=0;k<3;k++){t.save();t.translate(80,80);t.rotate(k*Math.PI*2/3);t.translate(-80,-80);t.fill(blade);t.restore();}
- const mask=t.getImageData(0,0,256,256).data,img=new Uint8ClampedArray(mask.length);
- for(let y=0;y<256;y++)for(let x=0;x<256;x++){
-  const j=(y*256+x)*4,u=(x-128)/125.5,v=(128-y)/125.5,r=Math.hypot(u,v),a=Math.atan2(v,u);
-  const f=.5+.22*Math.sin(a*49+r*18)+.15*Math.sin(a*83-r*10)+.13*Math.sin(a*24+Math.sin(r*18)*2.6);
-  const grain=.5+.5*Math.sin(a*122+Math.sin(r*21)*2),rim=clamp((r-.72)*3.6,0,1),ink=Math.max(mask[j+3]/255,r<.19?1:0);
-  const shine=Math.exp(-34*((u+.33)**2+2.8*(v-.44)**2))*.70+Math.exp(-75*((u-.42)**2+(v+.37)**2))*.16;
-  img[j]=(115+99*f+grain*12-rim*83)*(1-ink*.94)*(1-shine)+shine*255;
-  img[j+1]=(14+31*f+grain*4-rim*20)*(1-ink*.87)*(1-shine)+shine*220;
-  img[j+2]=(24+30*f-rim*14)*(1-ink*.80)*(1-shine)+shine*209;
-  img[j+3]=255*clamp((1.008-r)*68,0,1);
- }
- return img;
+const shell=document.getElementById('fd-eye'),scene=document.getElementById('fd-fire'),cv=document.getElementById('fd-globe-cpu'),g=cv.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(!g)return;
+let W=580,H=300,T=0,form=4,squint=0,kick=0,look=[0,0],aim=[0,0],near=false,frame=0,start=null;
+const PI=Math.PI, clamp=x=>Math.max(0,Math.min(1,x)), m=(a,b,t)=>a+(b-a)*t, smo=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)}, add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,v)=>a.map(x=>x*v),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1));
+const poly=(pts,col)=>{g.beginPath();pts.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fillStyle=col;g.fill();if(typeof col==='string'&&col.startsWith('rgb(')){g.lineWidth=.32;g.strokeStyle=col;g.stroke()}};
+const line=(pts,col,w)=>{g.beginPath();pts.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke()};
+const shade=(a,f)=>'rgb('+a.map(v=>Math.min(255,Math.max(0,Math.round(v*f)))).join(',')+')';
+const rnd=(i)=>{let v=Math.sin(i*128.219+7.13)*43758.5453;return v-Math.floor(v)};
+function eye(p){const opening=smo(.55,.68,p),drop=smo(.705,.925,p);let cy=H*.48,cx=W*.5,ww=W*.463,hh=ww*.36*opening*m(1,.22,squint)+.3,r=ww*.423,lx=look[0],ly=look[1];
+g.clearRect(0,0,W,H);
+g.save();g.translate(cx,cy);g.beginPath();g.moveTo(-ww,7);g.bezierCurveTo(-ww*.65,-hh*.87,ww*.44,-hh*1.34,ww,-4);g.bezierCurveTo(ww*.51,hh*.87,-ww*.38,hh*1.19,-ww,7);g.closePath();g.clip();
+let sc=g.createRadialGradient(-ww*.18,-hh*.3,2,0,7,ww*1.12);sc.addColorStop(0,'#f4e4d5');sc.addColorStop(.60,'#c7adb3');sc.addColorStop(1,'#4f252c');g.fillStyle=sc;g.fillRect(-ww,-hh*1.5,ww*2,hh*3);
+for(let i=0;i<17;i++){let sign=i%2?-1:1,s=(rnd(i+77)-.5)*hh;line([[sign*ww,s], [sign*ww*.85,s*.87-3],[sign*ww*.72,s*.46+6]],'#62333e50',.8)}
+/* Iris wraps on a 3D spherical cap; gaze rotates its normal, not an image sticker. */
+const cap=[lx*ww*.20,-ly*ww*.14,0],normal=norm([lx*.36,ly*.30,-1]),eu=norm(cross([0,1,0],normal)),ev=cross(normal,eu);
+const cappt=(u,v)=>{let h=Math.sqrt(Math.max(0,1-u*u-v*v))*.33,a=add(add(mul(eu,-u),mul(ev,v)),mul(normal,h)),k=1.14/(1.14+a[2]*.33);return [cap[0]+a[0]*r*k,cap[1]-a[1]*r*k]};let rings=12,segs=64;
+for(let j=rings;j>0;j--)for(let i=0;i<segs;i++){let a=i/segs*2*PI,b=(i+1)/segs*2*PI,s=j/rings,q=(j-1)/rings;let f=(.78+.22*Math.sin(i*11.27+j*.51))*m(1.26,.55,s*s);let bases=[[205,91,61],[218,53,47],[232,37,41],[217,25,35],[216,15,29]],base=bases[form];let c=j===rings?[53,3,12]:[base[0]+Math.sin(i*3.2)*26,base[1]+j*1.1,base[2]+j*1.4];poly([cappt(s*Math.cos(a),s*Math.sin(a)),cappt(s*Math.cos(b),s*Math.sin(b)),cappt(q*Math.cos(b),q*Math.sin(b)),cappt(q*Math.cos(a),q*Math.sin(a))],shade(c,f))}
+let sp=p*.75+Math.sin(T*.55)*.035+kick*.48;if(form<3){for(let i=0;i<=form;i++){let a=i/(form+1)*2*PI+sp,at=cappt(Math.cos(a)*.59,Math.sin(a)*.59),at2=cappt(Math.cos(a+.15)*.64,Math.sin(a+.15)*.64);g.beginPath();g.arc(at[0],at[1],r*.112,0,2*PI);g.fillStyle='#12080e';g.fill();line([at,[m(at[0],at2[0],.7),at2[1]],at2],'#12080e',r*.11)}}else for(let i=0;i<3;i++){let a=i*2*PI/3+sp,blade=[];for(let j=0;j<=14;j++){let t=j/14,d=m(.13,.88,t),ang=a+t*(form===3?.38:.85);blade.push(cappt(Math.cos(ang)*d,Math.sin(ang)*d))}for(let j=14;j>=0;j--){let t=j/14,d=m(.17,.88,t),ang=a+t*(form===3?.38:.86)-(.09+.63*Math.sin(t*PI)**.82);blade.push(cappt(Math.cos(ang)*d,Math.sin(ang)*d))}poly(blade,'#13080c')}
+g.beginPath();let pc=cappt(0,0);g.ellipse(pc[0],pc[1],r*.22,r*.22,0,0,2*PI);g.fillStyle='#09070e';g.fill();g.beginPath();g.ellipse(pc[0]-r*.267,pc[1]-r*.34,r*.173,r*.078,-.36,0,2*PI);g.fillStyle='#ffffedc7';g.fill();g.restore();
+function lid(lo,w,color){let sign=lo?1:-1;g.beginPath();g.moveTo(cx-ww,cy+7);if(lo)g.bezierCurveTo(cx-ww*.4,cy+hh*1.19,cx+ww*.51,cy+hh*.87,cx+ww,cy-4);else g.bezierCurveTo(cx-ww*.65,cy-hh*.87,cx+ww*.44,cy-hh*1.34,cx+ww,cy-4);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+lid(false,8,'#04030a');lid(true,4,'#1b0911');if(opening>.1){line([[cx-ww*.80,cy-hh*.75],[cx-ww*.46,cy-hh*1.20],[cx+ww*.18,cy-hh*1.37],[cx+ww*.70,cy-hh*.92]],'#09040b',4);}
 }
-function size(){
- const ew=eye.clientWidth,eh=eye.clientHeight,scale=Math.min(1.25,460/ew);if(!ew||!eh)return false;
- const cw=Math.round(ew*scale),ch=Math.round(eh*scale);if(cw===w&&ch===h)return true;
- w=canvas.width=cw;h=canvas.height=ch;bitmap=ctx.createImageData(w,h);field=new Float32Array(w*h*5);
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const i=(y*w+x)*5,nx=((x+.5)/w*2-1)*.96,ny=(1-(y+.5)/h*2)*.96*h/w,nz=Math.sqrt(Math.max(.002,1-nx*nx-ny*ny));
-  const side=Math.abs(nx), vein=Math.pow(Math.max(0,Math.sin(46*ny+8*nx+2*Math.sin(17*nx+10*ny))),13)*clamp((side-.49)*2,0,1);
-  field[i]=nx;field[i+1]=ny;field[i+2]=nz;
-  field[i+3]=(.68+.32*Math.max(0,-.3*nx+.51*ny+.81*nz))*(1-.16*Math.pow(Math.abs((y+.5)/h*2-1),2.25));
-  field[i+4]=clamp((side-.48)*1.51,0,.64)+vein*.11;
- }
- return true;
+
+function queue(){if(!frame&&!scene.hidden&&!reduced.matches)frame=requestAnimationFrame(render);}
+function render(now){
+ frame=0;if(scene.hidden||reduced.matches)return;
+ if(start===null)start=now;
+ const scale=Math.min(devicePixelRatio||1,1.5,860/Math.max(1,cv.clientWidth));
+ const w=Math.round(cv.clientWidth*scale),h=Math.round(cv.clientHeight*scale);
+ if(!w||!h)return;
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+ g.setTransform(w/W,0,0,h/H,0,0);
+ const secs=(now-start)/1000,p=.549+.133*smo(.86,1.94,secs);
+ look=look.map((v,i)=>m(v,aim[i],.19));squint=m(squint,near?1:0,.17);
+ T=Math.min(secs,1.94);eye(p);shell.dataset.frame='original';
+ if(secs<1.94||Math.abs(aim[0]-look[0])+Math.abs(aim[1]-look[1])+Math.abs((near?1:0)-squint)>.009)queue();
 }
-function draw(){
- frame=0;if(scene.hidden||eye.dataset.render==='webgl'||reduced.matches)return;
- try{
-  ctx||=canvas.getContext('2d',{alpha:false});tex||=texture();if(!ctx||!tex||!size())return;
-  const sx=Math.sin(ax),cx=Math.cos(ax),sy=Math.sin(ay),cy=Math.cos(ay),pixels=bitmap.data;
-  for(let i=0,j=0;i<field.length;i+=5,j+=4){
-   const nx=field[i],ny=field[i+1],nz=field[i+2],light=field[i+3],side=field[i+4];
-   const u=(nx*cx-nz*sx)/.408,v=(ny*cy-sy*(nx*sx+nz*cx))/.408;
-   const ix=(128+125.5*u)|0,iy=(128-125.5*v)|0,off=(iy*256+ix)*4;
-   const a=ix>=0&&ix<256&&iy>=0&&iy<256?tex[off+3]/255:0;
-   pixels[j]=light*((212-62*side)*(1-a)+(a?tex[off]*a:0));
-   pixels[j+1]=light*((201-99*side)*(1-a)+(a?tex[off+1]*a:0));
-   pixels[j+2]=light*((187-87*side)*(1-a)+(a?tex[off+2]*a:0));pixels[j+3]=255;
-  }
-  ctx.putImageData(bitmap,0,0);
-  eye.dataset.render='sphere-canvas';
- }catch(e){if(eye.dataset.render==='sphere-canvas')delete eye.dataset.render;}
+function reset(){
+ cancelAnimationFrame(frame);frame=0;start=null;look=[0,0];aim=[0,0];near=false;squint=0;
+ delete shell.dataset.render;delete shell.dataset.frame;
+ if(!scene.hidden&&!reduced.matches){shell.dataset.render='original-preview';queue();}
 }
-function enqueue(){if(!scene.hidden&&!frame&&!reduced.matches)frame=requestAnimationFrame(draw);}
-function gaze(e){const b=eye.getBoundingClientRect();if(!b.width||!b.height)return;ax=.23*clamp((e.clientX-b.left)/b.width*2-1,-1,1);ay=-.10*clamp((e.clientY-b.top)/b.height*2-1,-1,1);enqueue();}
-new MutationObserver(()=>{if(!scene.hidden){ax=0;ay=0;enqueue();}}).observe(scene,{attributes:true,attributeFilter:['hidden']});
-scene.addEventListener('pointermove',gaze,{passive:true});scene.addEventListener('pointerdown',gaze,{passive:true});
-window.addEventListener('resize',enqueue,{passive:true});reduced.addEventListener?.('change',enqueue);
+function point(e){
+ const b=shell.getBoundingClientRect();if(!b.width||!b.height)return;
+ aim=[clamp((e.clientX-b.left)/b.width)*2-1,clamp((e.clientY-b.top)/b.height)*2-1];
+ near=Math.hypot(aim[0]*1.8,aim[1]*2.6)<.43;queue();
+}
+const clear=()=>{aim=[0,0];near=false;queue()};
+new MutationObserver(reset).observe(scene,{attributes:true,attributeFilter:['hidden']});
+scene.addEventListener('pointermove',point,{passive:true});
+scene.addEventListener('pointerdown',point,{passive:true});
+scene.addEventListener('pointerleave',clear);
+scene.addEventListener('pointercancel',clear);
+scene.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')clear()});
+window.addEventListener('resize',queue,{passive:true});
+reduced.addEventListener('change',reset);reset();
 })();
 </script></body>
 </html>
