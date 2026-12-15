@@ -436,9 +436,9 @@ body.fd-on{overflow:hidden}
 @keyframes fd-raven-r{0%,100%{transform:rotate(-33deg) scaleY(.88)}54%{transform:rotate(30deg) scaleY(.59)}}
 @keyframes fd-crow-arc{
  0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--bank)) scale(.08)}
- 13%{opacity:1;transform:translate(calc(-50% + var(--near-x)),calc(-50% + var(--near-y))) rotate(var(--bank)) scale(.33)}
- 49%{opacity:1;transform:translate(calc(-50% + var(--bend-x)),calc(-50% + var(--bend-y))) rotate(var(--tilt)) scale(var(--middle))}
- 81%{opacity:1}
+ 13%{opacity:var(--ink-opacity,1);transform:translate(calc(-50% + var(--near-x)),calc(-50% + var(--near-y))) rotate(var(--bank)) scale(.33)}
+ 49%{opacity:var(--ink-opacity,1);transform:translate(calc(-50% + var(--bend-x)),calc(-50% + var(--bend-y))) rotate(var(--tilt)) scale(var(--middle))}
+ 81%{opacity:var(--ink-opacity,1)}
  100%{opacity:0;transform:translate(calc(-50% + var(--exit-x)),calc(-50% + var(--exit-y))) rotate(var(--end-bank)) scale(var(--final))}
 }
 @media(prefers-reduced-motion:reduce){.fd-uchiha-drop{display:none}.fd-uchiha-trail{stroke-dashoffset:0;animation:none}}
@@ -487,6 +487,11 @@ body.fd-on{overflow:hidden}
 .fd-shout-burst{position:absolute;left:50%;top:51%;width:89%;height:34%;transform:translate(-50%,-50%) rotate(-8deg) scale(.84);background:#14060e;opacity:0;clip-path:polygon(0 50%,20% 45%,3% 18%,26% 33%,22% 7%,36% 29%,44% 1%,49% 28%,63% 3%,61% 29%,78% 8%,73% 32%,98% 21%,83% 42%,100% 48%,83% 57%,98% 82%,73% 69%,78% 93%,60% 73%,54% 100%,47% 75%,37% 99%,35% 71%,15% 95%,22% 69%,1% 78%,18% 59%);transition:opacity .13s,transform .24s cubic-bezier(.21,1.25,.35,1)}
 .fd-burn-stage[data-balloon="on"] .fd-shout-burst{opacity:.9;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
 @media(prefers-reduced-motion:reduce){.fd-eye-redglow{display:none}}
+ .fd-fire .fd-crow{--ink-opacity:1}
+.fd-fire .fd-crow--far{z-index:0;--ink-opacity:.72;filter:drop-shadow(0 1px 1px #65173055)}
+.fd-fire .fd-crow--mid{z-index:1;--ink-opacity:.94}
+.fd-fire .fd-crow--near{z-index:2;filter:drop-shadow(1px 3px 3px #24020ccc)}
+.fd-fire .fd-crow .fd-raven-wing{animation-iteration-count:var(--beats,8)}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -753,11 +758,20 @@ body.fd-on{overflow:hidden}
  const wingL='M96 52Q77 34 57 24Q32 13 6 11Q9 22 27 29L12 27Q14 37 37 45L22 43Q31 54 51 57L34 58Q49 70 70 70L58 76Q80 76 98 63Z';
  const wingR='M104 52Q123 34 143 24Q168 13 194 11Q191 22 173 29L188 27Q186 37 163 45L178 43Q169 54 149 57L166 58Q151 70 130 70L142 76Q120 76 102 63Z';
  const raven='M94 70Q82 61 87 51Q90 44 95 42Q94 32 100 28Q110 26 116 35L128 38 115 43Q120 51 114 63L111 70 119 86 106 81 100 93 93 81 82 85Z';
- const flock=[[-59,-43,2.16,2.9,1.4],[61,-35,2.28,2.85,1.55],[-55,37,2.42,2.32,1.8],[56,30,2.53,2.7,1.85],[-20,-59,2.68,3.05,.96],[26,-61,2.72,3.25,1.12],[-64,-9,2.8,3.15,1.14],[67,-5,2.89,2.8,1.42],[-49,54,3.05,2.62,1.72],[55,48,3.12,2.68,1.58],[-35,-51,3.24,2.68,.83],[44,-54,3.31,2.61,.92]];
- for(const [x,y,t,d,k] of flock){
-  const sg=Math.sign(x), props='--launch:'+(t+1.37).toFixed(2)+'s;--flight:'+d+'s;--bird-size:'+Math.round(57*k)+'px;--beat:'+(.43+(t%1)*.22).toFixed(2)+'s;--phase:-'+(t%1).toFixed(2)+'s;--near-x:'+(x*.095)+'vw;--near-y:'+(y*.085)+'vh;--bend-x:'+(x*.46)+'vw;--bend-y:'+(y*.50-9)+'vh;--exit-x:'+x+'vw;--exit-y:'+y+'vh;--bank:'+(sg*14)+'deg;--tilt:'+(sg*-15)+'deg;--end-bank:'+(sg*27)+'deg;--middle:'+k+';--final:'+(k*1.65);
-  $('fd-crows').insertAdjacentHTML('beforeend','<svg class="fd-crow" viewBox="0 0 200 100" style="'+props+'"><path class="fd-raven-wing fd-raven-l" d="'+wingL+'" fill="#0c0a10"/><path class="fd-raven-wing fd-raven-r" d="'+wingR+'" fill="#120d15"/><path d="'+raven+'" fill="#0a070c"/><circle cx="108" cy="36" r="1.8" fill="#8e5260"/></svg>');
- }
+ /* FLOCK START */
+ const flock=[
+  [-59,-43,2.16,2.9,1.4,'mid'],[61,-35,2.28,2.85,1.55,'mid'],[-55,37,2.42,2.32,1.8,'near'],[56,30,2.53,2.7,1.85,'near'],[-20,-59,2.68,3.05,.96,'mid'],[26,-61,2.72,3.25,1.12,'mid'],[-64,-9,2.8,3.15,1.14,'mid'],[67,-5,2.89,2.8,1.42,'mid'],[-49,54,3.05,2.62,1.72,'near'],[55,48,3.12,2.68,1.58,'near'],[-35,-51,3.24,2.68,.83,'mid'],[44,-54,3.31,2.61,.92,'mid'],
+  [-32,-63,2.18,2.47,.70,'far'],[37,-50,2.32,2.54,.65,'far'],[-71,32,2.48,2.43,.93,'far'],[24,65,2.61,2.66,.72,'far'],[-28,59,2.77,2.6,.73,'far'],[64,-40,2.94,2.55,.82,'far'],[-74,-32,3.11,2.59,.86,'far'],[69,44,3.34,2.52,1.08,'mid'],
+  [-70,58,3.53,2.48,1.68,'near'],[79,-53,3.70,2.53,1.72,'near'],[43,-69,3.87,2.46,.83,'far'],[-49,-67,4.02,2.61,.72,'far'],[-62,60,4.16,2.54,1.19,'mid'],[68,56,4.32,2.42,1.24,'mid'],[54,-63,4.49,2.27,.72,'far'],[-69,-50,4.68,2.27,1.03,'mid'],[-40,72,4.83,2.27,.86,'far'],[73,-46,4.98,2.24,1.17,'mid']
+ ];
+ /* FLOCK END */
+ const birds=$('fd-crows');
+ birds.innerHTML=flock.map(([x,y,t,d,k,depth],i)=>{
+  const direction=Math.sign(x), launch=t+1.37, beat=.40+(t%1)*.25, k2=depth==='far'?.92:1;
+  const turn=direction*(9+i%6*2), loops=Math.ceil((d+.66)/beat)+1;
+  const props='--launch:'+launch.toFixed(2)+'s;--flight:'+d+'s;--bird-size:'+Math.round(57*k)+'px;--beat:'+beat.toFixed(2)+'s;--phase:'+(launch-(i%6)*beat*.162).toFixed(2)+'s;--beats:'+loops+';--near-x:'+(x*.095)+'vw;--near-y:'+(y*.085)+'vh;--bend-x:'+(x*.46)+'vw;--bend-y:'+(y*.50-9+i%5*3)+'vh;--exit-x:'+x+'vw;--exit-y:'+y+'vh;--bank:'+turn+'deg;--tilt:'+(direction*-15)+'deg;--end-bank:'+(direction*27)+'deg;--middle:'+(k*k2)+';--final:'+(k*(depth==='far'?1.04:1.65));
+  return '<svg class="fd-crow fd-crow--'+depth+'" viewBox="0 0 200 100" style="'+props+'"><path class="fd-raven-wing fd-raven-l" d="'+wingL+'" fill="#0c0a10"/><path class="fd-raven-wing fd-raven-r" d="'+wingR+'" fill="#120d15"/><path d="'+raven+'" fill="#0a070c"/><circle cx="108" cy="36" r="1.8" fill="#8e5260"/></svg>';
+ }).join('');
  for(let i=0;i<44;i++){let x=(i%2?76:14)+(i*19%13),y=25+(i*23%57); $('fd-sparks').insertAdjacentHTML('beforeend','<i style="--x:'+x+'%;--y:'+y+'%;--s:'+(2+i%4)+'px;--delay:'+(i%17*.079)+'s;--dx:'+((i*29%105)-52)+'px"></i>');}
  function start(focus=false){app.hidden=false;main.inert=true;old.inert=true;document.body.classList.add('fd-on');draw('shop',focus);}
  if(!location.hash||location.hash==='#capa')start();
