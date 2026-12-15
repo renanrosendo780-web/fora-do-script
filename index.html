@@ -502,6 +502,52 @@ body.fd-on{overflow:hidden}
 .fd-fire .fd-crow--mid{z-index:1;--ink-opacity:.94}
 .fd-fire .fd-crow--near{z-index:2;filter:drop-shadow(1px 3px 3px #24020ccc)}
 .fd-fire .fd-crow .fd-raven-wing{animation-iteration-count:var(--beats,8)}
+/* Night archive — only the project chapter, not the comic or bookstore. */
+#projetos.ak-chapter{--ak-paper:#f3e5de;--ak-copy:#c6adae;--ak-ink:#100b10;--ak-red:#e54d61;--ak-line:#62313e;color:var(--ak-paper);position:relative;isolation:isolate;margin-top:clamp(30px,6vw,92px);background:var(--ak-ink);box-shadow:0 0 0 100vmax var(--ak-ink);clip-path:inset(0 -100vmax);scroll-margin-top:0}
+.ak-chapter a:focus-visible,.ak-chapter summary:focus-visible{outline:2px solid #ffad9c;outline-offset:5px}
+.ak-hero{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(430px,60vw,635px);display:flex;align-items:end;background:#110910;border:1px solid var(--ak-line);margin:0;padding:clamp(24px,5.5vw,85px)}
+.ak-hero .ak-land{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+.ak-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10080ee8 0%,#10080e9a 41%,#10080e12 74%),linear-gradient(0deg,#10080efa,transparent 66%);pointer-events:none}
+.ak-intro{max-width:650px;position:relative}
+.ak-eyebrow,.ak-tag,.ak-quick a,.ak-rail,.ak-skill small,.ak-subtitle{font:700 clamp(.64rem,1.1vw,.76rem)/1.45 ui-monospace,monospace;letter-spacing:.145em;text-transform:uppercase}
+.ak-eyebrow,.ak-tag{color:#ff8f9b}
+.ak-hero h2{font:900 clamp(3rem,9vw,8.6rem)/.84 Georgia,serif;letter-spacing:-.087em;margin:.16em 0;color:#fff1e7;text-transform:uppercase;text-shadow:4px 5px #100a0f}
+.ak-hero .ak-dek{color:#f0cfce;max-width:34ch;font:400 clamp(.99rem,1.7vw,1.25rem)/1.55 system-ui,sans-serif;margin:1.15rem 0 1.65rem}
+.ak-quick{display:flex;gap:12px;flex-wrap:wrap}.ak-quick a{padding:12px 15px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1px solid #9e4152;background:#35101ae6;color:#fff1e7;text-decoration:none}.ak-quick a:first-child{background:#a72a45;border-color:#d75970}.ak-quick a:hover{background:#7a2642}
+.ak-rail{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;border:1px solid var(--ak-line);border-top:0;padding:11px clamp(13px,4vw,28px);color:#e29ba5}
+.ak-chapter :is(.work,.expanded,.ak-skills){padding:clamp(30px,5.6vw,77px) clamp(0px,3vw,38px);margin:0;border:0;}
+.ak-chapter :is(.subhead h2,.ak-skills h2){font:850 clamp(2.8rem,6vw,5.2rem)/.92 Georgia,serif;letter-spacing:-.065em;color:#f8eae2;margin:6px 0 14px}
+.ak-chapter :is(.kicker,.meta,.folio-code,.paneltag,.takeaway span){color:#ff8f9b}
+.ak-chapter :is(.rule){background:#7e3447}
+.ak-chapter :is(.case,.feature,.diagram,.chapter-note,.takeaway){background:#1d111a;color:var(--ak-paper);border-color:#693446;box-shadow:none}
+.ak-chapter :is(.case h3,.feature h3){color:#fff1e7}
+.ak-chapter :is(.case p,.feature p,.chapter-dek){color:var(--ak-copy)}
+.ak-chapter .proof{background:radial-gradient(circle at 50% 50%,#5a1424,#200e18 43%,#160d15 73%);color:#f67c8b;border-color:#693446}
+.ak-chapter .proof .num{color:#f1a2a8}
+.ak-chapter details{border-color:#6e4051}.ak-chapter summary,.ak-chapter .index a,.ak-chapter .editionnote a{color:#f7bbc2;background:#27131f;border-color:#6a3546;text-decoration:none}
+.ak-chapter .editionnote{border-color:#693446;margin:0;padding-inline:clamp(0px,3vw,38px)}
+.ak-chapter .ak-skills{border-top:1px solid #60313e;border-bottom:1px solid #60313e}
+.ak-skills .ak-dek{color:var(--ak-copy);max-width:58ch; line-height:1.6;margin:0 0 20px}
+.ak-skills-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.ak-skill{min-width:0;border:1px solid #653544;background:#1d111a;padding:clamp(14px,2.5vw,24px)}
+.ak-skill small{color:#f98a98}.ak-skill h3{margin:8px 0;font:800 1.25rem/1.15 system-ui,sans-serif;color:#fff1e7}.ak-skill p{margin:0;color:#dbbfc5;font:400 .94rem/1.6 system-ui,sans-serif}
+.ak-chapter #bastidores .diagram{color:#ff8899}.ak-chapter #bastidores .feature-copy{background:transparent}
+.ak-signoff{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:22px 0 30px;border-top:1px solid #62313e;color:#cc999e;font:650 .75rem/1.5 ui-monospace,monospace}
+.ak-signoff a{color:#ffd1cd}.ak-hero:focus{outline:none}
+@media(max-width:660px){.ak-hero{min-height:475px;padding:22px 16px}.ak-hero::after{background:linear-gradient(0deg,#10080ef8 7%,#10080ed5 30%,transparent 82%)}.ak-hero h2{font-size:clamp(3rem,13vw,5.5rem)}.ak-skills-grid{grid-template-columns:1fr;gap:9px}.ak-chapter .grid{grid-template-columns:1fr}.ak-quick{gap:7px}.ak-quick a{padding-inline:11px}.ak-rail{letter-spacing:.08em}}
+#ak-transition[hidden]{display:none!important}
+#ak-transition{position:fixed;inset:0;z-index:10050;pointer-events:none;overflow:hidden;isolation:isolate}
+#ak-transition .ak-blackout{position:absolute;inset:0;background:#0c080d;opacity:0}
+#ak-transition[data-flight] .ak-blackout{animation:ak-cover 1.84s linear both}
+#ak-transition .ak-raven{position:absolute;left:50%;top:50%;width:var(--ak-size);overflow:visible;opacity:0;filter:drop-shadow(0 1px 1px #98223e51)}
+#ak-transition[data-flight] .ak-raven{animation:ak-fly var(--ak-time) var(--ak-delay) cubic-bezier(.41,.08,.64,.8) both}
+#ak-transition .ak-raven path{fill:#0d0910}.ak-raven .ak-wing{transform-box:fill-box;transform-origin:100% 60%}.ak-raven .ak-wing + .ak-wing{transform-origin:0% 60%}
+#ak-transition[data-flight] .ak-wing{animation:ak-flap .26s var(--ak-delay) 7 alternate ease-in-out}
+#ak-transition[data-flight] .ak-wing + .ak-wing{animation-delay:calc(var(--ak-delay) + .033s)}
+@keyframes ak-cover{0%,16%,100%{opacity:0}40%,57%{opacity:1}82%{opacity:.3}}
+@keyframes ak-fly{0%{transform:translate(calc(-50% + var(--ak-x0)),calc(-50% + var(--ak-y0))) rotate(var(--ak-lean)) scale(.12);opacity:0}18%{opacity:1}51%{transform:translate(calc(-50% + var(--ak-mid-x)),calc(-50% + var(--ak-mid-y))) rotate(var(--ak-lean)) scale(.91);opacity:1}100%{transform:translate(calc(-50% + var(--ak-x1)),calc(-50% + var(--ak-y1))) rotate(calc(var(--ak-lean) * -.5)) scale(1.23);opacity:1}}
+@keyframes ak-flap{from{transform:skewY(-14deg) scaleY(.56)}to{transform:skewY(7deg) scaleY(1.12)}}
+@media(prefers-reduced-motion:reduce){#ak-transition{display:none!important}}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -538,8 +584,54 @@ body.fd-on{overflow:hidden}
   <div class="chapter-note"><b>O que quero construir a seguir</b><p>Interfaces que funcionem bem em telas pequenas, automações que economizem etapas e ferramentas de IA que deixem claro quando não sabem responder.</p></div>
 </section>
 
-    <section class="work" id="projetos" aria-labelledby="work-title">
-      <div class="subhead"><div><p class="kicker">Capítulo 04 · Trabalho selecionado</p><h2 id="work-title">Os projetos</h2></div><div class="rule" aria-hidden="true"></div></div>
+    <section class="ak-chapter" id="projetos" aria-labelledby="ak-title">
+<div class="ak-hero" tabindex="-1" id="ak-hero" aria-labelledby="ak-title">
+  <svg class="ak-land" viewBox="0 0 1000 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" role="presentation">
+    <defs>
+      <linearGradient id="ak-sky" x2=".2" y2="1"><stop stop-color="#180918"/><stop offset=".57" stop-color="#75203c"/><stop offset="1" stop-color="#180b23"/></linearGradient>
+      <radialGradient id="ak-moon"><stop stop-color="#f47d78"/><stop offset=".68" stop-color="#ba3f53"/><stop offset="1" stop-color="#842c48"/></radialGradient>
+      <linearGradient id="ak-cloak" x2=".9" y2="1"><stop stop-color="#382538"/><stop offset=".22" stop-color="#201524"/><stop offset=".66" stop-color="#100a14"/><stop offset="1" stop-color="#251024"/></linearGradient>
+      <pattern id="ak-rain" width="42" height="68" patternUnits="userSpaceOnUse" patternTransform="rotate(11)"><path d="M4 5v29m15 4v15m17-44v21" stroke="#ffc3c7" opacity=".19" stroke-width="1"/></pattern>
+      <pattern id="ak-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0V5" stroke="#d48699" opacity=".17" stroke-width="1"/></pattern>
+      <path id="ak-cloud-path" d="M4 43c6-9 20-7 26-17C36 11 48 6 60 9c9 2 13 8 14 14 9-9 23-8 31-1 6 5 8 11 6 17 10 1 15 8 11 13-7 8-28 8-40 7H23C8 59 0 54 4 43Z"/>
+      <path id="ak-far-bird" d="M0 13Q12 4 26 8L32 12L38 8Q50 4 64 13L49 13l-7 4-7-1-3 4-4-4-7 1-7-4Z"/>
+    </defs>
+    <path fill="url(#ak-sky)" d="M0 0h1000v600H0Z"/>
+    <circle cx="735" cy="222" r="209" fill="#9b3754" opacity=".19"/><circle cx="735" cy="222" r="181" fill="url(#ak-moon)" stroke="#ff8986" stroke-opacity=".55"/>
+    <circle cx="735" cy="222" r="175" fill="url(#ak-hatch)" opacity=".63"/>
+    <g fill="#6b2443" opacity=".44"><path d="m468 155 116-12 50 8 89-5 30 10 165 3-35 10-133-2-121 13-87-5-74 1Zm75 73 130-14 96 5 178-4-56 13-81 13-134-7-100 10-43-4Zm80 73 77-11 89 7 158-11-53 17-162 3-42 11Z"/></g>
+    <path fill="#2b142b" d="M0 381l76-24 26 7 72-35 65 20 41-27 52 10 47-17 126 60 48-4 53 14 58-43 62 26 57-39 39 29 52-11 54-35 72 33V600H0Z"/>
+    <path fill="#1b1122" d="m0 459 74-54 51 22 88-38 119 49 72-17 88 52 58-25 68 9 76-28 30 25 81-42 78 24 117-52v216H0Z"/>
+    <g fill="#201121" stroke="#56263b" stroke-width="2"><path d="m849 461 39-18 43 17-12 4h-60Z M868 464h43v65h-43Z M852 483l39-16 42 15-13 5h-57Z M843 513l50-21 54 23-17 5h-71Z"/><path d="m931 472 25-16 28 13-7 6h-40Z M946 476h23v48h-23Z M929 495l27-15 32 14-6 7h-46Z"/></g>
+    <g fill="#170b16"><use href="#ak-far-bird" transform="translate(539 125) rotate(-14) scale(.77)"/><use href="#ak-far-bird" transform="translate(812 106) rotate(16) scale(.68)"/><use href="#ak-far-bird" transform="translate(918 149) rotate(22) scale(1.1)"/><use href="#ak-far-bird" transform="translate(589 230) rotate(-8) scale(.48)"/></g>
+    <g stroke="#8b495b" stroke-width="1.55" stroke-linejoin="round">
+      <path d="M646 341c-17 8-38 27-44 51l-37 208h343l-49-204c-7-25-33-45-57-54l-20 45-43 17-51-21Z" fill="url(#ak-cloak)"/>
+      <path d="M673 345l-26-36 14-3-13-25 15-4-10-31 19-11 3-26 29-15 30 4 20-10 27 19 18 1 7 32 13 5-12 26 7 22-13 32-27 25Z" fill="#18101c"/>
+      <path d="M683 257q57-23 99 5l-2 49-19 31-62 1-20-31Z" fill="#75424e"/>
+      <path d="M676 250q58-25 112 1l-5 21q-49-14-104 3Z" fill="#211521"/>
+      <path d="M703 247q28-6 54-3l3 15q-26-2-56 5Z" fill="#785763"/><path d="M714 256q14-12 30-2" fill="none" stroke="#221729"/><path d="m718 260 26-15" stroke="#442936"/>
+      <path d="M677 273q9-11 24-11l-13 62-8-3-10-33Zm79-11 21-2 19 13-12 48-10 10Z" fill="#18101c"/>
+      <path d="M694 287q12-6 27 1l-1 6q-16-1-25-2Zm49 0q13-8 27-4l-1 7q-13 4-27 3Z" fill="#e46568" stroke="#452330"/>
+      <circle cx="710" cy="290" r="2.6" fill="#301326" stroke="none"/><circle cx="754" cy="289" r="2.6" fill="#301326" stroke="none"/>
+      <path d="M700 299l10 13m53-15-8 14" fill="none" stroke="#422032"/>
+      <path d="m655 320 42 10 36 21 30-14 32-19 15 69-60 63-27 150h-37l16-168-44-45Z" fill="#1c1223"/>
+      <path d="m660 332 20 36 55 37 53-38 7-36-32 25-27 24-24-23Z" fill="#2d182b"/><path d="m735 405-19 195m-87-194-27 169m227-164 34 168" fill="none" stroke="#4b2d46" stroke-width="2"/>
+      <g fill="#ad284d" stroke="#f1a1a3" stroke-width="2.9"><use href="#ak-cloud-path" transform="translate(589 440) rotate(-12) scale(.7)"/><use href="#ak-cloud-path" transform="translate(763 482) rotate(12) scale(.68)"/></g>
+    </g>
+    <path fill="url(#ak-rain)" d="M0 0h1000v600H0Z"/>
+    <path d="M0 524q231-46 402-5t337 7q143-53 261-1v75H0Z" fill="#1c1024" opacity=".54"/>
+  </svg>
+  <div class="ak-intro">
+    <p class="ak-eyebrow">Capítulo 04 · Akatsuki</p>
+    <h2 id="ak-title">Sob a <br>lua rubra</h2>
+    <p class="ak-dek">Meus projetos e as habilidades que usei pra tirar cada ideia do papel.</p>
+    <nav class="ak-quick" aria-label="Neste capítulo"><a href="#missoes">Ver projetos ↓</a><a href="#skills">Minhas skills ↓</a></nav>
+  </div>
+</div>
+<div class="ak-rail" aria-hidden="true"><span>Fora do Script / Arquivo de missões</span><span>Renan Rosendo · Brasília, DF</span></div>
+
+    <section class="work" id="missoes" aria-labelledby="work-title">
+      <div class="subhead"><div><p class="kicker">Arquivo 01 · Missões</p><h2 id="work-title">Projetos</h2></div><div class="rule" aria-hidden="true"></div></div>
       <div class="grid">
         <article class="case"><div class="proof" aria-hidden="true"><span class="num">01</span><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 27c-8-8-22-10-35-6v49c14-3 26-2 35 6 9-8 21-9 35-6V21c-13-4-27-2-35 6v49M22 36c8-1 14 1 18 3m-18 8c8-1 14 1 18 3m16-11c4-2 10-4 18-3m-18 14c4-2 10-4 18-3"/><path d="M23 80h51" stroke-width="2"/></svg><span class="folio-code">EDTECH</span></div><div class="case-body"><div class="meta">Educação · Web</div><h3>Tupã</h3><p>Projeto educacional que reúne prática de questões, acompanhamento de progresso e experiências interativas de estudo.</p><details><summary>Minha atuação</summary><p>Criação do conceito e prototipagem da experiência de estudo. Projeto em desenvolvimento.</p></details></div></article>
         <article class="case"><div class="proof" aria-hidden="true"><span class="num">02</span><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="12" y="18" width="72" height="60" rx="4"/><path d="M12 31h72M25 44l11 11-11 11m20 0h24M23 25h2m8 0h2"/></svg><span class="folio-code">AUTOMAÇÃO</span></div><div class="case-body"><div class="meta">IA aplicada · Atalhos iOS</div><h3>JARVIS</h3><p>Assistente pessoal que combina comandos de voz, IA, memória e atalhos para organizar tarefas do dia a dia.</p><details><summary>Minha atuação</summary><p>Desenhei fluxos de comando e resposta para reunir registros, hábitos e relatórios em um só lugar.</p></details></div></article>
@@ -548,6 +640,16 @@ body.fd-on{overflow:hidden}
       </div>
     </section>
 
+<section class="ak-skills" id="skills" aria-labelledby="skills-title">
+  <p class="ak-eyebrow">Arquivo 02 · Habilidades</p>
+  <h2 id="skills-title">Minhas skills</h2>
+  <p class="ak-dek">Ferramentas que uso pra construir as interfaces, testar as ideias e automatizar o que se repete.</p>
+  <ul class="ak-skills-grid">
+    <li class="ak-skill"><small>01 / Front-end</small><h3>Interface e interação</h3><p>HTML, CSS e JavaScript para sites responsivos e animações interativas.</p></li>
+    <li class="ak-skill"><small>02 / Desenvolvimento</small><h3>Lógica e protótipos</h3><p>JavaScript e Node.js para estruturar a lógica dos projetos e testar fluxos.</p></li>
+    <li class="ak-skill"><small>03 / IA aplicada</small><h3>Automação e atalhos</h3><p>IA e Atalhos do iOS para transformar comandos em ações do dia a dia.</p></li>
+  </ul>
+</section>
     <div class="editionnote"><a href="#bastidores">Continue: bastidores dos projetos ↓</a></div>
 
 <section class="expanded" id="bastidores" aria-labelledby="bastidores-title">
@@ -570,6 +672,8 @@ body.fd-on{overflow:hidden}
     </figure>
     <div class="feature-copy"><p class="meta">02 · JARVIS / Automação</p><h3>Um comando, uma ação</h3><p>Em vez de começar com um assistente que promete fazer tudo, desenhei atalhos para rotinas específicas, com respostas fáceis de conferir.</p><div class="takeaway"><span>Decisão de produto</span><p>Separar o que foi registrado do que ainda precisa ser confirmado.</p></div></div>
   </article>
+</section>
+<div class="ak-signoff"><span>Fim do capítulo / Fora do Script</span><a href="#ak-hero">Voltar ao início do capítulo ↑</a></div>
 </section>
   </main>
   <footer class="end"><span>Edição pública / Fora do Script</span><a href="#capa" class="book-return" id="voltar-capa">Voltar à capa</a></footer>
@@ -696,6 +800,7 @@ body.fd-on{overflow:hidden}
  </div>
  <footer class="fd-foot"><div id="fd-caption" class="fd-caption" aria-live="polite"></div><button id="fd-enter" class="fd-primary" type="button">Entrar na loja ↗</button><button type="button" id="fd-open-shortcut" hidden>Mostrar abrir HQ</button><div class="fd-turn-controls" id="fd-controls" hidden><button type="button" id="fd-prev" aria-label="Página anterior">←</button><div id="fd-dots" class="fd-dots" aria-hidden="true"><b></b><b></b><b></b></div><button type="button" id="fd-next">Virar página →</button></div></footer>
 </section>
+<div id="ak-transition" aria-hidden="true" hidden><div class="ak-blackout"></div></div>
 <script>(()=>{
  const $=id=>document.getElementById(id), app=$('fd-cine'), main=document.querySelector('.wrap'), old=$('capa');
  const panels={shop:$('fd-shop'),book:$('fd-display'),pages:$('fd-pages'),fire:$('fd-fire')};
@@ -767,12 +872,12 @@ body.fd-on{overflow:hidden}
   timer=setTimeout(()=>draw('book'),reduced.matches?1:4380);
  }
  function offer(focus=true){if(scene==='book'){open.hidden=false;if(focus)open.focus();}}
- function exit(){
+ function openProjects(){
   stop();stopSound();scene='off';soundLabel();app.dataset.scene='off';app.hidden=true;old.inert=false;document.body.classList.remove('fd-on');
   try{history.replaceState(null,'','#projetos');window.dispatchEvent(new PopStateEvent('popstate'));}
   catch{location.hash='projetos';}
   main.inert=false;
-  const proj=$('projetos');proj.setAttribute('tabindex','-1');proj.scrollIntoView({block:'start',behavior:'instant'});proj.focus({preventScroll:true});
+  $('projetos').scrollIntoView({block:'start',behavior:'instant'});$('ak-hero').focus({preventScroll:true});
  }
  function step(d){
   if(scene!=='pages'||turn)return;
@@ -784,7 +889,7 @@ body.fd-on{overflow:hidden}
   paper.dataset.turn=d>0?'next':'prev';
   timer=setTimeout(()=>{page+=d;renderPage();timer=setTimeout(()=>{delete paper.dataset.turn;turn=false;},610);},540);
  }
- enter.onclick=launch;shortcut.onclick=()=>offer();open.onclick=()=>draw('pages');skip.onclick=exit;end.onclick=exit;prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ enter.onclick=launch;shortcut.onclick=()=>offer();open.onclick=()=>draw('pages');skip.onclick=()=>scene==='fire'?enterAkatsuki():openProjects();end.onclick=enterAkatsuki;prev.onclick=()=>step(-1);next.onclick=()=>step(1);
  book.ondblclick=e=>{e.preventDefault();offer();};
  book.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();offer();}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();yrot+=e.key==='ArrowLeft'?-22:22;book.style.setProperty('--ry',yrot+'deg');}});
  let lastTouch=0;
@@ -800,6 +905,29 @@ body.fd-on{overflow:hidden}
  const wingL='M96 52Q77 34 57 24Q32 13 6 11Q9 22 27 29L12 27Q14 37 37 45L22 43Q31 54 51 57L34 58Q49 70 70 70L58 76Q80 76 98 63Z';
  const wingR='M104 52Q123 34 143 24Q168 13 194 11Q191 22 173 29L188 27Q186 37 163 45L178 43Q169 54 149 57L166 58Q151 70 130 70L142 76Q120 76 102 63Z';
  const raven='M94 70Q82 61 87 51Q90 44 95 42Q94 32 100 28Q110 26 116 35L128 38 115 43Q120 51 114 63L111 70 119 86 106 81 100 93 93 81 82 85Z';
+ const akCurtain=$('ak-transition');let akFlying=false,akSwitch=0,akClear=0;
+ function enterAkatsuki(){
+  if(akFlying)return;
+  if(reduced.matches){openProjects();return;}
+  akFlying=true;stopSound();
+  if(!akCurtain.querySelector('svg')){
+   akCurtain.insertAdjacentHTML('beforeend',Array.from({length:34},(_,i)=>{
+    const a=i*2.39996,k=i%9===0,s=(k?145:16+(i*13)%32),delay=(k?.22:(i*31%290)/1000),time=k?1.51:1.18+(i%6)*.07;
+    const hx=Math.cos(a),hy=Math.sin(a),lean=hx*35;
+    const props=`--ak-size:${s}vmax;--ak-delay:${delay}s;--ak-time:${time}s;--ak-lean:${lean.toFixed(1)}deg;--ak-x0:${(hx*8).toFixed(2)}vw;--ak-y0:${(hy*7).toFixed(2)}vh;--ak-mid-x:${(hx*(k?24:36)).toFixed(2)}vw;--ak-mid-y:${(hy*(k?25:41)).toFixed(2)}vh;--ak-x1:${(hx*(k?185:104)).toFixed(2)}vw;--ak-y1:${(hy*(k?182:110)).toFixed(2)}vh`;
+    return '<svg class="ak-raven" aria-hidden="true" viewBox="0 0 200 100" style="'+props+'"><path class="ak-wing" d="'+wingL+'"/><path class="ak-wing" d="'+wingR+'"/><path d="'+raven+'"/></svg>';
+   }).join(''));
+  }
+  akCurtain.hidden=false;akCurtain.dataset.flight='out';
+  akSwitch=setTimeout(openProjects,810);
+  akClear=setTimeout(finishAkatsuki,1870);
+ }
+ function finishAkatsuki(){
+  clearTimeout(akSwitch);clearTimeout(akClear);
+  delete akCurtain.dataset.flight;akCurtain.hidden=true;akFlying=false;
+ }
+ reduced.addEventListener('change',()=>{if(akFlying&&reduced.matches){if(scene!=='off')openProjects();finishAkatsuki();}});
+
  /* FLOCK START */
  const flock=[
   [-59,-43,2.16,2.9,1.4,'mid'],[61,-35,2.28,2.85,1.55,'mid'],[-55,37,2.42,2.32,1.8,'near'],[56,30,2.53,2.7,1.85,'near'],[-20,-59,2.68,3.05,.96,'mid'],[26,-61,2.72,3.25,1.12,'mid'],[-64,-9,2.8,3.15,1.14,'mid'],[67,-5,2.89,2.8,1.42,'mid'],[-49,54,3.05,2.62,1.72,'near'],[55,48,3.12,2.68,1.58,'near'],[-35,-51,3.24,2.68,.83,'mid'],[44,-54,3.31,2.61,.92,'mid'],
