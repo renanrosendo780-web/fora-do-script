@@ -292,7 +292,7 @@ body.fd-on{overflow:hidden}
 .fd-shop[data-flight] .fd-art{animation-duration:4.3s}
 .fd-shop[data-flight] .fd-shelves{animation-duration:3.28s}
 .fd-display:not([hidden]) .fd-book{animation:fd-book-reveal 1.55s cubic-bezier(.16,1,.3,1) both}
-@keyframes fd-book-reveal{from{opacity:0;scale:.86;filter:brightness(.62)}to{opacity:1;scale:1;filter:brightness(1)}}
+@keyframes fd-book-reveal{from{scale:.83;translate:0 12px}to{scale:1;translate:var(--bx,0px) var(--by,0px)}}
 .fd-pages:not([hidden]) .fd-paper{animation:fd-paper-reveal .55s ease-out both}
 @keyframes fd-paper-reveal{from{opacity:.15;translate:0 12px}to{opacity:1;translate:0 0}}
 .fd-paper{width:min(91vw,960px);height:min(70svh,580px);--hq-ink:#171513;--hq-paper:#f3edda;--hq-color:#f5d66f;background:var(--hq-paper)}
@@ -320,7 +320,32 @@ body.fd-on{overflow:hidden}
 .fd-paper .fd-hq-mark{font-size:13px;right:7px;top:6px}
 }
 @media(max-height:550px) and (max-width:600px){.fd-paper{height:64svh}.fd-paper .fd-hq-panel{min-height:70px}.fd-paper #fd-right .fd-hq-panel{min-height:70px}}
-</style><link rel="preload" as="image" href="renan-hq-01.webp"><link rel="preload" as="image" href="renan-hq-02.webp"></head>
+</style><link rel="preload" as="image" href="renan-hq-01.webp"><link rel="preload" as="image" href="renan-hq-02.webp"><style>
+/* A revista é um volume montado com seis faces; não aplique filtros que achatem a rotação. */
+.fd-book{--depth:clamp(19px,6.9vw,31px);--half:calc(var(--depth) / 2);--trim:#121b31;
+  --paper-edge:repeating-linear-gradient(90deg,#d6bea0 0 .7px,#f5e8ce .8px 2.4px,#bb9e7a 2.5px 3px,#f7ebd5 3.1px 3.9px);
+  transform:rotateX(var(--rx,13deg)) rotateY(var(--ry,-31deg));transform-style:preserve-3d;
+}
+.fd-book .fd-book-face{border:1px solid #3f4e6d;border-radius:1.5px;box-shadow:none}
+.fd-book-front{transform:translateZ(var(--half));isolation:isolate}
+.fd-book-front::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 2px 0 2px #f2c96354,inset 0 -2px 5px #080c1aa6;background:linear-gradient(90deg,#060b206d,transparent 5% 94%,#ffffff0d)}
+.fd-book-back{transform:rotateY(180deg) translateZ(var(--half));box-shadow:inset 0 0 0 8px #0b1123,inset 0 0 0 9px #9a8454}
+.fd-book-edge,.fd-book-cut{position:absolute;background:var(--paper-edge);box-shadow:inset 3px 0 var(--trim),inset -3px 0 var(--trim),inset 0 0 10px #725d404a;backface-visibility:hidden;pointer-events:none}
+.fd-book-edge{top:0;bottom:0;left:calc(100% - var(--half));width:var(--depth);transform:rotateY(90deg);border:0}
+.fd-book-cut{left:0;right:0;height:var(--depth);background:repeating-linear-gradient(0deg,#b69d7c 0 .8px,#f2dfc0 1px 2.5px,#bea382 2.6px 3.1px,#e8d5b5 3.2px 4.1px);box-shadow:inset 0 3px var(--trim),inset 0 -3px var(--trim)}
+.fd-book-top{top:calc(-1 * var(--half));transform:rotateX(90deg)}
+.fd-book-bottom{top:calc(100% - var(--half));transform:rotateX(-90deg);filter:brightness(.85)}
+.fd-book-spine{width:var(--depth);left:calc(-1 * var(--half));transform:rotateY(-90deg);backface-visibility:hidden;pointer-events:none;border-inline:1px solid #304267;background:linear-gradient(90deg,#101a31,#2d486f 48%,#111a30)}
+.fd-book-spine::before,.fd-book-spine::after{content:"";width:7px;height:2px;background:#bcb7a0;box-shadow:0 1px 2px #000;position:absolute;left:calc(50% - 3.5px)}
+.fd-book-spine::before{top:24%}.fd-book-spine::after{bottom:24%}
+.fd-display:not([hidden])::after{content:"";position:absolute;inset:0;z-index:2;background:#08090c;pointer-events:none;animation:fd-volume-light 1.15s ease-out both}
+@keyframes fd-volume-light{from{opacity:.9}to{opacity:0}}
+.fd-paper{--spread-edge:13px;--spread-trim:#20283e;box-shadow:4px 15px 0 #101725,5px 18px 0 #080b13,3px 25px 49px #000a;}
+.fd-paper::after{content:"";position:absolute;z-index:1;top:100%;left:0;right:0;height:var(--spread-edge);transform:skewX(22deg);transform-origin:top;pointer-events:none;background:repeating-linear-gradient(0deg,#aa9375 0 1px,#e1cfad 1px 2px,#876d51 2px 2.7px,#eddec1 2.7px 4px);box-shadow:inset 0 -2px #745b46,0 2px var(--spread-trim)}
+.fd-paper .fd-col{position:relative;box-shadow:inset 2px 0 1px #271a1131}
+.fd-paper .fd-leaf{box-shadow:3px 4px 0 #8e7c60,6px 8px 16px #0008}
+@media(max-width:600px){.fd-paper{--spread-edge:10px;box-shadow:3px 12px 0 #101725,3px 14px 0 #080b13,3px 22px 35px #000a}}
+</style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 <div class="wrap" id="topo">
@@ -481,7 +506,7 @@ body.fd-on{overflow:hidden}
  <div id="fd-display" class="fd-scene fd-display" hidden>
   <div class="fd-book" id="fd-book" tabindex="0" role="button" aria-label="Fora do Script, livro em 3D. Arraste para girar ou pressione Enter para mostrar Abrir HQ.">
    <div class="fd-book-face fd-book-front"><img id="fd-cover" alt="Capa da HQ Fora do Script, de Renan Rosendo" draggable="false" width="1024" height="1536"></div>
-   <div class="fd-book-face fd-book-back" aria-hidden="true"><strong>FORA<br>DO SCRIPT</strong></div><div class="fd-book-spine" aria-hidden="true"><small>FORA DO SCRIPT · 01</small></div><div class="fd-book-edge" aria-hidden="true"></div>
+   <div class="fd-book-face fd-book-back" aria-hidden="true"><strong>FORA<br>DO SCRIPT</strong></div><div class="fd-book-spine" aria-hidden="true"><small>FORA DO SCRIPT · 01</small></div><div class="fd-book-edge" aria-hidden="true"></div><div class="fd-book-cut fd-book-top" aria-hidden="true"></div><div class="fd-book-cut fd-book-bottom" aria-hidden="true"></div>
   </div>
   <button id="fd-open" class="fd-primary fd-open" type="button" hidden>Abrir HQ ↗</button>
  </div>
@@ -509,7 +534,7 @@ body.fd-on{overflow:hidden}
  {label:'03 / Próximo capítulo',title:'Projetos em ação',body:'É aqui que as ideias saem do papel.',tag:'Vire para ver os projetos',name:'A próxima página',img1:'renan-hq-05.webp',img2:'renan-hq-06.webp',alt1:'Renan se vira para uma passagem iluminada por um raio.',alt2:'Renan lança um raio amarelo.',bubble:'Agora, na prática.',mark:'ZAP!',focus:'51% 45%'}
  ];
  $('fd-cover').src=document.querySelector('.cover-painting').src;
- let scene='off', page=0, turn=false, timer=0, xrot=6,yrot=-19, drag=null, touchBase=null;
+ let scene='off', page=0, turn=false, timer=0, xrot=13,yrot=-31, drag=null, touchBase=null;
  function stop(){clearTimeout(timer);timer=0;}
  function renderPage(){
    let p=pages[page];
