@@ -477,7 +477,11 @@ body.fd-on{overflow:hidden}
 @media(max-width:600px) and (max-height:560px){.fd-burn-stage{height:65svh}}
 @media(prefers-reduced-motion:reduce){.fd-burn-stage{display:none}}
  .fd-fire .fd-sparks{display:none}
-.fd-eye-redglow{position:absolute;z-index:1;pointer-events:none;width:min(97vw,1040px);height:min(58svh,430px);opacity:var(--fd-red,0);background:radial-gradient(ellipse at center,#a90027c7 0,#e20c3a73 20%,#b804293f 36%,#7d031512 57%,transparent 72%);mix-blend-mode:screen}
+.fd-eye-redglow{position:absolute;z-index:1;pointer-events:none;width:min(97vw,1040px);height:min(58svh,430px);opacity:var(--fd-red,0);background:radial-gradient(ellipse at center,#f6374bcc 0,#d411329e 19%,#a3003159 39%,#5c001327 60%,transparent 75%);mix-blend-mode:screen}
+.fd-am-splash{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--fd-red,0);background:radial-gradient(ellipse at center,#8d092b57,rgba(24,0,9,.65) 57%,#070104b3 90%);}
+.fd-head-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#fd-sound{min-height:44px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.fd-am-splash,#fd-sound{display:none!important}}
 #fd-burn-rim{filter:drop-shadow(0 0 5px #1d101f)}
 #fd-burn-flames{filter:drop-shadow(0 0 2px #69536380) drop-shadow(2px -4px 6px #010103)}
 #fd-burn-flecks{filter:none}
@@ -633,7 +637,7 @@ body.fd-on{overflow:hidden}
  window.addEventListener('keydown',e=>{if(mode==='cover'&&(e.key==='ArrowRight'||e.key==='PageDown')&&!e.altKey&&!e.metaKey){e.preventDefault();open()}});
 })();
 </script><section class="fd" id="fd-cine" aria-label="Abertura cinematográfica de Fora do Script" hidden>
- <header class="fd-head"><span class="fd-mark">Fora do Script <span aria-hidden="true">/</span> Edição 01</span><button type="button" id="fd-skip">Ir aos projetos</button></header>
+ <header class="fd-head"><span class="fd-mark">Fora do Script <span aria-hidden="true">/</span> Edição 01</span><span class="fd-head-tools"><button type="button" id="fd-sound" hidden aria-pressed="false">Som: ligado</button><button type="button" id="fd-skip">Ir aos projetos</button></span></header>
  <div id="fd-shop" class="fd-scene fd-shop"><div class="fd-art"><svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fachada renovada da Casa das HQs em anime 2D, com parede clara, molduras verde-sálvia e portas de carvalho"><image href="loja-fachada-renovada.webp" width="1536" height="1024"/><defs><clipPath id="fd3-door-l"><rect x="618.0" y="501.0" width="159.0" height="397.0"/></clipPath><clipPath id="fd3-door-r"><rect x="777.0" y="501.0" width="158.0" height="397.0"/></clipPath><clipPath id="fd3-door-view"><rect x="618.0" y="501.0" width="317.0" height="397.0"/></clipPath></defs><g class="fd-shop-panel"><g clip-path="url(#fd3-door-view)"><image href="loja-interior-renovado.webp" x="573.62" y="501.0" width="405.76" height="412.88" preserveAspectRatio="xMidYMid slice"/><rect x="618.0" y="501.0" width="317.0" height="397.0" fill="#422e1f" opacity=".20"/></g><g class="fd3-door fd3-door-left" style="transform-origin:618.0px 699.5px" clip-path="url(#fd3-door-l)"><image href="loja-fachada-renovada.webp" width="1536" height="1024"/></g><g class="fd3-door fd3-door-right" style="transform-origin:935.0px 699.5px" clip-path="url(#fd3-door-r)"><image href="loja-fachada-renovada.webp" width="1536" height="1024"/></g></g></svg></div><div class="fd-shelves"><svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interior claro da Casa das HQs, com estantes de carvalho, detalhes verde-sálvia e a HQ Fora do Script sobre a mesa"><image href="loja-interior-renovado.webp" width="1536" height="1024"/><ellipse cx="778.4" cy="649.5" rx="52.51" ry="8" fill="#3c281c" opacity=".32"/><rect x="728.0" y="514.0" width="89.0" height="133.5" rx="3" fill="#22212c" opacity=".84"/><image x="725.0" y="511.0" width="89.0" height="133.5" href="capa-hq.webp"/></svg></div><div class="fd-scene-note" aria-hidden="true"><small>Prólogo · 01</small><strong>Casa das HQs</strong></div></div>
  <div id="fd-display" class="fd-scene fd-display" hidden>
   <div class="fd-book" id="fd-book" tabindex="0" role="button" aria-label="Fora do Script, livro em 3D. Arraste para girar ou pressione Enter para mostrar Abrir HQ.">
@@ -645,7 +649,9 @@ body.fd-on{overflow:hidden}
  <div id="fd-pages" class="fd-scene fd-pages" hidden>
   <div id="fd-paper" class="fd-paper" aria-label="Páginas da HQ"><div id="fd-left" class="fd-col"></div><div id="fd-right" class="fd-col"></div><div class="fd-leaf" aria-hidden="true"></div></div>
  </div>
+ <audio id="fd-am-audio" src="amaterasu-cena.m4a" preload="none" aria-hidden="true"></audio>
  <div id="fd-fire" class="fd-scene fd-fire" hidden>
+  <div class="fd-am-splash" aria-hidden="true"></div>
   <div class="fd-burn-stage" id="fd-burn-stage" aria-hidden="true">
    <svg class="fd-burn-defs" width="0" height="0" aria-hidden="true"><defs><clipPath id="fd-burn-clip" clipPathUnits="objectBoundingBox"><path id="fd-burn-clip-shape" d="M0 0H1V1H0Z"/></clipPath></defs></svg>
    <div class="fd-fire-spread" id="fd-fire-spread"></div>
@@ -695,6 +701,35 @@ body.fd-on{overflow:hidden}
  ];
  $('fd-cover').src=document.querySelector('.cover-painting').src;
  let scene='off', page=0, turn=false, timer=0, xrot=13,yrot=-31, drag=null, touchBase=null;
+ const audio=$('fd-am-audio'), sound=$('fd-sound');
+ let fireStart=0, soundMuted=false, audioBlocked=false, playAttempt=0;
+ function soundLabel(){
+  sound.hidden=scene!=='fire'||reduced.matches;
+  sound.setAttribute('aria-pressed',String(soundMuted));
+  sound.textContent=audioBlocked&&!soundMuted?'Ativar som':soundMuted?'Som: desligado':'Som: ligado';
+ }
+ function stopSound(){++playAttempt;audio.pause();}
+ function playSound(){
+  if(scene!=='fire'||reduced.matches||soundMuted)return;
+  const ticket=++playAttempt, elapsed=Math.max(0,(performance.now()-fireStart)/1000);
+  if(elapsed>=6.65)return;
+  if(audio.readyState>=1)audio.currentTime=elapsed;
+  audio.play().then(()=>{
+   if(ticket!==playAttempt||scene!=='fire'||reduced.matches||soundMuted)return;
+   const t=(performance.now()-fireStart)/1000;
+   if(t>=6.65){audio.pause();return;}
+   if(Math.abs(audio.currentTime-t)>.19)audio.currentTime=t;
+   audioBlocked=false;soundLabel();
+  }).catch(()=>{if(ticket===playAttempt&&scene==='fire'){audioBlocked=true;soundLabel();}});
+ }
+ sound.onclick=()=>{
+  if(audioBlocked&&!soundMuted){playSound();return;}
+  soundMuted=!soundMuted;
+  if(soundMuted)stopSound();else playSound();
+  soundLabel();
+ };
+ reduced.addEventListener('change',()=>{if(reduced.matches)stopSound();soundLabel();});
+ audio.addEventListener('ended',()=>{if(document.activeElement===sound)skip.focus();sound.hidden=true;});
  function stop(){clearTimeout(timer);timer=0;}
  function renderPage(){
    let p=pages[page];
@@ -716,8 +751,8 @@ body.fd-on{overflow:hidden}
   enter.hidden=n!=='shop';shortcut.hidden=n!=='book';controls.hidden=n!=='pages';open.hidden=true;end.hidden=true;
   if(n==='shop'){delete panels.shop.dataset.flight;enter.disabled=false;caption.textContent='Uma loja de quadrinhos no fim da rua.';if(focus)enter.focus();}
   if(n==='book'){caption.textContent='Arraste para girar · Dois toques ou cliques revelam a abertura';book.style.setProperty('--rx',xrot+'deg');book.style.setProperty('--ry',yrot+'deg');if(focus)book.focus();}
-  if(n==='pages'){delete paper.dataset.turn;page=0;turn=false;renderPage();if(focus)next.focus();}
-  if(n==='fire'){caption.textContent=reduced.matches?'Projetos em ação':'Amaterasu! · O olho acompanha o cursor ou o toque';if(focus)skip.focus();timer=setTimeout(()=>{if(scene==='fire')end.hidden=false;},reduced.matches?1:6860);}
+  if(n==='pages'){if(!reduced.matches)audio.preload='auto';delete paper.dataset.turn;page=0;turn=false;renderPage();if(focus)next.focus();}
+  if(n==='fire'){fireStart=performance.now();audioBlocked=false;soundLabel();playSound();caption.textContent=reduced.matches?'Projetos em ação':'Amaterasu! · O olho acompanha o cursor ou o toque';if(focus)skip.focus();timer=setTimeout(()=>{if(scene==='fire')end.hidden=false;},reduced.matches?1:6860);}
  }
  function launch(){
   if(scene!=='shop'||enter.disabled)return;
@@ -726,7 +761,7 @@ body.fd-on{overflow:hidden}
  }
  function offer(focus=true){if(scene==='book'){open.hidden=false;if(focus)open.focus();}}
  function exit(){
-  stop();scene='off';app.dataset.scene='off';app.hidden=true;old.inert=false;document.body.classList.remove('fd-on');
+  stop();stopSound();scene='off';soundLabel();app.dataset.scene='off';app.hidden=true;old.inert=false;document.body.classList.remove('fd-on');
   try{history.replaceState(null,'','#projetos');window.dispatchEvent(new PopStateEvent('popstate'));}
   catch{location.hash='projetos';}
   main.inert=false;
@@ -888,7 +923,7 @@ function drawBlood(t,cx,cy,ww,hh){
 function projectEye(x,y,ww){return [ww*.29*x,ww*.151*y]}
 function redReveal(t){
  const E=(a,b,x)=>{const n=Math.max(0,Math.min(1,(x-a)/(b-a)));return n*n*(3-2*n);};
- return E(.72,1.36,t)*(1-E(1.43,2.11,t))*.94;
+ return E(.96,1.30,t)*(1-E(1.39,2.16,t))*.98;
 }
 /* DIRECT GAZE END */
 /* BLINK START */
