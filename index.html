@@ -410,6 +410,38 @@ body.fd-on{overflow:hidden}
 .fd-paper .fd-hq-panel .fd-speech{font-size:11px;padding:3px 6px;margin:4px 4px 4px;max-width:calc(100% - 8px)}
 }
 @media(max-width:600px) and (max-height:560px){.fd-paper .fd-hq-panel .fd-speech{font-size:10px;margin:3px;padding:2px 5px}}
+</style><style>
+/* Mangekyō do Itachi · desenho vetorial e voo com asas articuladas. */
+.fd-fire{background:radial-gradient(ellipse at 50% 46%,#370910 0,#17060c 42%,#07070a 77%)}
+.fd-eye{width:min(87vw,800px);aspect-ratio:2.42}
+.fd-eye-lids{clip-path:ellipse(50% 49% at 50% 50%);border-radius:61% 50% 59% 53% / 83% 63% 79% 64%;border:3px solid #12090d;background:radial-gradient(ellipse at 45% 42%,#ede4d8,#a99a9d 60%,#66525b 86%);box-shadow:inset 0 18px 22px #261018,inset 0 -9px 17px #551f27,0 7px 26px #000a;animation:fd-uchiha-open .88s 1.18s both}
+@keyframes fd-uchiha-open{from{clip-path:ellipse(53% 2% at 50% 50%);opacity:.64}to{clip-path:ellipse(56% 59% at 50% 50%);opacity:1}}
+.fd-iris{height:104%;border:3px solid #25050b;background:radial-gradient(circle at 44% 41%,#ee3947 0,#cf1729 48%,#790b1c 73%,#3a0812 95%);box-shadow:inset 0 0 21px #26060ed9,0 0 22px #a93149a0}
+.fd-iris svg.fd-itachi-mangekyo{width:94%;height:94%;overflow:visible}
+.fd-iris::after{top:16%;right:24%;background:#ffcec766;z-index:3}
+.fd-pinwheel{transform-origin:80px 80px;animation:fd-pinwheel-wake .79s 1.42s cubic-bezier(.16,1,.3,1) both}
+@keyframes fd-pinwheel-wake{from{transform:rotate(-34deg) scale(.84);opacity:.45}to{transform:rotate(0) scale(1);opacity:1}}
+.fd-uchiha-ink{position:absolute;inset:-8% 0 auto;width:100%;height:115%;pointer-events:none;z-index:2;animation:fd-in .76s 1.32s both}
+.fd-uchiha-tear{position:absolute;left:71%;top:64%;width:12%;height:82%;z-index:3;overflow:visible;pointer-events:none}
+.fd-uchiha-trail{stroke-dasharray:1;stroke-dashoffset:1;animation:fd-uchiha-trail 1.38s 1.95s ease-in both}
+@keyframes fd-uchiha-trail{to{stroke-dashoffset:0}}
+.fd-uchiha-drop{opacity:0;animation:fd-uchiha-drop .92s 2.75s cubic-bezier(.4,.15,.7,1) both;transform-origin:50% 30%}
+@keyframes fd-uchiha-drop{0%{opacity:0;transform:translateY(-11px) scale(.54)}24%{opacity:1}74%{opacity:.95}100%{opacity:0;transform:translateY(89px) scale(.77)}}
+.fd-crow{left:50%;top:48%;width:var(--bird-size);filter:drop-shadow(0 1px 2px #500c20);animation:fd-crow-arc var(--flight) var(--launch) cubic-bezier(.35,.2,.43,1) both}
+.fd-crow path{animation:none}
+.fd-crow .fd-raven-wing{transform-box:view-box}
+.fd-crow .fd-raven-l{transform-origin:89px 52px;animation:fd-raven-l var(--beat) var(--phase) ease-in-out infinite}
+.fd-crow .fd-raven-r{transform-origin:111px 52px;animation:fd-raven-r var(--beat) var(--phase) ease-in-out infinite}
+@keyframes fd-raven-l{0%,100%{transform:rotate(33deg) scaleY(.88)}54%{transform:rotate(-30deg) scaleY(.59)}}
+@keyframes fd-raven-r{0%,100%{transform:rotate(-33deg) scaleY(.88)}54%{transform:rotate(30deg) scaleY(.59)}}
+@keyframes fd-crow-arc{
+ 0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--bank)) scale(.08)}
+ 13%{opacity:1;transform:translate(calc(-50% + var(--near-x)),calc(-50% + var(--near-y))) rotate(var(--bank)) scale(.33)}
+ 49%{opacity:1;transform:translate(calc(-50% + var(--bend-x)),calc(-50% + var(--bend-y))) rotate(var(--tilt)) scale(var(--middle))}
+ 81%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--exit-x)),calc(-50% + var(--exit-y))) rotate(var(--end-bank)) scale(var(--final))}
+}
+@media(prefers-reduced-motion:reduce){.fd-uchiha-drop{display:none}.fd-uchiha-trail{stroke-dashoffset:0;animation:none}}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -565,8 +597,24 @@ body.fd-on{overflow:hidden}
  </div>
  <div id="fd-fire" class="fd-scene fd-fire" hidden>
   <div class="fd-burning" aria-hidden="true"><span>Projetos em Ação</span></div>
-  <div class="fd-eye" id="fd-eye" role="img" aria-label="Olho virtual interativo, cercado de brasas e silhuetas de aves">
-   <div class="fd-eye-lids"><div class="fd-iris"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 14 138 47v66l-58 33-58-33V47z" fill="none" stroke="#612b1f" stroke-width="6"/><circle cx="80" cy="80" r="37" fill="none" stroke="#2a2b2c" stroke-width="4" stroke-dasharray="16 7"/><path d="M80 53 107 80 80 107 53 80Z" fill="#192830"/><circle cx="80" cy="80" r="11" fill="#ffe1a1"/></svg></div></div>
+  <div class="fd-eye" id="fd-eye" role="img" aria-label="Mangekyō Sharingan do Itachi com íris vermelha, lágrima de sangue estilizada e corvos em voo">
+   <div class="fd-eye-lids"><div class="fd-iris"><svg class="fd-itachi-mangekyo" viewBox="0 0 160 160" aria-hidden="true">
+<circle cx="80" cy="80" r="68" fill="none" stroke="#491019" stroke-width="2.1"/>
+<g class="fd-pinwheel" fill="#110a10">
+<path id="fd-itachi-blade" d="M80 82 C62 72 54 52 59 32 C62 19 73 11 87 9 C78 23 78 38 90 48 C103 59 112 63 111 77 C105 72 95 73 80 82Z"/>
+<use href="#fd-itachi-blade" transform="rotate(120 80 80)"/>
+<use href="#fd-itachi-blade" transform="rotate(240 80 80)"/>
+<circle cx="80" cy="80" r="15.5"/>
+</g></svg></div></div>
+<svg class="fd-uchiha-ink" viewBox="0 0 780 340" aria-hidden="true" fill="none" preserveAspectRatio="none">
+<path d="M12 180 Q112 48 298 40 T763 154 Q599 75 414 67 Q175 58 12 180Z" fill="#190f17"/>
+<path d="M21 221 Q187 308 448 289 Q642 274 756 207" stroke="#2d1520" stroke-width="5" stroke-linecap="round" opacity=".83"/>
+<path d="M108 275 Q155 293 182 321 M675 270 L644 309" stroke="#7b3944" stroke-width="5" stroke-linecap="round" opacity=".66"/>
+</svg>
+<svg class="fd-uchiha-tear" viewBox="0 0 74 212" aria-hidden="true">
+<path class="fd-uchiha-trail" d="M29 4 C38 27 25 32 32 52 S45 83 37 107 S33 139 40 167" pathLength="1" stroke="#830f26" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path class="fd-uchiha-drop" d="M28 147c0-6 8-14 10-22 3 9 11 17 11 24a10.5 10.5 0 0 1-21-2Z" fill="#b61a35"/>
+</svg>
   </div>
   <div class="fd-sparks" id="fd-sparks" aria-hidden="true"></div><div class="fd-crows" id="fd-crows" aria-hidden="true"></div>
   <button type="button" class="fd-primary fd-fire-go" id="fd-projects" hidden>Ver projetos ↗</button>
@@ -603,7 +651,7 @@ body.fd-on{overflow:hidden}
   if(n==='shop'){delete panels.shop.dataset.flight;enter.disabled=false;caption.textContent='Uma loja de quadrinhos no fim da rua.';if(focus)enter.focus();}
   if(n==='book'){caption.textContent='Arraste para girar · Dois toques ou cliques revelam a abertura';book.style.setProperty('--rx',xrot+'deg');book.style.setProperty('--ry',yrot+'deg');if(focus)book.focus();}
   if(n==='pages'){delete paper.dataset.turn;page=0;turn=false;renderPage();if(focus)next.focus();}
-  if(n==='fire'){caption.textContent='Transição para os projetos · O olhar reage ao cursor ou ao toque';if(focus)skip.focus();timer=setTimeout(()=>{if(scene==='fire')end.hidden=false;},reduced.matches?1:3550);}
+  if(n==='fire'){caption.textContent='Mangekyō do Itachi · O olhar acompanha o cursor ou o toque';if(focus)skip.focus();timer=setTimeout(()=>{if(scene==='fire')end.hidden=false;},reduced.matches?1:4580);}
  }
  function launch(){
   if(scene!=='shop'||enter.disabled)return;
@@ -641,8 +689,14 @@ body.fd-on{overflow:hidden}
  paper.addEventListener('pointercancel',()=>touchBase=null);
  document.addEventListener('keydown',e=>{if(scene==='pages'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}});
  const follow=e=>{if(reduced.matches)return;const r=eye.getBoundingClientRect(), x=Math.max(-1,Math.min(1,(e.clientX-r.x-r.width/2)/(r.width/2))),y=Math.max(-1,Math.min(1,(e.clientY-r.y-r.height/2)/(r.height/2)));eye.style.setProperty('--ey',x*11+'deg');eye.style.setProperty('--ex',-y*8+'deg');eye.style.setProperty('--ix',x*25+'px');eye.style.setProperty('--iy',y*12+'px');};panels.fire.addEventListener('pointermove',follow);panels.fire.addEventListener('pointerdown',follow);
- const wing='M80 54Q62 41 48 36Q26 23 1 11Q12 30 21 34L18 38 35 43 32 48 51 53 58 61 68 65 71 73 80 68 91 76 92 65 106 62 119 53 131 50 127 45 145 41 139 36 157 29 165 12Q138 23 121 32 104 37 91 51L86 47 80 54Z';
- for(let i=0;i<9;i++){const dx=(i%2?-1:1)*(25+i*5),dy=-12-i*6; $('fd-crows').insertAdjacentHTML('beforeend','<svg class="fd-crow" viewBox="0 0 166 80" style="--delay:'+(1.55+i*.115)+'s;--dx:'+dx+'vw;--dy:'+dy+'vh;--rot:'+(dx/2)+'deg"><path d="'+wing+'" fill="#08070d"/></svg>');}
+ const wingL='M96 52Q77 34 57 24Q32 13 6 11Q9 22 27 29L12 27Q14 37 37 45L22 43Q31 54 51 57L34 58Q49 70 70 70L58 76Q80 76 98 63Z';
+ const wingR='M104 52Q123 34 143 24Q168 13 194 11Q191 22 173 29L188 27Q186 37 163 45L178 43Q169 54 149 57L166 58Q151 70 130 70L142 76Q120 76 102 63Z';
+ const raven='M94 70Q82 61 87 51Q90 44 95 42Q94 32 100 28Q110 26 116 35L128 38 115 43Q120 51 114 63L111 70 119 86 106 81 100 93 93 81 82 85Z';
+ const flock=[[-59,-43,2.16,2.9,1.4],[61,-35,2.28,2.85,1.55],[-55,37,2.42,2.32,1.8],[56,30,2.53,2.7,1.85],[-20,-59,2.68,3.05,.96],[26,-61,2.72,3.25,1.12],[-64,-9,2.8,3.15,1.14],[67,-5,2.89,2.8,1.42],[-49,54,3.05,2.62,1.72],[55,48,3.12,2.68,1.58],[-35,-51,3.24,2.68,.83],[44,-54,3.31,2.61,.92]];
+ for(const [x,y,t,d,k] of flock){
+  const sg=Math.sign(x), props='--launch:'+t+'s;--flight:'+d+'s;--bird-size:'+Math.round(57*k)+'px;--beat:'+(.43+(t%1)*.22).toFixed(2)+'s;--phase:-'+(t%1).toFixed(2)+'s;--near-x:'+(x*.095)+'vw;--near-y:'+(y*.085)+'vh;--bend-x:'+(x*.46)+'vw;--bend-y:'+(y*.50-9)+'vh;--exit-x:'+x+'vw;--exit-y:'+y+'vh;--bank:'+(sg*14)+'deg;--tilt:'+(sg*-15)+'deg;--end-bank:'+(sg*27)+'deg;--middle:'+k+';--final:'+(k*1.65);
+  $('fd-crows').insertAdjacentHTML('beforeend','<svg class="fd-crow" viewBox="0 0 200 100" style="'+props+'"><path class="fd-raven-wing fd-raven-l" d="'+wingL+'" fill="#0c0a10"/><path class="fd-raven-wing fd-raven-r" d="'+wingR+'" fill="#120d15"/><path d="'+raven+'" fill="#0a070c"/><circle cx="108" cy="36" r="1.8" fill="#8e5260"/></svg>');
+ }
  for(let i=0;i<44;i++){let x=(i%2?76:14)+(i*19%13),y=25+(i*23%57); $('fd-sparks').insertAdjacentHTML('beforeend','<i style="--x:'+x+'%;--y:'+y+'%;--s:'+(2+i%4)+'px;--delay:'+(i%17*.079)+'s;--dx:'+((i*29%105)-52)+'px"></i>');}
  function start(focus=false){app.hidden=false;main.inert=true;old.inert=true;document.body.classList.add('fd-on');draw('shop',focus);}
  if(!location.hash||location.hash==='#capa')start();
