@@ -391,6 +391,25 @@ body.fd-on{overflow:hidden}
 .fd-paper .fd-col h2{font-size:clamp(16px,5.3vw,24px)}
 .fd-paper .fd-hq-panel figcaption{font-size:10px;padding:3px 4px}
 }
+</style><style>
+.fd-paper .fd-hq-panel{background:var(--hq-paper)}
+.fd-paper .fd-hq-panel .fd-speech{
+  position:relative;z-index:1;justify-self:start;max-width:calc(100% - 10px);margin:4px 5px 5px;
+  border:1.25px solid var(--hq-ink);border-radius:11px 11px 10px 6px;
+  background:#fff9e7;padding:5px 8px;font-weight:660;line-height:1.24;
+}
+.fd-paper .fd-hq-panel .fd-speech::before{
+  content:"";position:absolute;left:13px;top:-4px;width:7px;height:7px;
+  border-top:1.25px solid var(--hq-ink);border-left:1.25px solid var(--hq-ink);
+  transform:rotate(45deg);background:inherit;pointer-events:none;
+}
+.fd-paper .fd-shot-b .fd-speech::before,.fd-paper .fd-shot-outro .fd-speech::before{right:15px;left:auto}
+.fd-paper .fd-hq-panel .fd-narration{background:#f0d57e}
+.fd-paper .fd-shot-b img[src="renan-hq-jarvis-balao.webp"]{object-position:55% 45%}
+@media(max-width:600px){
+.fd-paper .fd-hq-panel .fd-speech{font-size:11px;padding:3px 6px;margin:4px 4px 4px;max-width:calc(100% - 8px)}
+}
+@media(max-width:600px) and (max-height:560px){.fd-paper .fd-hq-panel .fd-speech{font-size:10px;margin:3px;padding:2px 5px}}
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -432,7 +451,7 @@ body.fd-on{overflow:hidden}
       <div class="grid">
         <article class="case"><div class="proof" aria-hidden="true"><span class="num">01</span><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 27c-8-8-22-10-35-6v49c14-3 26-2 35 6 9-8 21-9 35-6V21c-13-4-27-2-35 6v49M22 36c8-1 14 1 18 3m-18 8c8-1 14 1 18 3m16-11c4-2 10-4 18-3m-18 14c4-2 10-4 18-3"/><path d="M23 80h51" stroke-width="2"/></svg><span class="folio-code">EDTECH</span></div><div class="case-body"><div class="meta">Educação · Web</div><h3>Tupã</h3><p>Projeto educacional que reúne prática de questões, acompanhamento de progresso e experiências interativas de estudo.</p><details><summary>Minha atuação</summary><p>Criação do conceito e prototipagem da experiência de estudo. Projeto em desenvolvimento.</p></details></div></article>
         <article class="case"><div class="proof" aria-hidden="true"><span class="num">02</span><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="12" y="18" width="72" height="60" rx="4"/><path d="M12 31h72M25 44l11 11-11 11m20 0h24M23 25h2m8 0h2"/></svg><span class="folio-code">AUTOMAÇÃO</span></div><div class="case-body"><div class="meta">IA aplicada · Atalhos iOS</div><h3>JARVIS</h3><p>Assistente pessoal que combina comandos de voz, IA, memória e atalhos para organizar tarefas do dia a dia.</p><details><summary>Minha atuação</summary><p>Desenhei fluxos de comando e resposta para reunir registros, hábitos e relatórios em um só lugar.</p></details></div></article>
-        <article class="case"><div class="proof" aria-hidden="true"><span class="num">03</span><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="22" r="7"/><circle cx="23" cy="66" r="7"/><circle cx="73" cy="66" r="7"/><path d="M48 32v11L24 57m24-14 24 14M33 66h30M48 79v6"/></svg><span class="folio-code">IMPACTO SOCIAL</span></div><div class="case-body"><div class="meta">Web · Banco de dados</div><h3>Ponto Solidário</h3><p>Protótipo que ajuda a encontrar iniciativas sociais e causas locais pelo mapa e pelo diretório.</p><details><summary>Minha atuação</summary><p>Estruturei o banco relacional e consultas iniciais para organizar iniciativas por região e tipo de causa.</p></details></div></article>
+        
         
       </div>
     </section>
@@ -442,7 +461,7 @@ body.fd-on{overflow:hidden}
 <section class="expanded" id="bastidores" aria-labelledby="bastidores-title">
   <div class="subhead"><div><p class="kicker">Capítulo 05 · Bastidores</p><h2 id="bastidores-title">Por dentro<br>dos projetos</h2></div><div class="rule" aria-hidden="true"></div></div>
   <p class="chapter-dek">Uma decisão de projeto, do problema à primeira solução.</p>
-  <nav class="index" aria-label="Bastidores por projeto"><a href="#painel-jarvis">02 JARVIS ↓</a><a href="#painel-ponto">03 Ponto Solidário ↓</a></nav>
+  <nav class="index" aria-label="Bastidores por projeto"><a href="#painel-jarvis">02 JARVIS ↓</a></nav>
   
   <article class="feature flip" id="painel-jarvis">
     <figure class="diagram flow">
@@ -458,21 +477,6 @@ body.fd-on{overflow:hidden}
       </svg><figcaption>Exemplo: pedir um resumo de gastos e receber o que foi registrado.</figcaption>
     </figure>
     <div class="feature-copy"><p class="meta">02 · JARVIS / Automação</p><h3>Um comando, uma ação</h3><p>Em vez de começar com um assistente que promete fazer tudo, desenhei atalhos para rotinas específicas, com respostas fáceis de conferir.</p><div class="takeaway"><span>Decisão de produto</span><p>Separar o que foi registrado do que ainda precisa ser confirmado.</p></div></div>
-  </article>
-  <article class="feature" id="painel-ponto">
-    <figure class="diagram map">
-      <span class="paneltag">Prancha 03 / Descoberta</span>
-      <svg viewBox="0 0 320 202" fill="none" role="img" aria-label="Mapa com marcadores ligados a uma lista de iniciativas por região">
-        <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M24 63l51-13 51 13 52-13v90l-52 13-51-13-51 13V63zm51-13v90m51-77v90" />
-          <path d="M79 90c0-15 27-15 27 0 0 8-13 22-13 22S79 98 79 90Z" fill="#111"/><circle cx="93" cy="89" r="4"/>
-          <path d="M136 106c0-11 20-11 20 0 0 6-10 16-10 16s-10-10-10-16Z" fill="#111"/><circle cx="146" cy="105" r="3"/>
-          <path d="M190 103h25m-7-7 7 7-7 7"/><rect x="226" y="62" width="64" height="82" rx="5"/>
-          <path d="M238 82h40m-40 13h31m-31 13h33m-33 13h23"/>
-        </g>
-      </svg><figcaption>Ilustração conceitual. Sem endereços ou registros reais.</figcaption>
-    </figure>
-    <div class="feature-copy"><p class="meta">03 · Ponto Solidário / Banco de dados</p><h3>Encontrar causas perto de você</h3><p>O mapa só ajuda se a pessoa conseguir filtrar e entender o que aparece. Estruturei o banco para separar as iniciativas, suas categorias e regiões, de modo que a mesma informação possa alimentar a lista e o mapa.</p><div class="takeaway"><span>Próxima pergunta</span><p>Uma pessoa que não conhece o diretório consegue achar uma causa pela região administrativa?</p></div></div>
   </article>
 </section>
   </main>
@@ -575,16 +579,16 @@ body.fd-on{overflow:hidden}
  const enter=$('fd-enter'), shortcut=$('fd-open-shortcut'), open=$('fd-open'), controls=$('fd-controls'), next=$('fd-next'), prev=$('fd-prev'), paper=$('fd-paper'), book=$('fd-book'), eye=$('fd-eye'), end=$('fd-projects'), skip=$('fd-skip'), caption=$('fd-caption');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const pages=[
- {label:'01 / Origem',title:'Quem tá por trás do código?',body:'Sou Renan Rosendo.',img1:'renan-hq-01.webp',img2:'renan-hq-disco.webp',alt1:'Renan, de cabelo cacheado e traje azul e amarelo, sorri no alto de um prédio.',alt2:'Renan sobrevoa Brasília num disco redondo de metal com aro azul.',bubble:'Brasília é meu ponto de partida.',mark:'BRASÍLIA',extra1:'renan-hq-quadro-01.webp',extra2:'renan-hq-quadro-02.webp',ealt1:'Renan caminha com seu caderno pela cidade.',ealt2:'Mãos de Renan digitando num computador, com lembretes ao lado da tela.',e1:'Ideias de caderno.',e2:'Web, IA e automação.'},
- {label:'02 / Bastidores',title:'Como eu trabalho',body:'Primeiro, entendo o problema.',img1:'renan-hq-03.webp',img2:'renan-hq-04.webp',alt1:'Renan examina os rascunhos em sua mesa.',alt2:'Renan ajusta uma interface com três blocos luminosos.',bubble:'Ajusto e testo de novo.',mark:'CLIC!',extra1:'renan-hq-quadro-03.webp',extra2:'renan-hq-quadro-04.webp',ealt1:'Mãos desenham a sequência de duas telas de celular no papel.',ealt2:'Renan segura um celular compacto e toca num botão azul do protótipo.',e1:'Esboço o caminho.',e2:'Testo no celular.'},
- {label:'03 / Próximo capítulo',title:'Projetos em ação',body:'Da ideia à prática.',img1:'renan-hq-05.webp',img2:'renan-hq-06.webp',alt1:'Renan se vira para uma passagem iluminada por um raio.',alt2:'Renan lança um raio amarelo antes da transição para os projetos.',bubble:'Vire para ver os projetos.',mark:'ZAP!',extra1:'renan-hq-quadro-05.webp',extra2:'renan-hq-quadro-06.webp',ealt1:'Cartões de estudo e uma agenda ilustram Tupã e JARVIS.',ealt2:'Renan aponta para um mapa ao lado de uma caixa de doações, alusão ao Ponto Solidário.',e1:'Tupã e JARVIS.',e2:'Ponto Solidário.'}
+ {label:'01 / Origem',title:'Quem tá por trás do código?',body:'Sou Renan Rosendo. Faço sites e protótipos.',img1:'renan-hq-01.webp',img2:'renan-hq-disco.webp',alt1:'Renan, de cabelo cacheado e traje azul e amarelo, sorri no alto de um prédio.',alt2:'Renan sobrevoa Brasília num disco redondo de metal com aro azul.',bubble:'É de Brasília que eu tiro minhas ideias.',mark:'BRASÍLIA',extra1:'renan-hq-quadro-01.webp',extra2:'renan-hq-quadro-02.webp',ealt1:'Renan caminha com seu caderno pela cidade.',ealt2:'Mãos de Renan digitando num computador, com lembretes ao lado da tela.',e1:'Ideia boa vai pro caderno antes que eu esqueça.',e2:'Gosto de automatizar o que se repete.'},
+ {label:'02 / Bastidores',title:'Como eu trabalho',body:'Antes de escrever código, descubro onde a pessoa trava.',img1:'renan-hq-03.webp',img2:'renan-hq-04.webp',alt1:'Renan examina os rascunhos em sua mesa.',alt2:'Renan ajusta uma interface com três blocos luminosos.',bubble:'Se um botão confunde, eu ajusto e testo de novo.',mark:'CLIC!',extra1:'renan-hq-quadro-03.webp',extra2:'renan-hq-quadro-04.webp',ealt1:'Mãos desenham a sequência de duas telas de celular no papel.',ealt2:'Renan segura um celular compacto e toca num botão azul do protótipo.',e1:'Desenho o caminho mais simples.',e2:'Será que funciona bem no celular?'},
+ {label:'03 / Próximo capítulo',title:'Projetos em ação',body:'Duas ideias, dois problemas pra resolver.',img1:'renan-hq-05.webp',img2:'renan-hq-06.webp',alt1:'Renan se vira para uma passagem iluminada por um raio.',alt2:'Renan lança um raio amarelo antes da transição para os projetos.',bubble:'Quer ver como ficaram? Vira a página.',mark:'ZAP!',extra1:'renan-hq-quadro-05.webp',extra2:'renan-hq-jarvis-balao.webp',ealt1:'Renan mostra a uma estudante cartões ilustrados, uma alusão ao Tupã.',ealt2:'Renan fala ao celular; um relógio e uma lista representam o JARVIS.',e1:'Tupã: estudar sem se perder no caminho.',e2:'JARVIS: um comando, menos etapas.'}
  ];
  $('fd-cover').src=document.querySelector('.cover-painting').src;
  let scene='off', page=0, turn=false, timer=0, xrot=13,yrot=-31, drag=null, touchBase=null;
  function stop(){clearTimeout(timer);timer=0;}
  function renderPage(){
    let p=pages[page];
-   let panel=(img,alt,body,kind,mark='')=>'<figure class="fd-hq-panel fd-shot-'+kind+'"><div class="fd-hq-visual"><img src="'+img+'" alt="'+alt+'" decoding="async">'+(mark?'<span class="fd-hq-mark" aria-hidden="true">'+mark+'</span>':'')+'</div><figcaption>'+body+'</figcaption></figure>';
+   let panel=(img,alt,body,kind,mark='')=>'<figure class="fd-hq-panel fd-shot-'+kind+'"><div class="fd-hq-visual"><img src="'+img+'" alt="'+alt+'" decoding="async">'+(mark?'<span class="fd-hq-mark" aria-hidden="true">'+mark+'</span>':'')+'</div><figcaption class="'+(kind==='a'&&page===2?'fd-narration':'fd-speech')+'">'+body+'</figcaption></figure>';
    $('fd-left').innerHTML='<small>'+p.label+'</small><h2>'+p.title+'</h2>'+panel(p.img1,p.alt1,p.body,'lead')+panel(p.extra1,p.ealt1,p.e1,'a');
    $('fd-right').innerHTML=panel(p.extra2,p.ealt2,p.e2,'b')+panel(p.img2,p.alt2,p.bubble,'outro',p.mark);
    [...$('fd-dots').children].forEach((d,i)=>i===page?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));
