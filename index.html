@@ -699,6 +699,11 @@ body:not(.fd-on){background:#100b10}
 .kam-visual:not([data-kam-play]) .kam-iris{opacity:.29;transform:translate(-50%,-50%) rotate(-3deg) scale(.67,.60)}
 .kam-visual[data-kam-play] .kam-ink-rim{filter:drop-shadow(0 0 7px #da64736b)}
 
+/* Olho do Obito: Canvas local com orientação da máscara. Não captura toques. */
+.kam-eye-live{position:absolute;z-index:5;pointer-events:none;display:none;transform-origin:center;box-shadow:none}
+.kam-eye-live[data-ob-eye]{display:block}
+@media(prefers-reduced-motion:reduce){.kam-eye-live{display:none!important}}
+
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -818,6 +823,7 @@ body:not(.fd-on){background:#100b10}
  <svg class="kam-ink-rim" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><path d="M23 156C8 102 36 53 83 29C140 1 202 33 217 83C231 130 206 172 170 190C144 204 108 202 89 189"/><path d="M77 205C32 186 15 144 22 113C40 49 116 24 168 57C204 80 211 120 194 150C183 170 155 183 135 177"/><path d="M41 171Q75 227 139 218M205 44Q226 61 233 93M46 50Q62 36 74 33"/></g></svg>
  <div class="kam-contact" aria-hidden="true"></div>
  <canvas class="kam-refraction" aria-hidden="true"></canvas>
+ <canvas class="kam-eye-live" width="72" height="52" aria-hidden="true"></canvas>
  <svg class="kam-eye-ant" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
   <path d="M70 70c1-8 12-10 18-2 11 15-5 33-25 29-25-6-34-36-16-56 20-23 63-28 84 0"/>
   <path d="M70 70c-5 5-12 2-14-5-4-15 17-23 30-13 17 13 15 41-4 55-22 16-53 9-67-10"/>
@@ -1578,11 +1584,109 @@ reduced.addEventListener('change',reset);reset();
   dust.append(el);return {el,angle,reach,offset:(i%7)*.049};
  });
  let frame=0,seen=false,geo=null,lastPhase='',from=[],drawn=null,visible=true;
+ const eyeball=art.querySelector('.kam-eye-live'),eyeCtx=eyeball.getContext('2d');
+ const EW=72,EH=52,eyeImage=eyeCtx?.createImageData(EW,EH),eyePixels=eyeImage?.data;
+ const gaze={x:0,y:0,tx:0,ty:0,active:false,touchUntil:0,last:0,blink:-Infinity,raf:0};
+ const eyeClamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const eyeMotion=(a,b,t)=>e(a,b,t);
+ function resetEye(){
+  if(gaze.raf)cancelAnimationFrame(gaze.raf);
+  gaze.raf=0;gaze.last=0;gaze.active=false;gaze.touchUntil=0;
+  gaze.tx=gaze.ty=gaze.x=gaze.y=0;gaze.blink=-Infinity;
+  delete eyeball.dataset.obEye;delete eyeball.dataset.gaze;
+ }
+ function idleEyeAnchor(){
+  const a=art.getBoundingClientRect(),b=body.getBoundingClientRect();
+  const s=Math.min(b.width/1024,b.height/1536);
+  if(!s)return null;
+  return {x:b.left-a.left+(b.width-1024*s)*(mobile.matches?1:.5)+580*s,
+   y:b.top-a.top+b.height-1536*s+282*s,angle:0,scale:s};
+ }
+ function paintObEye(at,phase,close,energy,alpha){
+  if(!eyeCtx||!at?.scale||reduced.matches||alpha<.02){delete eyeball.dataset.obEye;return;}
+  const w=39*at.scale,h=29*at.scale,angle=at.angle;
+  eyeball.style.cssText='left:'+px(at.x)+';top:'+px(at.y)+';width:'+px(w)+';height:'+px(h)+';opacity:'+alpha.toFixed(3)+';transform:translate(-50%,-50%) rotate('+angle.toFixed(4)+'rad);filter:drop-shadow(0 0 '+px(energy*3)+' #e11d487d)';
+  const dx=gaze.x,dy=gaze.y;
+  const yaw=dx*.48,pitch=dy*.32;
+  const nx=Math.sin(yaw),ny=Math.sin(pitch),nz=Math.sqrt(Math.max(.001,1-nx*nx-ny*ny));
+  const cosY=Math.cos(yaw),cosP=Math.cos(pitch);
+  for(let iy=0;iy<EH;iy++) for(let ix=0;ix<EW;ix++){
+   const i=(iy*EW+ix)*4,x=(ix+.5-EW/2)/(EW*.47),y=(iy+.5-EH/2)/(EH*.45);
+   const edge=x*x+y*y;
+   if(edge>1){eyePixels[i+3]=0;continue;}
+   const open=1-.90*close,lid=Math.sqrt(1-x*x)*open;
+   if(y<-.30*close-lid||y>.18*close+lid){eyePixels[i]=26;eyePixels[i+1]=9;eyePixels[i+2]=13;eyePixels[i+3]=255;continue;}
+   const z=Math.sqrt(1-edge),u=x*cosY-z*nx,v=y*cosP-z*ny;
+   const rad=Math.hypot(u,v),theta=Math.atan2(v,u)+phase*.88;
+   const gloss=Math.max(0,(-x*.27-y*.42+z*.866))**23*170;
+   let rgb;
+   if(rad>.70||nx*x+ny*y+nz*z<.20){
+    const tone=24+43*z+gloss*.27;rgb=[tone,tone*.72,tone*.78];
+   }else{
+    const fibre=(.5+.5*Math.sin(theta*61+rad*8))*(.55+.45*Math.sin(theta*93-rad*13));
+    const fade=eyeClamp((.71-rad)*20,0,1),hot=(82+101*z+38*fibre+48*energy)*fade;
+    const d=theta-Math.round(theta/(Math.PI*2/3))*(Math.PI*2/3);
+    const tomoe=Math.hypot((d+.14)*.42,rad-.49)<.091 || (d>-.15&&d<.23&&Math.abs(rad-(.50+(d+.11)*.20))<.043);
+    const wing=d>-.60&&d<.43&&rad>.226+(.19*(d+.31)**2)&&rad<.31+.342*Math.max(0,Math.cos((d+.08)*2.07));
+    const dark=rad<.159||rad>.655||((phase>.55)?wing:tomoe);
+    rgb=dark?[15+hot*.065,4+hot*.025,12+hot*.043]:[hot,12+hot*.13,20+hot*.17];
+   }
+   eyePixels[i]=rgb[0]+gloss;eyePixels[i+1]=rgb[1]+gloss*.83;eyePixels[i+2]=rgb[2]+gloss*.85;
+   eyePixels[i+3]=Math.round(255*eyeClamp((1-edge)*22,0,1));
+  }
+  eyeCtx.putImageData(eyeImage,0,0);
+  eyeball.dataset.obEye=close>.7?'blink':phase>.55?'mangekyo':'tomoe';
+  eyeball.dataset.gaze=dx.toFixed(2)+','+dy.toFixed(2);
+ }
+ function easeGaze(now){
+  const dt=Math.min(40,gaze.last?now-gaze.last:16);gaze.last=now;
+  if(!gaze.active&&now>=gaze.touchUntil)gaze.tx=gaze.ty=0;
+  const k=1-Math.exp(-dt/(gaze.touchUntil>now?24:43));
+  gaze.x+=(gaze.tx-gaze.x)*k;gaze.y+=(gaze.ty-gaze.y)*k;
+ }
+ function idleEye(now){
+  gaze.raf=0;
+  if(frame||reduced.matches||!visible||document.hidden)return;
+  easeGaze(now);
+  const a=idleEyeAnchor();if(!a)return;
+  const ms=now-gaze.blink,b=ms>=0&&ms<260?Math.sin(Math.PI*ms/260)**2:0;
+  paintObEye(a,1,b,.14,1);
+  if(Math.abs(gaze.x-gaze.tx)+Math.abs(gaze.y-gaze.ty)>.012||gaze.touchUntil>now||b>.001||ms<40)
+   gaze.raf=requestAnimationFrame(idleEye);
+ }
+ function queueEye(){if(!frame&&!gaze.raf&&!reduced.matches&&visible&&!document.hidden)gaze.raf=requestAnimationFrame(idleEye);}
+ function aimEye(ev){
+  if(reduced.matches||(!visible&&typeof IntersectionObserver==='function'))return;
+  if(ev.pointerType==='touch'&&ev.type==='pointermove'&&!gaze.active)return;
+  if(ev.target.closest('button,a,summary'))return;
+  const r=art.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)return;
+  const snap=frame&&drawn?{x:drawn.eye[0],y:drawn.eye[1]}:idleEyeAnchor();
+  if(!snap)return;
+  gaze.tx=eyeClamp((ev.clientX-r.left-snap.x)/(Math.max(54,r.width*.25)),-1,1);
+  gaze.ty=eyeClamp((ev.clientY-r.top-snap.y)/(Math.max(45,r.height*.25)),-1,1);
+  gaze.active=true;
+  if(ev.type==='pointerdown'){gaze.blink=performance.now();if(ev.pointerType==='touch')gaze.touchUntil=gaze.blink+740;}
+  queueEye();
+ }
+ hero.addEventListener('pointermove',aimEye,{passive:true});
+ hero.addEventListener('pointerdown',aimEye,{passive:true});
+ hero.addEventListener('pointerleave',()=>{gaze.active=false;queueEye();},{passive:true});
+ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,ev=>{if(ev.pointerType==='touch'&&gaze.active){gaze.active=false;queueEye();}},{passive:true});
+ function paintCuedEye(t,now,power){
+  if(t<2.58||!drawn){delete eyeball.dataset.obEye;return;}
+  easeGaze(now);
+  const b=pulse(2.67,2.735,2.76,2.88,t);
+  const touch=now-gaze.blink,tap=touch>=0&&touch<250?Math.sin(Math.PI*touch/250)**2:0;
+  paintObEye({x:drawn.eye[0],y:drawn.eye[1],scale:geo.s*drawn.bodyScale,angle:drawn.headAngle},
+   eyeMotion(2.98,3.37,t),Math.max(b,tap),.15+power*.95,eyeMotion(2.58,2.67,t));
+ }
+
  function setPhase(p){if(lastPhase!==p){art.dataset.kamStage=p;lastPhase=p;}}
  function stop(){
   if(frame)cancelAnimationFrame(frame);
   frame=0;delete art.dataset.kamPlay;delete body.dataset.rig;setPhase('done');
-  drawn=null;from=[];
+  drawn=null;from=[];resetEye();
   for(const card of dock){card.style.removeProperty('transform');card.style.removeProperty('opacity');}
   for(const p of flock){p.el.style.removeProperty('--dust-alpha');p.el.style.removeProperty('--dx');p.el.style.removeProperty('--dy');}
   for(const prop of ['--eye-warp','--iris-open','--iris-alpha','--turn','--plant','--body-cut'])art.style.removeProperty(prop);
@@ -1683,26 +1787,26 @@ reduced.addEventListener('change',reset);reset();
  }
  function animate(now,start){
   const t=(now-start)/1000;
-  if(t>=CUE.done){stop();return;}
+  if(t>=CUE.done){stop();queueEye();return;}
   const stage=t<CUE.emerge?'portal':t<CUE.plant?'emerge':t<CUE.eye?'settle':t<CUE.gate?'eye':t<CUE.first?'hand':t<CUE.second?'first-file':t<6.33?'second-file':'land';
-  setPhase(stage);draw(t);const power=atmosphere(t);animateFiles(t);
+  setPhase(stage);draw(t);const power=atmosphere(t);paintCuedEye(t,now,power);animateFiles(t);
   if(t<3.02)particles(t);if(t>=CUE.eye&&t<4.20)refraction(power,t);
   frame=requestAnimationFrame(n=>animate(n,start));
  }
  function firstPlay(){if(!seen&&visible&&!document.querySelector('#ak-transition:not([hidden])')&&play())seen=true;}
  if(typeof IntersectionObserver==='function'){
   visible=false;
-  const obs=new IntersectionObserver(entries=>{visible=entries.some(x=>x.isIntersecting&&x.intersectionRatio>.29);firstPlay();},{threshold:[.3,.52]});
+  const obs=new IntersectionObserver(entries=>{visible=entries.some(x=>x.isIntersecting&&x.intersectionRatio>.29);if(!visible&&!frame)resetEye();firstPlay();if(visible&&!frame)queueEye();},{threshold:[.3,.52]});
   obs.observe(hero);
   image.addEventListener('load',firstPlay,{once:true});
   document.addEventListener('akatsuki:ready',firstPlay);
  }
  replay.addEventListener('click',()=>{hero.scrollIntoView({block:'start',behavior:'instant'});if(play())seen=true;});
  art.addEventListener('focusin',ev=>{if(frame&&ev.target.closest('.kam-card'))stop();});
- reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
+ reduced.addEventListener('change',()=>{if(reduced.matches)stop();else queueEye();});
  // iOS changes visual viewport dimensions as the address bar moves. Don't cancel on height alone.
  let lastWidth=art.clientWidth;
- window.addEventListener('resize',()=>{const width=art.clientWidth;if(width!==lastWidth){lastWidth=width;if(art.dataset.kamPlay)stop();}},{passive:true});
+ window.addEventListener('resize',()=>{const width=art.clientWidth;if(width!==lastWidth){lastWidth=width;if(art.dataset.kamPlay)stop();}queueEye();},{passive:true});
 
 })();
 </script></body>
