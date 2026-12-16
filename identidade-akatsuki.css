@@ -1,0 +1,21 @@
+@font-face{font-family:Barlow;src:url("fonts/barlow-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url("fonts/barlow-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-latin-700-italic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+:root{font-family:Barlow,system-ui,sans-serif;--ak-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+.ak-brand{font:700 clamp(1.1rem,2.4vw,1.52rem)/1 var(--ak-display);letter-spacing:.028em;gap:.53rem}
+.ak-brand img{display:block;width:38px;height:auto;flex:none}
+.ak-top nav a{font-size:clamp(.8rem,1.6vw,.98rem);font-weight:600}
+.ak-top a[aria-current=page]{color:#f3d3bd;text-decoration:underline;text-decoration-color:#b63c44;text-underline-offset:.4rem}
+.ak-intro h1,.ak-section h2,.ak-dossiers h3,.character-title,.pr3-head h2,.pr3-content h3{font-family:var(--ak-display);font-weight:700;letter-spacing:.007em}
+.ak-intro h1{font-size:clamp(3.5rem,9.6vw,8.3rem);line-height:.86;text-transform:uppercase;letter-spacing:.012em}
+.ak-intro h1 i{font-weight:700}
+.ak-overline,.ak-meta,.ak-plate-label,.ak-end{font-weight:600}
+.character-title{font-size:clamp(1.48rem,3.2vw,3rem);line-height:1}
+.pr3-root,.pr3-brief,.pr3-flow li,.pr3-close,.pr3-example{font-family:Barlow,system-ui,sans-serif}
+.skills-page{min-height:55vh}
+.skills-page h1{font:700 clamp(4rem,12vw,8rem)/.84 var(--ak-display);letter-spacing:.015em;margin:0;text-transform:uppercase}
+.skills-page .skills-intro{color:var(--soft);font-size:clamp(1rem,2vw,1.25rem);margin:19px 0 32px;max-width:52ch}
+.skills-page .ak-scroll dt{font:700 clamp(1.2rem,3vw,1.75rem)/1.1 var(--ak-display);color:#f2e3cb}
+.skills-page .ak-scroll>div{padding-block:17px}
+@media(max-width:640px){.ak-brand img{width:31px}.ak-top nav a{font-size:.8rem}.ak-intro h1{font-size:clamp(2.7rem,11.5vw,4.3rem)}}
