@@ -31,9 +31,8 @@ for(let ch of anim.channels){let b=read(anim.samplers[ch.sampler].output);doc.no
 const layer=document.createElement('div');layer.style='position:absolute;inset:0;pointer-events:none;overflow:hidden';layer.innerHTML=svg
 host.append(layer);const ob=layer.querySelector('svg');ob.style='position:absolute;transform:translate(-50%,-95%);width:auto'
 const particles=document.createElement('canvas');particles.style='position:absolute;inset:0;width:100%;height:100%';layer.append(particles)
-let advance=0,prev
+
 function draw(_,t,yaw,clock){
- prev=[_,t,yaw,clock]
  let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return
  let d=Math.min(devicePixelRatio+0.6,2)
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){particles.width=canvas.width=Math.round(w*d);particles.height=canvas.height=Math.round(h*d)}
@@ -46,8 +45,8 @@ function draw(_,t,yaw,clock){
  let n=doc.nodes[i],phase=n.extras.phase,f=action&&i?E(t,phase,phase+.45):1
  if(!f)return
  let q=n.rotation||zero,x=n.translation.slice(),wing=/^(Raiz|Meio|Ponta|Placas)/.test(n.name),s=n.name.endsWith('_E')?1:-1
- if(n.goal){let a=action?0:advance;q=q.map((k,j)=>k+(n.goal[j]-k)*a);let mag=Math.hypot(...q);q=q.map(v=>v/mag)}
- if(wing){let angle=(1-f)*s*(n.name.startsWith('Placas')?.15:.56);q=[S(angle)*q[2],C(angle)*q[1]+S(angle)*q[3],C(angle)*q[2],C(angle)*q[3]-S(angle)*q[1]]}
+ if(n.goal){let a=.82*E(t,3.70,4.92);q=q.map((k,j)=>k+(n.goal[j]-k)*a);let mag=Math.hypot(...q);q=q.map(v=>v/mag)}
+ if(wing){let angle=(1-f)*s*(n.name.startsWith('Placas')?.15:.56)+s*(n.name.startsWith('Placas')?.018:.09)*Math.sin(Math.PI*E(t,3.15,4.92));q=[S(angle)*q[2],C(angle)*q[1]+S(angle)*q[3],C(angle)*q[2],C(angle)*q[3]-S(angle)*q[1]]}
  else if(i){x[0]+=s*.26*(1-f);x[2]+=(1-f)*.73;x[1]+=(1-f)*(n.name==='Elmo'?.18:-.15)}
  let M=mul(parent,matrix(x,q,wing?1:.1+.9*f))
  if(n.mesh!=null){
@@ -75,5 +74,5 @@ function draw(_,t,yaw,clock){
  ctx.resetTransform()
  }
 }
-return {draw,pose(a){advance=a;if(prev)draw(...prev)},dispose(){layer.remove();buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);canvas.width=1}}
+return {draw,dispose(){layer.remove();buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);canvas.width=1}}
 }

@@ -39,9 +39,8 @@ const W=gl.getAttribLocation(program,'wt'),A=G('A'),B=G('B'),pulse=G('pulse')
 const layer=document.createElement('div');layer.style='position:absolute;inset:0;pointer-events:none;overflow:hidden';layer.innerHTML=svg
 host.append(layer);const ob=layer.querySelector('svg');ob.style='position:absolute;width:auto'
 const bindPose=doc.skins.map(sk=>{let v=read(sk.inverseBindMatrices);return sk.joints.map((j,k)=>new Float32Array(raw,v.byteOffset+64*k,16))})
-let last,focus=0
+
 function draw(_,t,yaw,clock=0){
- last=[_,t,yaw,clock]
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio,1280/w)
  if(!w||!h)return
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
@@ -55,11 +54,15 @@ function draw(_,t,yaw,clock=0){
  doc.nodes.forEach((n,i)=>{
  let x=n.translation.slice(),q=zero,tag=n.name,e=n.extras
  if(tag==='Cabeca')x[1]-=impact*.047
- if(tag.startsWith('Orelha'))q=[0,0,(tag.endsWith("E")?1:-1)*S(.072*impact),C(.072*impact)]
+ if(tag==='Cabeca')x[1]+=.013*S(Math.PI*E(t,2.77,4.45));
+ if(tag.startsWith('Orelha'))q=[0,0,(tag.endsWith("E")?1:-1)*S(.072*impact+.043*S(Math.PI*E(t,2.6,4.4))),C(.072*impact+.043*S(Math.PI*E(t,2.6,4.4)))]
  if(e.control){
  let u=land-.08*(e.control%3)-.145*e.segment
  let wave=land>0&&u>0&&u<1.28?S(u*10)*Math.exp(-3*u):0
- let a=(e.control%2?1:-1)*(.072*wave+.008*S(clock*2-e.segment*.62+e.control)*Math.min(1,clock)*Number(t<0))
+ const parity=e.control%2?1:-1;
+ const response=E(u,0,.22)*(1-E(u,.64,1.3))*S(u*7.4-e.segment*.52);
+ const roll=E(t,2.63+.073*e.control,2.98+.073*e.control)*(1-E(t,3.34+.05*e.control,4.35+.026*e.control));
+ let a=parity*(.105*wave+.19*response+.19*roll*(.50+.26*e.segment));
  q=[S(a*.38)*C(a),-S(a*.38)*S(a),C(a*.38)*S(a),C(a*.38)*C(a)]
  }
  if(e.flame){let a=.077*S(clock*4+e.flame);q=[0,0,S(a),C(a)]}
@@ -75,7 +78,7 @@ function draw(_,t,yaw,clock=0){
  ;[mat,A,B].forEach((v,k)=>gl.uniformMatrix4fv(v,false,m[k]))
  gl.bindBuffer(V,weights);gl.enableVertexAttribArray(W);gl.vertexAttribPointer(W,4,gl.FLOAT,false,0,0)
  }else{gl.disableVertexAttribArray(W);gl.vertexAttrib4f(W,1,0,0,0);gl.uniformMatrix4fv(mat,false,worlds[i])}
- gl.uniform1f(pulse,focus&&n.extras.arm===focus?2.5:n.extras.arm?Math.max(0,1-Math.abs(t-2.82-.05*n.extras.arm)*5):0)
+ gl.uniform1f(pulse,0)
  gl.bindBuffer(V,p);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,0,0)
  gl.bindBuffer(V,c);gl.vertexAttribPointer(col,4,gl.UNSIGNED_BYTE,true,0,0)
  gl.bindBuffer(I,u);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)
@@ -89,5 +92,5 @@ function draw(_,t,yaw,clock=0){
  }
 }
 doc.nodes.forEach((n,i)=>(n.children||[]).forEach(k=>doc.nodes[k].parent=i))
-return {draw,highlight(i){focus=i;if(last)draw(...last)},dispose(){layer.remove();buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);canvas.width=1}}
+return {draw,dispose(){layer.remove();buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);canvas.width=1}}
 }
