@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b0b">
+<title>Fora do Script · Refúgio Akatsuki | Renan Rosendo</title>
+<meta name="description" content="Portfólio de Renan Rosendo. Desenvolvimento web, IA aplicada e automação. Conheça Tupã e JARVIS em duas cenas 3D interativas.">
+<link rel="stylesheet" href="akatsuki-refugio.css?v=gedo1">
+<link rel="stylesheet" href="missoes-3d.css?v=gedo1">
+<link rel="stylesheet" href="identidade-akatsuki.css?v=nuvem1">
+<link rel="icon" href="akatsuki-nuvem.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="cover-sr skip" href="#missoes">Pular a abertura</a>
+<header class="ak-top" id="topo">
+ <a class="ak-brand" href="./" aria-label="Fora do Script, início">
+   <img src="akatsuki-nuvem.svg" alt="" width="104" height="66">
+   <span>Fora do Script</span>
+ </a>
+ <nav aria-label="Navegação principal"><a href="./">HQ</a><a href="#projetos">Projetos</a><a href="skills.html" id="skills">Skills</a><a href="#sobre">Sobre</a></nav>
+</header>
+<main id="leitura">
+ <section class="ak-chapter" id="projetos" aria-labelledby="ak-title">
+  <div class="ak-intro">
+   <p class="ak-overline">Renan Rosendo <span></span> Desenvolvimento web e automação</p>
+   <h1 id="ak-title">Refúgio <i>Akatsuki</i></h1>
+   <p class="ak-instruction">Toque em um personagem para abrir a missão.</p>
+  </div>
+  <div class="ak-hero kam-hero" id="ak-hero" tabindex="-1" aria-labelledby="ak-title">
+  <div class="kam-visual" id="kam-visual">
+ <div class="kam-sky" aria-hidden="true"></div><img class="gedo-plate" src="gedo-mazo.webp" alt="Gedō Mazō no refúgio da Akatsuki, cercado pelas próprias mãos gigantes entreabertas" width="1536" height="1024" fetchpriority="high"><div class="cave-vignette" aria-hidden="true"></div>
+ <svg class="kam-iris" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+ <defs>
+   <radialGradient id="kam-hole"><stop offset=".1" stop-color="#050407"/><stop offset=".37" stop-color="#0a0813"/><stop offset=".64" stop-color="#2b1517" stop-opacity=".94"/><stop offset="1" stop-color="#1c112a" stop-opacity="0"/></radialGradient>
+   <radialGradient id="kam-blade"><stop stop-color="#9c393c" stop-opacity=".65"/><stop offset=".41" stop-color="#d26454" stop-opacity=".59"/><stop offset=".78" stop-color="#692325" stop-opacity=".65"/><stop offset="1" stop-color="#301313" stop-opacity=".26"/></radialGradient>
+ </defs><circle cx="250" cy="250" r="249" fill="url(#kam-hole)"/>
+ <g class="kam-spin"><path d="M263.0 250.0 L265.6 257.1 L266.3 263.6 L265.4 270.1 L262.8 276.5 L258.7 282.4 L253.3 287.5 L246.7 291.6 L239.2 294.6 L230.9 296.2 L222.2 296.5 L213.3 295.2 L204.4 292.5 L195.8 288.4 L187.6 282.9 L180.1 276.1 L173.4 268.2 L167.6 259.2 L163.0 249.4 L159.6 238.8 L157.4 227.6 L156.6 216.1 L157.2 204.3 L159.1 192.5 L162.4 180.8 L167.0 169.3 L172.9 158.2 L180.0 147.6 L188.2 137.8 L197.5 128.6 L207.8 120.4 L218.9 113.0 L230.8 106.7 L243.3 101.5 L256.4 97.4 L269.9 94.4 L283.7 92.6 L297.7 91.9 L311.8 92.5 L326.0 94.2 L340.0 97.1 L353.8 101.1 L367.4 106.2 L380.6 112.3 L393.4 119.5 L405.7 127.7 L417.4 136.8 L428.5 146.8 L438.9 157.6 L448.6 169.1 L457.5 181.4 L465.6 194.2 L472.8 207.6 L479.1 221.4 L484.5 235.2 L484.5 235.2 L478.0 213.5 L469.6 193.3 L459.4 174.3 L447.7 156.8 L434.6 140.8 L420.2 126.4 L404.7 113.7 L388.4 102.7 L371.4 93.6 L354.0 86.3 L336.2 80.9 L318.3 77.4 L300.6 75.6 L283.1 75.7 L266.0 77.4 L249.6 80.8 L233.9 85.7 L219.2 92.0 L205.4 99.6 L192.8 108.3 L181.4 118.1 L171.3 128.7 L162.6 140.1 L155.3 152.0 L149.4 164.2 L144.9 176.8 L141.8 189.4 L140.2 201.9 L139.9 214.2 L140.9 226.1 L143.2 237.6 L146.6 248.4 L151.0 258.6 L156.5 267.9 L162.7 276.2 L169.7 283.6 L177.3 289.9 L185.4 295.1 L193.8 299.2 L202.4 302.1 L211.0 303.8 L219.5 304.3 L227.7 303.8 L235.5 302.1 L242.7 299.5 L249.3 295.9 L255.0 291.5 L259.7 286.4 L263.4 280.8 L265.9 274.8 L267.2 268.6 L267.2 262.5 L265.8 256.6 L263.0 250.0Z" fill="url(#kam-blade)" opacity="0.9"/><path d="M254.0 262.4 L248.0 267.0 L242.0 269.7 L235.5 270.7 L228.6 270.2 L221.7 268.0 L215.1 264.3 L209.2 259.1 L204.2 252.7 L200.2 245.2 L197.5 236.9 L196.1 227.9 L196.2 218.5 L197.7 209.0 L200.7 199.5 L205.1 190.3 L210.9 181.6 L218.0 173.5 L226.3 166.3 L235.6 160.0 L245.7 154.9 L256.7 150.9 L268.2 148.2 L280.2 146.8 L292.4 146.7 L304.7 148.0 L317.0 150.6 L329.1 154.5 L340.9 159.7 L352.2 166.1 L363.0 173.7 L373.0 182.3 L382.4 191.9 L390.8 202.4 L398.4 213.7 L405.0 225.7 L410.6 238.3 L415.1 251.4 L418.6 265.0 L420.9 278.8 L422.2 292.9 L422.4 307.0 L421.4 321.3 L419.5 335.4 L416.4 349.5 L412.3 363.4 L407.3 376.9 L401.2 390.2 L394.3 403.0 L386.4 415.4 L377.8 427.3 L368.3 438.6 L358.2 449.3 L347.4 459.3 L336.5 468.5 L336.5 468.5 L355.7 455.3 L372.7 440.7 L387.9 424.8 L401.2 407.8 L412.5 390.0 L421.8 371.4 L429.0 352.3 L434.3 333.0 L437.5 313.7 L438.7 294.5 L438.0 275.6 L435.5 257.3 L431.3 239.7 L425.4 223.0 L418.0 207.3 L409.2 192.7 L399.3 179.5 L388.3 167.6 L376.4 157.1 L363.8 148.1 L350.7 140.6 L337.2 134.7 L323.5 130.3 L309.8 127.5 L296.2 126.1 L282.9 126.2 L270.0 127.6 L257.6 130.4 L246.0 134.3 L235.1 139.3 L225.2 145.3 L216.2 152.2 L208.3 159.9 L201.4 168.1 L195.8 176.8 L191.3 185.8 L187.9 195.1 L185.8 204.3 L184.9 213.5 L185.0 222.5 L186.3 231.1 L188.6 239.2 L191.9 246.6 L196.0 253.4 L200.9 259.3 L206.4 264.2 L212.4 268.1 L218.7 270.9 L225.1 272.5 L231.6 273.0 L237.8 272.2 L243.5 270.2 L248.7 267.1 L254.0 262.4Z" fill="url(#kam-blade)" opacity="0.845"/><path d="M239.5 257.6 L233.2 253.3 L228.8 248.4 L225.8 242.4 L224.3 235.6 L224.4 228.3 L226.0 220.9 L229.3 213.7 L234.0 207.0 L240.1 201.0 L247.3 196.0 L255.6 192.1 L264.7 189.4 L274.4 188.2 L284.4 188.4 L294.6 190.1 L304.6 193.3 L314.4 197.8 L323.7 203.8 L332.4 211.0 L340.2 219.5 L347.1 228.9 L352.9 239.3 L357.6 250.5 L361.0 262.2 L363.2 274.5 L364.0 287.0 L363.6 299.7 L361.8 312.5 L358.8 325.1 L354.6 337.5 L349.1 349.5 L342.5 361.1 L334.8 372.1 L326.1 382.5 L316.5 392.1 L306.1 400.9 L295.0 408.9 L283.1 415.9 L270.7 422.1 L257.8 427.3 L244.5 431.5 L230.9 434.7 L217.0 436.9 L203.0 438.1 L188.8 438.3 L174.7 437.6 L160.6 435.8 L146.6 433.2 L132.8 429.6 L119.2 425.1 L106.0 419.8 L93.1 413.7 L80.6 406.9 L68.9 399.8 L68.9 399.8 L87.9 414.4 L107.4 426.4 L127.7 436.1 L148.4 443.5 L169.3 448.7 L190.3 451.7 L211.0 452.5 L231.4 451.2 L251.1 448.0 L269.9 442.9 L287.8 436.0 L304.5 427.5 L320.0 417.5 L334.0 406.3 L346.5 394.0 L357.4 380.7 L366.7 366.8 L374.3 352.3 L380.3 337.4 L384.5 322.4 L387.1 307.5 L388.1 292.7 L387.6 278.2 L385.6 264.3 L382.2 251.0 L377.6 238.5 L371.8 226.9 L365.0 216.3 L357.4 206.7 L348.9 198.2 L339.9 191.0 L330.4 184.9 L320.6 180.1 L310.5 176.5 L300.5 174.2 L290.5 173.0 L280.8 173.0 L271.4 174.2 L262.5 176.4 L254.3 179.6 L246.7 183.6 L239.9 188.5 L234.0 194.0 L229.1 200.1 L225.2 206.6 L222.4 213.4 L220.7 220.2 L220.1 227.1 L220.7 233.7 L222.4 239.8 L225.1 245.4 L228.8 250.2 L233.4 254.0 L239.5 257.6Z" fill="url(#kam-blade)" opacity="0.79"/><path d="M239.5 242.4 L241.7 235.0 L245.1 229.4 L249.9 224.7 L256.0 221.2 L263.0 219.1 L270.6 218.5 L278.5 219.5 L286.4 222.1 L294.0 226.2 L301.0 231.8 L307.1 238.7 L312.2 246.7 L316.2 255.7 L318.8 265.5 L320.1 275.8 L319.8 286.4 L318.1 297.2 L315.0 307.9 L310.4 318.2 L304.4 328.1 L297.2 337.4 L288.8 345.9 L279.3 353.5 L268.9 360.1 L257.7 365.5 L245.9 369.8 L233.5 372.9 L220.8 374.7 L207.8 375.3 L194.8 374.6 L181.7 372.7 L168.8 369.6 L156.2 365.3 L143.9 360.0 L132.1 353.5 L120.8 346.1 L110.1 337.7 L100.1 328.5 L90.8 318.5 L82.2 307.8 L74.5 296.5 L67.6 284.6 L61.5 272.3 L56.3 259.5 L52.0 246.3 L48.6 232.9 L46.1 219.3 L44.4 205.6 L43.6 191.7 L43.7 177.8 L44.6 164.0 L46.3 150.3 L48.7 136.9 L51.6 124.1 L51.6 124.1 L43.3 147.1 L37.8 170.0 L34.8 192.7 L34.2 215.1 L35.9 237.1 L39.8 258.3 L45.8 278.6 L53.6 297.8 L63.2 315.7 L74.4 332.1 L86.9 347.0 L100.6 360.2 L115.3 371.7 L130.7 381.4 L146.7 389.2 L163.0 395.1 L179.4 399.3 L195.8 401.6 L211.9 402.2 L227.6 401.1 L242.6 398.5 L257.0 394.4 L270.4 389.0 L282.9 382.3 L294.2 374.6 L304.4 366.0 L313.4 356.6 L321.1 346.6 L327.4 336.1 L332.5 325.3 L336.2 314.4 L338.6 303.4 L339.8 292.6 L339.7 282.0 L338.5 271.8 L336.2 262.1 L332.8 253.1 L328.6 244.7 L323.6 237.2 L317.8 230.5 L311.5 224.8 L304.7 220.1 L297.6 216.4 L290.3 213.9 L282.9 212.4 L275.7 212.0 L268.7 212.6 L262.1 214.3 L256.1 217.0 L250.9 220.6 L246.5 224.9 L243.2 229.9 L241.0 235.5 L239.5 242.4Z" fill="url(#kam-blade)" opacity="0.735"/><path d="M254.0 237.6 L261.7 237.5 L268.2 239.0 L274.1 242.3 L279.3 247.1 L283.4 253.2 L286.2 260.4 L287.6 268.3 L287.4 276.6 L285.6 285.2 L282.2 293.5 L277.3 301.4 L271.0 308.7 L263.4 315.1 L254.7 320.4 L245.1 324.5 L234.7 327.3 L223.8 328.6 L212.6 328.6 L201.3 327.0 L190.1 324.0 L179.1 319.6 L168.6 313.8 L158.6 306.8 L149.4 298.5 L141.1 289.3 L133.7 279.0 L127.3 268.0 L122.0 256.3 L117.9 244.0 L115.0 231.3 L113.2 218.3 L112.6 205.1 L113.2 191.9 L114.9 178.7 L117.7 165.7 L121.6 152.8 L126.5 140.4 L132.4 128.3 L139.2 116.7 L146.9 105.6 L155.4 95.1 L164.5 85.2 L174.4 75.9 L184.8 67.4 L195.8 59.6 L207.3 52.4 L219.2 46.1 L231.5 40.5 L244.1 35.6 L256.9 31.6 L269.9 28.2 L283.0 25.6 L296.0 23.7 L308.4 22.4 L308.4 22.4 L283.4 21.5 L259.4 23.4 L236.4 27.7 L214.5 34.3 L193.8 43.0 L174.6 53.7 L156.9 66.0 L141.0 79.8 L126.9 94.9 L114.8 111.1 L104.6 128.0 L96.5 145.5 L90.4 163.4 L86.4 181.4 L84.3 199.3 L84.1 216.8 L85.7 233.9 L89.0 250.2 L93.9 265.7 L100.2 280.2 L107.9 293.6 L116.6 305.8 L126.4 316.6 L136.9 326.1 L148.0 334.2 L159.6 340.8 L171.5 346.0 L183.6 349.8 L195.6 352.2 L207.4 353.2 L218.9 353.0 L230.0 351.5 L240.5 348.9 L250.4 345.2 L259.5 340.6 L267.7 335.2 L275.0 329.0 L281.4 322.2 L286.7 315.0 L291.0 307.4 L294.2 299.6 L296.3 291.7 L297.4 283.8 L297.4 276.2 L296.3 268.8 L294.3 261.9 L291.4 255.6 L287.7 250.0 L283.2 245.3 L278.2 241.5 L272.7 238.7 L266.9 237.2 L261.0 236.9 L254.0 237.6Z" fill="url(#kam-blade)" opacity="0.68"/><circle cx="250" cy="250" r="16" fill="#0a050e"/><circle cx="250" cy="250" r="222" transform="rotate(53 250 250)" stroke="#bb8cba" opacity=".34" fill="none" stroke-dasharray="92 167 54 292" stroke-width="2"/></g></svg>
+ <div class="kam-particles" aria-hidden="true"></div>
+ <div class="kam-obito kam-body"><img class="kam-source" src="obito-missoes.svg" alt="Obito com máscara laranja e manto escuro, de pé após sair do Kamui" width="674" height="1420" loading="eager" decoding="async"><svg class="kam-rig-layers" aria-hidden="true" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" viewBox="76 44 674 1420" width="674" height="1420" stroke-linejoin="round" stroke-linecap="round"><title>Obito • Tobi</title>
+<g id="kam-v2-forro-costas" data-pivot="388 617" >
+<path fill="#402116" stroke="#0c0b08" stroke-width="2" d="M222 932L305 577H514L521 1106Q372 1033 262 1072Z"/>
+</g>
+<g id="kam-v2-coxa-recuada" data-pivot="348 639" >
+<path fill="#3d3f40" stroke="#0c0b08" stroke-width="2" d="M295 596L400 606L366 963L276 977L272 900Z"/>
+<path fill="#646667" stroke="none" stroke-width="0" d="M340 824L336 975L284 972Z"/>
+<g id="kam-v2-canela-recuada" data-pivot="323 954" >
+<path fill="#3d3f40" stroke="#0c0b08" stroke-width="1.5" d="M278 960L317 892L365 847L465 1110L457 1171L397 1162L350 1128Q328 1126 326 1108Q316 1095 316 1072L301 1039L298 1013Z"/>
+<path fill="#646667" stroke="none" stroke-width="0" d="M289 968L299 928L344 829L367 982L324 994L310 989L333 1029L307 1006Z"/>
+<path fill="#b2b0ae" stroke="#0c0b08" stroke-width="1.6" d="M385 1134L472 1140L447 1291L381 1270L403 1220L398 1214Z"/>
+<path fill="#e6e5de" stroke="none" stroke-width="0" d="M385 1252Q402 1254 441 1275L437 1282L385 1260Z"/>
+<g id="kam-v2-sandalia-recuada" data-pivot="418 1271" >
+<path fill="#292b2c" stroke="#0c0b08" stroke-width="2" d="M338 1311L349 1299L432 1278L449 1291L429 1316L407 1328L357 1330L340 1322Z"/>
+<path fill="#66696a" stroke="none" stroke-width="0" d="M339 1310L354 1316L357 1328L339 1320Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M346 1324v-4l4 2v5M369 1329v-5h4v5M400 1328v-5h4v4M426 1317v-5l3 -2v4"/>
+<path fill="#3d3f40" stroke="#0c0b08" stroke-width="2" d="M349 1300L365 1279L378 1270L387 1259Q410 1258 446 1282L437 1297Q401 1327 350 1313Z"/>
+<path fill="#626466" stroke="none" stroke-width="0" d="M369 1278L388 1261L402 1268L385 1270Q402 1271 409 1279L390 1292Z"/>
+<path fill="#f4c4a2" stroke="#0c0b08" stroke-width="2" d="M348 1303Q348 1290 360 1286L367 1279Q396 1282 394 1308Q393 1314 382 1312L376 1316Q350 1320 348 1303Z"/>
+<path fill="#ae754f" stroke="none" stroke-width="0" d="M352 1306L369 1303L377 1295L392 1297L393 1310L381 1311L374 1315L355 1315Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M350 1303Q351 1295 358 1294L369 1285M355 1304L363 1295L374 1289M350 1297L362 1286"/>
+<path fill="#16637a" stroke="#0c0b08" stroke-width="1.4" d="M352 1302Q361 1298 366 1303L362 1307Z M347 1299l4 -2l-2 6Z"/>
+</g>
+</g>
+</g>
+<g id="kam-v2-coxa-adiantada" data-pivot="448 635" >
+<path fill="#3d3f40" stroke="#0c0b08" stroke-width="2" d="M374 608L490 615L501 969L387 984Z"/>
+<g id="kam-v2-canela-adiantada" data-pivot="448 946" >
+<path fill="#3d3f40" stroke="#0c0b08" stroke-width="2" d="M393 913L497 925L508 1169L430 1182Z"/>
+<path fill="#b2b0ae" stroke="#0c0b08" stroke-width="1.7" d="M438 1141L516 1156L490 1255L492 1267L489 1275L493 1295L509 1341L504 1365L444 1364L441 1336L444 1327L436 1282L440 1271L436 1263L440 1254Z"/>
+<path fill="#e6e5de" stroke="none" stroke-width="0" d="M440 1233L446 1230L448 1258L445 1263Q455 1262 460 1271L451 1270L445 1276L457 1273L461 1278L454 1282L459 1286L462 1298L470 1309L444 1344L442 1335L445 1328L437 1283L441 1270L437 1263L441 1254Z"/>
+<g id="kam-v2-sandalia-adiantada" data-pivot="473 1334" >
+<path fill="#333637" stroke="#0c0b08" stroke-width="2" d="M443 1358L520 1366L520 1388Q511 1403 462 1396Q437 1392 443 1358Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M449 1390v-5l4 2v6M468 1396v-5h4v6M492 1398v-5h5v4M516 1392v-5l4 -2"/>
+<path fill="#3d3f40" stroke="#0c0b08" stroke-width="2" d="M443 1369L443 1345Q452 1314 475 1308Q499 1305 506 1335L520 1373Q509 1393 464 1384Q446 1382 443 1369Z"/>
+<path fill="#626668" stroke="none" stroke-width="0" d="M444 1367L444 1346Q463 1311 474 1319L478 1329Q491 1326 495 1336L484 1334L498 1344L464 1347Z"/>
+<path fill="#f4c4a2" stroke="#0c0b08" stroke-width="2" d="M449 1373Q447 1347 469 1343Q486 1339 503 1344Q522 1356 520 1378L514 1379Q509 1385 504 1382Q497 1386 492 1384L480 1383Q470 1389 458 1382L456 1376Z"/>
+<path fill="#ab6d48" stroke="none" stroke-width="0" d="M451 1371Q453 1347 473 1346L491 1346L496 1355L502 1353L511 1377L519 1375L516 1362L501 1345Q459 1336 451 1358Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M475 1354C475 1362 488 1372 480 1383M488 1353L495 1365L497 1384M495 1353L504 1364L506 1382M507 1354L513 1364L514 1379"/>
+<path fill="#16637a" stroke="#0c0b08" stroke-width="1.5" d="M468 1374Q466 1366 474 1368Q481 1367 480 1374Z M487 1378V1373Q495 1370 494 1379Z M499 1378V1372H504L505 1379Z M508 1377V1372L512 1371L513 1377Z M516 1374V1368L519 1367L520 1373Z"/>
+</g>
+</g>
+</g>
+<g data-torso="braco-caido"><g id="kam-v2-braco-caido" data-pivot="334 339" >
+<path fill="#373b30" stroke="#0c0b08" stroke-width="2" d="M335 307Q304 318 293 370L227 573L284 609L363 385Z"/>
+<g id="kam-v2-manga-caida" data-pivot="270 543" >
+<path fill="#373b30" stroke="none" stroke-width="0" d="M304 362L296 444L279 552L276 604L215 788Q169 776 150 752Q143 742 144 715L228 568L264 471"/>
+<path fill="#100f06" stroke="none" stroke-width="0" d="M191 780L276 562L279 519L278 610L215 788Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M293 366L228 568L144 715Q143 749 154 756Q179 780 215 788L278 603L295 440V421"/>
+<path fill="#6c7166" stroke="none" stroke-width="0" d="M295 357L300 439L279 537L296 441L292 374L241 548L253 538L264 534L245 551L230 570Z M228 569L149 715L150 735L156 753L179 774L151 753L146 738L145 715Z"/>
+</g>
+</g>
+</g>
+<g data-torso="tronco"><g id="kam-v2-tronco" data-pivot="395 415" >
+<path fill="#373b30" stroke="none" stroke-width="0" d="M294 363Q312 295 352 301L492 290L525 348L523 624L280 624L278 554L299 437Z"/>
+<path fill="#100f06" stroke="none" stroke-width="0" d="M322 309L345 364L378 399L441 406L483 461L535 418L488 291Z"/>
+<path fill="#6c7166" stroke="none" stroke-width="0" d="M292 373L302 334L322 310L306 339Z M293 364L300 439L291 484L296 439Z"/>
+</g>
+</g>
+<g data-torso="painel-esquerdo"><g id="kam-v2-painel-esquerdo" data-pivot="338 589" >
+<clipPath id="kam-v2-corte-esq"><path d="M299 424L333 366L366 372Q359 480 350 573Q332 669 335 738C313 820 290 899 278 977L256 1202Q189 1186 149 1145L163 1015L173 948L200 844L278 563Z"/></clipPath><g clip-path="url(#kam-v2-corte-esq)"><path fill="#373b30" stroke="none" stroke-width="0" d="M299 424L333 366L366 372Q359 480 350 573Q332 669 335 738C313 820 290 899 278 977L256 1202Q189 1186 149 1145L163 1015L173 948L200 844L278 563Z"/>
+<path fill="#6c7166" stroke="none" stroke-width="0" d="M167 985L153 1142L182 1173L146 1150Z M296 751L381 688L377 699Z"/>
+<g id="kam-v2-nuvem-central-esq" data-pivot="338 589" >
+<path fill="#e6e5de" stroke="#0c0b08" stroke-width="2" d="M304 681Q283 684 280 664L277 632L270 616Q277 595 294 597Q290 575 310 567Q324 560 342 574Q351 553 383 560Q412 566 408 601Q427 601 434 620Q438 651 395 654Q396 691 347 698Q314 705 304 681Z"/>
+<path fill="#a24639" stroke="#0c0b08" stroke-width="1.7" d="M313 609C298 609 292 588 307 577Q322 565 343 585Q356 555 390 569C408 578 407 612 380 614L379 621Q396 621 406 607Q431 607 427 631Q423 646 388 648L388 661Q384 689 336 691Q306 697 312 656L306 654Q303 662 304 675Q285 676 286 657Q288 621 276 615Q285 594 300 610Q308 616 314 614Z"/>
+</g>
+<g id="kam-v2-nuvem-inferior-esq" data-pivot="338 589" >
+<path fill="#e6e5de" stroke="#0c0b08" stroke-width="2" d="M194 829Q226 884 189 947Q191 1010 160 1017L147 996L185 828Z"/>
+<path fill="#a24639" stroke="#0c0b08" stroke-width="1.6" d="M194 841Q215 890 182 949L175 949L174 944L170 951Q175 959 184 953Q183 1003 162 1010L148 999Z"/>
+</g>
+</g>
+<g id="kam-v2-barra-esquerda" data-pivot="338 589" >
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M278 555L200 844L173 948L163 1015L149 1145Q189 1186 256 1202L278 977Q301 853 335 738"/>
+<path fill="none" stroke="#0c0b08" stroke-width="7" d="M254 1201L263 1100L278 977Q294 878 333 737"/>
+<path fill="none" stroke="#a24639" stroke-width="4" d="M254 1201L263 1100L278 977Q294 878 333 737"/>
+</g>
+</g>
+</g>
+<g data-torso="painel-direito"><g id="kam-v2-painel-direito" data-pivot="419 590" >
+<clipPath id="kam-v2-corte-dir"><path d="M362 374L474 410L530 505L550 668Q565 727 580 809L597 864L681 1084L677 1105L656 1142L623 1173Q603 1191 548 1196L456 1207L357 1206L335 837L331 734Q331 651 347 572Z"/></clipPath><g clip-path="url(#kam-v2-corte-dir)"><path fill="#373b30" stroke="none" stroke-width="0" d="M362 374L474 410L530 505L550 668Q565 727 580 809L597 864L681 1084L677 1105L656 1142L623 1173Q603 1191 548 1196L456 1207L357 1206L335 837L331 734Q331 651 347 572Z"/>
+<path fill="#100f06" stroke="none" stroke-width="0" d="M436 536L465 603L498 612Q513 736 485 890L540 746L532 795L593 1096Q597 1181 575 1200L706 1194L693 560Z"/>
+<path fill="#6c7166" stroke="none" stroke-width="0" d="M295 751L380 692L362 712Z"/>
+<g id="kam-v2-nuvem-central-dir" data-pivot="419 590" >
+<path fill="#e6e5de" stroke="#0c0b08" stroke-width="2" d="M304 681Q283 684 280 664L277 632L270 616Q277 595 294 597Q290 575 310 567Q324 560 342 574Q351 553 383 560Q412 566 408 601Q427 601 434 620Q438 651 395 654Q396 691 347 698Q314 705 304 681Z"/>
+<path fill="#a24639" stroke="#0c0b08" stroke-width="1.7" d="M313 609C298 609 292 588 307 577Q322 565 343 585Q356 555 390 569C408 578 407 612 380 614L379 621Q396 621 406 607Q431 607 427 631Q423 646 388 648L388 661Q384 689 336 691Q306 697 312 656L306 654Q303 662 304 675Q285 676 286 657Q288 621 276 615Q285 594 300 610Q308 616 314 614Z"/>
+</g>
+<g id="kam-v2-nuvem-lateral-dir" data-pivot="419 590" >
+<path fill="#e6e5de" stroke="#0c0b08" stroke-width="2" d="M609 859Q550 865 549 903C511 909 539 966 475 956Q502 992 557 998C564 1032 601 1031 627 1015Q647 1044 678 1025Z"/>
+<path fill="#a24639" stroke="#0c0b08" stroke-width="1.8" d="M601 865Q549 874 558 902Q564 919 590 915L591 921Q568 925 553 909C517 917 547 966 489 963Q520 991 557 991Q563 969 571 971L575 975C548 1007 579 1036 629 1006Q645 1035 668 1023Z"/>
+<clipPath id="kam-v2-sombra-nuvem"><path d="M601 865Q549 874 558 902Q564 919 590 915L591 921Q568 925 553 909L568 972L575 975C548 1007 579 1036 629 1006Q645 1035 668 1023Z"/></clipPath><g clip-path="url(#kam-v2-sombra-nuvem)"><path fill="#733024" stroke="none" stroke-width="0" d="M544 856L581 1022L680 1033L623 842Z"/>
+</g>
+</g>
+</g>
+<g id="kam-v2-barra-direita" data-pivot="419 590" >
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M538 590L550 668Q565 727 580 809L597 864L681 1084L677 1105L656 1142L623 1173Q603 1191 548 1196L456 1207L357 1206L335 837L331 734"/>
+</g>
+<path fill="none" stroke="#0c0b08" stroke-width="6" d="M363 373Q360 458 349 573Q330 663 334 741L360 1205"/>
+<path fill="none" stroke="#a24639" stroke-width="3" d="M363 373Q360 458 349 573Q330 663 334 741L360 1205"/>
+</g>
+</g>
+<g data-torso="gola"><g id="kam-v2-gola" data-pivot="406 307" >
+<g id="kam-v2-aba-esquerda" data-pivot="376 319" >
+<path fill="#733024" stroke="#0c0b08" stroke-width="2" d="M396 205Q311 236 317 283Q319 323 351 337L400 316Z"/>
+<path fill="#a24639" stroke="none" stroke-width="0" d="M325 254L357 224L361 251L347 281L333 268Z"/>
+<path fill="#373b30" stroke="#0c0b08" stroke-width="2" d="M320 300L339 322L350 301Q375 298 378 287L417 325L405 391Q372 387 355 366Q329 343 320 300Z"/>
+<path fill="#100f06" stroke="none" stroke-width="0" d="M340 322L350 301L374 295L367 325L378 340Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M332 319Q364 340 401 340M376 286L379 309L376 315"/>
+<path fill="none" stroke="#0c0b08" stroke-width="7" d="M343 328L363 379"/>
+<path fill="none" stroke="#a24639" stroke-width="3" d="M343 328L363 379"/>
+</g>
+<g id="kam-v2-aba-direita" data-pivot="459 310" >
+<path fill="#733024" stroke="#0c0b08" stroke-width="2" d="M455 200Q511 222 518 253Q527 291 495 318L449 294Z"/>
+<path fill="#373b30" stroke="#0c0b08" stroke-width="2" d="M458 270Q462 290 497 314Q514 300 517 279L513 325L448 369L399 337Z"/>
+<path fill="#100f06" stroke="none" stroke-width="0" d="M400 331L443 340Q500 330 518 282L513 325L485 359L430 369Z"/>
+<path fill="none" stroke="#ac5540" stroke-width="1.4" d="M479 213Q518 231 519 264"/>
+</g>
+</g>
+</g>
+<g data-torso="cabeca"><g id="kam-v2-cabeca" data-pivot="411 298" >
+<g id="kam-v2-cabelo" data-pivot="411 298" >
+<path fill="#344242" stroke="#0c0b08" stroke-width="2" d="M357 229L356 187L353 194L358 179L349 181L359 171L349 170L366 158L351 154L364 149L354 141L371 140L362 129L380 129L369 120L387 123L383 112L399 119L394 110L418 118L414 109L427 117L441 111L439 119L465 117L457 125L473 126L468 132L480 134L469 142L484 148L470 152L485 160L475 162L484 179L476 174L482 186L478 184Q480 230 469 261L454 274Z"/>
+<path fill="#100f06" stroke="none" stroke-width="0" d="M439 119L462 118L445 125L464 129L456 131L470 136L460 143L470 146L461 150L480 159L474 163L482 178L475 173L480 185L476 182L468 260L453 271L465 181L448 153L433 142L462 151L445 138L417 125Z"/>
+<path fill="none" stroke="#778180" stroke-width="2" d="M356 222L359 178L354 179L364 171L354 169L368 157L356 154L366 150L359 143L373 142L365 131L381 130L374 123L388 125L386 116L400 122L397 114L416 118"/>
+</g>
+<g id="kam-v2-mascara" data-pivot="411 298" >
+<path fill="#f38312" stroke="#0c0b08" stroke-width="2.3" d="M357 222Q356 174 383 146C399 131 444 131 460 154Q483 185 467 252C459 279 446 308 424 311L403 307Q389 302 379 284L361 247Z"/>
+<clipPath id="kam-v2-borda-mascara"><path d="M357 222Q356 174 383 146C399 131 444 131 460 154Q483 185 467 252C459 279 446 308 424 311L403 307Q389 302 379 284L361 247Z"/></clipPath><g clip-path="url(#kam-v2-borda-mascara)"><path fill="#9c4003" stroke="none" stroke-width="0" d="M417 134Q461 147 464 195L465 227Q458 257 444 278Q425 299 401 301L423 285Q404 297 384 294L404 320L481 310L481 135Z"/>
+<path fill="#d36607" stroke="none" stroke-width="0" d="M369 240Q355 205 379 169Q363 199 369 240M427 157C475 199 435 283 394 297Q456 255 444 193Z M414 182Q457 207 411 268Q448 208 414 182M400 198Q439 217 392 264Q435 215 400 198"/>
+<path fill="#ffb843" stroke="none" stroke-width="0" d="M360 226Q357 178 388 145Q365 169 364 204Z M367 242Q389 258 405 232Q396 256 367 246Z M371 259Q393 266 412 245Q397 268 371 261Z M375 272Q397 279 420 244Q403 278 375 275Z M380 286Q397 290 417 272Q400 291 383 289Z"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M388 225C399 246 365 245 367 216C366 184 383 151 408 150C447 145 468 172 463 220C460 268 432 303 403 308"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M387 224C397 224 397 237 387 237C369 234 372 206 382 188Q401 157 427 170C466 196 447 286 393 299L386 298"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M386 226C367 237 375 199 398 187C425 173 441 208 432 239C424 266 401 286 377 284"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M387 222C371 230 378 199 400 198C433 194 428 272 370 271"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M388 225C370 212 405 202 410 218C418 240 400 269 362 256"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M388 225C394 208 408 221 402 237C396 250 365 251 358 231"/>
+<path fill="none" stroke="#201105" stroke-width="1.9" d="M389 227C389 238 370 232 380 218Q393 205 399 223"/>
+</g>
+<g id="kam-v2-orificio" data-pivot="388 226" >
+<ellipse cx="388" cy="226" rx="10.4" ry="10.7" fill="#030302"/></g>
+</g>
+</g>
+</g>
+<g data-torso="braco-dobrado"><g id="kam-v2-braco-dobrado" data-pivot="503 352" >
+<path fill="#100f06" stroke="#0c0b08" stroke-width="2" d="M513 305Q553 351 566 379L573 382Q580 399 580 454L587 529L546 551L444 432L423 376L438 345Q487 338 513 305Z"/>
+<path fill="#373b30" stroke="none" stroke-width="0" d="M468 388L478 365L495 355L507 334Q515 339 508 350L486 383L470 417L473 394L479 378Z M478 431Q483 402 497 375Q516 345 523 361L540 392Q517 416 478 436Z M484 438Q508 418 553 402L563 386L567 386L559 401L552 427Q513 424 484 441Z"/>
+<g id="kam-v2-antebraco-dobrado" data-pivot="539 510" >
+<path fill="#100f06" stroke="#0c0b08" stroke-width="2" d="M427 383Q478 440 490 438Q542 409 587 461Q591 485 581 503L588 538L569 567L549 591Q510 601 417 569Z"/>
+<path fill="#373b30" stroke="none" stroke-width="0" d="M435 392L471 432L480 431Q518 466 528 469Q565 520 542 550L430 501Z M485 442Q530 424 574 450L561 452L549 465L532 470Q517 468 485 442"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M581 502L575 515M448 438L476 431L490 441Q522 471 531 470"/>
+<g id="kam-v2-forro-manga" data-pivot="430 430" >
+<path fill="#733024" stroke="#0c0b08" stroke-width="2" d="M416 430L443 454Q448 550 421 569Q407 574 416 430Z"/>
+<path fill="#373b30" stroke="#0c0b08" stroke-width="2" d="M415 425L442 414L444 481Z"/>
+</g>
+<g id="kam-v2-punho" data-pivot="419 397" >
+<path fill="#6b6347" stroke="#0c0b08" stroke-width="2" d="M397 389L435 385Q445 407 444 428Q432 442 409 438L400 415Z"/>
+<path fill="#3b3622" stroke="none" stroke-width="0" d="M431 399L427 418L437 435L443 430L439 390Z"/>
+<g id="kam-v2-mao" data-pivot="419 397" >
+<path fill="#6b6347" stroke="#0c0b08" stroke-width="2" d="M399 409L396 364L385 350L387 331L402 314L411 307L422 310L439 325Q447 330 439 367L435 394L439 396Q435 410 414 418Z"/>
+<path fill="#413b27" stroke="none" stroke-width="0" d="M441 328L434 353L426 366L422 397L423 410L437 401L435 390Z M400 376L406 377L414 360L418 362L412 371L408 406L405 398L409 373Z"/>
+<g id="kam-v2-dedos" data-pivot="406 355" >
+<path fill="#756e51" stroke="#0c0b08" stroke-width="1.8" d="M386 344L389 329L404 316Q411 314 423 322L438 328L441 337L425 335L405 329L392 347Z"/>
+<path fill="#6e674c" stroke="none" stroke-width="0" d="M392 360Q381 351 386 343L396 330Q400 325 407 328L431 338L424 347L402 342Z"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M392 360Q381 351 386 343L396 330Q400 325 407 328L431 338"/>
+<path fill="#443d29" stroke="none" stroke-width="0" d="M389 355L397 338L403 336L428 346L406 345L397 364Z"/>
+<path fill="#6b6548" stroke="none" stroke-width="0" d="M424 347L405 342Q399 340 397 348L392 364Q393 371 402 376Q411 376 404 364L406 355L419 361"/>
+<path fill="none" stroke="#0c0b08" stroke-width="1.7" d="M424 347L405 342Q399 340 397 348L392 364Q393 371 402 376Q411 376 404 364L406 355L419 361M406 355L401 362L403 366M414 361Q404 391 405 402L411 413M399 377Q397 405 404 417"/>
+<path fill="none" stroke="#8a8260" stroke-width="1.5" d="M395 337L401 331L415 335M399 354L402 345L411 346"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg></div>
+ <div class="kam-portal-front" aria-hidden="true"></div>
+ <svg class="kam-ink-rim" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><path d="M23 156C8 102 36 53 83 29C140 1 202 33 217 83C231 130 206 172 170 190C144 204 108 202 89 189"/><path d="M77 205C32 186 15 144 22 113C40 49 116 24 168 57C204 80 211 120 194 150C183 170 155 183 135 177"/><path d="M41 171Q75 227 139 218M205 44Q226 61 233 93M46 50Q62 36 74 33"/></g></svg>
+ <div class="kam-contact" aria-hidden="true"></div>
+ <canvas class="kam-refraction" aria-hidden="true"></canvas>
+ <canvas class="kam-eye-live" width="72" height="52" aria-hidden="true"></canvas>
+ <svg class="kam-eye-ant" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+  <path d="M70 70c1-8 12-10 18-2 11 15-5 33-25 29-25-6-34-36-16-56 20-23 63-28 84 0"/>
+  <path d="M70 70c-5 5-12 2-14-5-4-15 17-23 30-13 17 13 15 41-4 55-22 16-53 9-67-10"/>
+  <path d="M70 70c5 4 3 10-2 13-15 9-32-1-36-18-5-23 11-42 34-46 27-5 52 12 59 36"/>
+  <circle class="kam-eye-core" cx="70" cy="70" r="2.2"/>
+ </svg>
+ <div class="kam-hand-gate" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke-linecap="round"><path d="M61 59C44 41 69 27 86 43C112 68 87 99 61 96C26 91 10 56 27 30"/><path d="M61 60C75 72 64 87 48 79C18 65 37 36 58 31C80 24 105 44 105 68"/><path d="M45 107Q88 126 108 95M12 43Q13 17 43 11"/></g></svg></div>
+ <nav class="kam-dock" aria-label="Escolha um personagem para abrir a missão">
+   <a class="kam-card kam-card--one" href="#projeto-tupa" aria-label="Abrir a missão Tupã">
+     <img src="tupa-retrato.webp" alt="" width="550" height="470"><span class="character-title">Tupã</span>
+   </a>
+   <a class="kam-card kam-card--two" href="#projeto-jarvis" aria-label="Abrir a missão JARVIS">
+     <img src="jarvis-retrato.webp" alt="" width="550" height="360"><span class="character-title">JARVIS</span>
+   </a>
+ </nav>
+</div>
+
+  </div>
+  <div class="ak-plate-label"><span>外道魔像 <b>Gedō Mazō</b></span><span>Refúgio da Akatsuki</span></div>
+ </section>
+ <div class="ak-content">
+  <section id="missoes" aria-labelledby="work-title" class="ak-section">
+   <p class="ak-overline">01 / Projetos</p><h2 id="work-title">As missões</h2>
+   <div class="ak-dossiers">
+    <article id="projeto-tupa"><p class="ak-meta">01 · Educação</p><h3>Tupã</h3><p>Projeto de estudos em desenvolvimento. A ideia é ligar a prática à revisão: responder questões, entender por que errou e saber o que retomar depois.</p></article>
+    <article id="projeto-jarvis"><p class="ak-meta">02 · Assistente pessoal</p><h3>JARVIS</h3><p>Transforma pedidos por voz ou texto em rotinas com os Atalhos do iOS. O retorno separa o que foi registrado do que ainda precisa de confirmação.</p></article>
+   </div>
+  </section>
+  <section id="sobre" class="ak-section ak-about" aria-labelledby="about-title">
+   <p class="ak-overline">03 / Sobre</p><h2 id="about-title">Renan Rosendo</h2>
+   <p id="resumo">Desenvolvo para a web e trabalho com IA e automação. Gosto de começar com um problema pequeno, colocar um protótipo na mão de alguém e testar o que acontece antes de polir.</p>
+   <a href="https://www.linkedin.com/in/renan-rosendo-5262b2428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </section>
+ </div>
+</main>
+<footer class="ak-end"><span>Renan Rosendo · Fora do Script</span><span>Homenagem visual a Naruto Shippūden.</span></footer>
+<dialog class="pr3-dialog" id="pr3-dialog" aria-labelledby="pr3-title">
+ <div class="pr3-root" data-route="jarvis">
+   <header class="pr3-head"><div><p id="pr3-label" class="pr3-label"></p><h2 id="pr3-title"></h2></div><button type="button" class="pr3-close">Fechar ×</button></header>
+   <div class="pr3-stage">
+     <canvas id="pr3-canvas" tabindex="0" role="img" aria-label="Modelo em três dimensões. Use as setas para girar."></canvas>
+     <div class="pr3-status" id="pr3-status" aria-hidden="true">↔ Arraste para girar o modelo</div>
+   </div>
+   <p class="pr3-brief" id="pr3-brief"></p>
+   <section class="pr3-content" id="pr3-details" hidden>
+     <p class="pr3-label">Como funciona</p>
+     <h3 id="pr3-flow-title" tabindex="-1"></h3>
+     <ol class="pr3-flow" id="pr3-flow"></ol>
+     <p class="pr3-example" id="pr3-example"></p>
+   </section>
+   <p id="pr3-live" class="cover-sr" role="status" aria-live="polite"></p>
+ </div>
+</dialog>
+
+<script>
+(()=>{
+ const hero=document.getElementById('ak-hero'),art=document.getElementById('kam-visual'),image=art.querySelector('.kam-source');
+ const cv=art.querySelector('.kam-refraction'),g=cv.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),dock=[...art.querySelectorAll('.kam-card')];
+ const CUE={open:.54,emerge:.76,plant:2.18,eye:2.88,gate:3.28,first:3.50,second:4.04,done:5.16};
+ const clamp=(v)=>Math.max(0,Math.min(1,v));
+ const e=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u);};
+ const pulse=(a,b,c,d,t)=>e(a,b,t)*(1-e(c,d,t));
+ const blend=(a,b,t)=>a+(b-a)*t;
+ const set=(k,n)=>art.style.setProperty(k,n);
+ const px=n=>n.toFixed(2)+'px', deg=n=>n.toFixed(2)+'deg';
+ const pieces=art.querySelector('.kam-rig-layers'),body=art.querySelector('.kam-body'),dust=art.querySelector('.kam-particles');
+ const joints=Object.fromEntries([...pieces.querySelectorAll('[data-pivot]')].map(el=>[el.id.slice(7),el]));
+ const waist=[...pieces.querySelectorAll('[data-torso]')];
+ const W=674,H=1420, EYE=[312,182], PALM=[339,317], SOLE=[417,1354];
+ const express=(el,angle)=>{if(el)el.setAttribute('transform','rotate('+angle.toFixed(3)+' '+el.dataset.pivot+')');};
+ function placeMotion(t){
+  const stride=pulse(.82,1.15,1.30,1.70,t),following=pulse(1.33,1.64,1.80,2.13,t);
+  const plant=pulse(1.96,2.16,2.20,2.55,t),look=pulse(2.35,2.68,3.28,3.65,t);
+  const cast=pulse(3.42,3.90,5.61,6.66,t);
+  const wave=pulse(1.0,1.25,1.98,2.71,t)*Math.sin(t*9.1);
+  const lean=-5*stride+3*plant-3*cast;
+  waist.forEach(el=>el.setAttribute('transform','rotate('+lean+' 387 591)'));
+  const pose={cabeca:4*stride-3*plant-4*look-2*cast,gola:2*wave,
+   'braco-caido':-10*following+4*stride,'manga-caida':8*following,
+   'braco-dobrado':3*stride-9*cast,'antebraco-dobrado':-5*stride+19*cast,
+   punho:3*cast,dedos:2*cast,
+   'coxa-adiantada':12*stride+7*plant,'canela-adiantada':-22*stride-12*plant,
+   'sandalia-adiantada':10*stride+5*plant,
+   'coxa-recuada':-14*following+5*plant,'canela-recuada':23*following-8*plant,
+   'sandalia-recuada':-9*following+3*plant,
+   'painel-esquerdo':-3*stride-3*wave,'painel-direito':4*following+2*wave,'forro-costas':4*wave};
+  for(const [key,angle] of Object.entries(pose))express(joints[key],angle);
+  return pose.cabeca+lean;
+ }
+ function localMark(el,point){
+  const root=pieces.getCTM(),node=el?.getCTM();
+  if(!root||!node)return point;
+  try{
+   const q=new DOMPoint(point[0]+76,point[1]+44).matrixTransform(root.inverse().multiply(node));
+   return Number.isFinite(q.x)&&Number.isFinite(q.y)?[q.x-76,q.y-44]:point;
+  }catch{return point}
+ }
+ const mobile=matchMedia('(max-width:660px)');
+ const flock=Array.from({length:20},(_,i)=>{
+  const el=document.createElement('i'),angle=i*2.399963,reach=.19+(i%9)*.080;
+  el.style.cssText='--px:var(--portal-x);--py:var(--portal-y);--sz:'+(1+i%3)+'px;--dust-color:'+['#dfadb0','#916b90','#542d57','#bc6090'][i%4];
+  dust.append(el);return {el,angle,reach,offset:(i%7)*.049};
+ });
+ let frame=0,seen=false,geo=null,lastPhase='',from=[],drawn=null,visible=true;
+ const eyeball=art.querySelector('.kam-eye-live'),eyeCtx=eyeball.getContext('2d');
+ const EW=72,EH=52,eyeImage=eyeCtx?.createImageData(EW,EH),eyePixels=eyeImage?.data;
+ const gaze={x:0,y:0,tx:0,ty:0,active:false,touchUntil:0,last:0,blink:-Infinity,raf:0};
+ const eyeClamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const eyeMotion=(a,b,t)=>e(a,b,t);
+ function resetEye(){
+  if(gaze.raf)cancelAnimationFrame(gaze.raf);
+  gaze.raf=0;gaze.last=0;gaze.active=false;gaze.touchUntil=0;
+  gaze.tx=gaze.ty=gaze.x=gaze.y=0;gaze.blink=-Infinity;
+  delete eyeball.dataset.obEye;delete eyeball.dataset.gaze;
+ }
+ function idleEyeAnchor(){
+  const a=art.getBoundingClientRect(),b=body.getBoundingClientRect();
+  const s=Math.min(b.width/W,b.height/H);
+  if(!s)return null;
+  return {x:b.left-a.left+(b.width-W*s)*.5+EYE[0]*s,
+   y:b.top-a.top+b.height-H*s+EYE[1]*s,angle:0,scale:s};
+ }
+ function paintObEye(at,phase,close,energy,alpha){
+  if(!eyeCtx||!at?.scale||reduced.matches||alpha<.02){delete eyeball.dataset.obEye;return;}
+  const w=20*at.scale,h=18*at.scale,angle=at.angle;
+  eyeball.style.cssText='left:'+px(at.x)+';top:'+px(at.y)+';width:'+px(w)+';height:'+px(h)+';opacity:'+alpha.toFixed(3)+';transform:translate(-50%,-50%) rotate('+angle.toFixed(4)+'rad);filter:drop-shadow(0 0 '+px(energy*3)+' #e11d487d)';
+  const dx=gaze.x,dy=gaze.y;
+  const yaw=dx*.48,pitch=dy*.32;
+  const nx=Math.sin(yaw),ny=Math.sin(pitch),nz=Math.sqrt(Math.max(.001,1-nx*nx-ny*ny));
+  const cosY=Math.cos(yaw),cosP=Math.cos(pitch);
+  for(let iy=0;iy<EH;iy++) for(let ix=0;ix<EW;ix++){
+   const i=(iy*EW+ix)*4,x=(ix+.5-EW/2)/(EW*.47),y=(iy+.5-EH/2)/(EH*.45);
+   const edge=x*x+y*y;
+   if(edge>1){eyePixels[i+3]=0;continue;}
+   const open=1-.90*close,lid=Math.sqrt(1-x*x)*open;
+   if(y<-.30*close-lid||y>.18*close+lid){eyePixels[i]=26;eyePixels[i+1]=9;eyePixels[i+2]=13;eyePixels[i+3]=255;continue;}
+   const z=Math.sqrt(1-edge),u=x*cosY-z*nx,v=y*cosP-z*ny;
+   const rad=Math.hypot(u,v),theta=Math.atan2(v,u)+phase*.88;
+   const gloss=Math.max(0,(-x*.27-y*.42+z*.866))**23*170;
+   let rgb;
+   if(rad>.70||nx*x+ny*y+nz*z<.20){
+    const tone=24+43*z+gloss*.27;rgb=[tone,tone*.72,tone*.78];
+   }else{
+    const fibre=(.5+.5*Math.sin(theta*61+rad*8))*(.55+.45*Math.sin(theta*93-rad*13));
+    const fade=eyeClamp((.71-rad)*20,0,1),hot=(82+101*z+38*fibre+48*energy)*fade;
+    const d=theta-Math.round(theta/(Math.PI*2/3))*(Math.PI*2/3);
+    const tomoe=Math.hypot((d+.14)*.42,rad-.49)<.091 || (d>-.15&&d<.23&&Math.abs(rad-(.50+(d+.11)*.20))<.043);
+    const wing=d>-.60&&d<.43&&rad>.226+(.19*(d+.31)**2)&&rad<.31+.342*Math.max(0,Math.cos((d+.08)*2.07));
+    const dark=rad<.159||rad>.655||((phase>.55)?wing:tomoe);
+    rgb=dark?[15+hot*.065,4+hot*.025,12+hot*.043]:[hot,12+hot*.13,20+hot*.17];
+   }
+   eyePixels[i]=rgb[0]+gloss;eyePixels[i+1]=rgb[1]+gloss*.83;eyePixels[i+2]=rgb[2]+gloss*.85;
+   eyePixels[i+3]=Math.round(255*eyeClamp((1-edge)*22,0,1));
+  }
+  eyeCtx.putImageData(eyeImage,0,0);
+  eyeball.dataset.obEye=close>.7?'blink':phase>.55?'mangekyo':'tomoe';
+  eyeball.dataset.gaze=dx.toFixed(2)+','+dy.toFixed(2);
+ }
+ function easeGaze(now){
+  const dt=Math.min(40,gaze.last?now-gaze.last:16);gaze.last=now;
+  if(!gaze.active&&now>=gaze.touchUntil)gaze.tx=gaze.ty=0;
+  const k=1-Math.exp(-dt/(gaze.touchUntil>now?24:43));
+  gaze.x+=(gaze.tx-gaze.x)*k;gaze.y+=(gaze.ty-gaze.y)*k;
+ }
+ function idleEye(now){
+  gaze.raf=0;
+  if(frame||reduced.matches||!visible||document.hidden)return;
+  easeGaze(now);
+  const a=idleEyeAnchor();if(!a)return;
+  const ms=now-gaze.blink,b=ms>=0&&ms<260?Math.sin(Math.PI*ms/260)**2:0;
+  paintObEye(a,1,b,.14,1);
+  if(Math.abs(gaze.x-gaze.tx)+Math.abs(gaze.y-gaze.ty)>.012||gaze.touchUntil>now||b>.001||ms<40)
+   gaze.raf=requestAnimationFrame(idleEye);
+ }
+ function queueEye(){if(!frame&&!gaze.raf&&!reduced.matches&&visible&&!document.hidden)gaze.raf=requestAnimationFrame(idleEye);}
+ function aimEye(ev){
+  if(reduced.matches||(!visible&&typeof IntersectionObserver==='function'))return;
+  if(ev.pointerType==='touch'&&ev.type==='pointermove'&&!gaze.active)return;
+  if(ev.target.closest('button,a,summary'))return;
+  const r=art.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)return;
+  const snap=frame&&drawn?{x:drawn.eye[0],y:drawn.eye[1]}:idleEyeAnchor();
+  if(!snap)return;
+  gaze.tx=eyeClamp((ev.clientX-r.left-snap.x)/(Math.max(54,r.width*.25)),-1,1);
+  gaze.ty=eyeClamp((ev.clientY-r.top-snap.y)/(Math.max(45,r.height*.25)),-1,1);
+  gaze.active=true;
+  if(ev.type==='pointerdown'){gaze.blink=performance.now();if(ev.pointerType==='touch')gaze.touchUntil=gaze.blink+740;}
+  queueEye();
+ }
+ hero.addEventListener('pointermove',aimEye,{passive:true});
+ hero.addEventListener('pointerdown',aimEye,{passive:true});
+ hero.addEventListener('pointerleave',()=>{gaze.active=false;queueEye();},{passive:true});
+ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,ev=>{if(ev.pointerType==='touch'&&gaze.active){gaze.active=false;queueEye();}},{passive:true});
+ function paintCuedEye(t,now,power){
+  if(t<2.58||!drawn){delete eyeball.dataset.obEye;return;}
+  easeGaze(now);
+  const b=pulse(2.67,2.735,2.76,2.88,t);
+  const touch=now-gaze.blink,tap=touch>=0&&touch<250?Math.sin(Math.PI*touch/250)**2:0;
+  paintObEye({x:drawn.eye[0],y:drawn.eye[1],scale:geo.s*drawn.bodyScale,angle:drawn.headAngle},
+   eyeMotion(2.98,3.37,t),Math.max(b,tap),.15+power*.95,eyeMotion(2.58,2.67,t));
+ }
+
+ function setPhase(p){if(lastPhase!==p){art.dataset.kamStage=p;lastPhase=p;}}
+ function stop(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;delete art.dataset.kamPlay;delete body.dataset.rig;setPhase('done');
+  drawn=null;from=[];resetEye();
+  for(const card of dock){card.style.removeProperty('transform');card.style.removeProperty('opacity');delete card.dataset.emerging;}
+  for(const p of flock){p.el.style.removeProperty('--dust-alpha');p.el.style.removeProperty('--dx');p.el.style.removeProperty('--dy');}
+  for(const prop of ['--eye-warp','--iris-open','--iris-alpha','--turn','--plant','--body-cut'])art.style.removeProperty(prop);
+  g?.clearRect(0,0,cv.width,cv.height);
+ }
+ function measure(){
+  const a=art.getBoundingClientRect(),b=body.getBoundingClientRect();
+  if(!a.width||!b.width||!image.naturalWidth)return null;
+  const s=Math.min(b.width/W,b.height/H),bw=W*s,bh=H*s;
+  const dm=Math.min(devicePixelRatio||1,1.45),rad=Math.max(34,Math.min(a.width*.19,86));
+  const anchors=dock.map(c=>{const r=c.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2];});
+  set('--refine-diameter',px(2*rad)); cv.width=cv.height=Math.round(2*rad*dm);
+  pieces.setAttribute('preserveAspectRatio','xMidYMax meet');
+  return {w:a.width,h:a.height,left:b.left-a.left,top:b.top-a.top,bw,bh,s,rad,dm,landX:(b.width-bw)*.5,landY:b.height-bh,anchors};
+ }
+ function bodyFrame(t){
+  const walk=e(CUE.emerge,2.06,t),plant=e(2.03,2.20,t),settle=e(2.20,2.65,t);
+  const k=(1-walk),h=pulse(1.02,1.64,1.89,2.22,t),j=(plant-settle);
+  const sc=.29+.71*walk-.022*j;
+  const rot=-14*k+1.5*j;
+  const tx=-geo.bw*.055*k+geo.bw*.024*j;
+  const ty=geo.bh*.36*k-geo.bh*.052*h+geo.bh*.025*j;
+  return {tx,ty,sc,rot,walk};
+ }
+ function transformMark(draw,p){
+  const {tx,ty,sc,rot}=draw, theta=rot*Math.PI/180;
+  const x=geo.landX+p[0]*geo.s,y=geo.landY+p[1]*geo.s;
+  return [geo.left+tx+sc*(x*Math.cos(theta)-y*Math.sin(theta)),geo.top+ty+sc*(x*Math.sin(theta)+y*Math.cos(theta))];
+ }
+ function draw(t){
+  // Pose, effect origin and dossier origins share a single rendered state.
+  const b=bodyFrame(t),head=placeMotion(t);
+  set('--body-x',px(b.tx));set('--body-y',px(b.ty));set('--body-angle',deg(b.rot));set('--body-scale',b.sc.toFixed(4));
+  set('--body-alpha',e(CUE.emerge,1.26,t).toFixed(3));
+  const open=e(.81,2.02,t);
+  set('--body-cut',open>=1?'none':'ellipse('+(10+120*open)+'% '+(15+115*open)+'% at 56% 45%)');
+  const eye=transformMark(b,localMark(joints.orificio,EYE)),hand=transformMark(b,localMark(joints.mao,PALM)),foot=transformMark(b,localMark(joints['sandalia-adiantada'],SOLE));
+  set('--eye-x',px(eye[0]));set('--eye-y',px(eye[1]));set('--hand-x',px(hand[0]));set('--hand-y',px(hand[1]));
+  set('--plant-x',px(foot[0]));set('--plant-y',px(foot[1]));
+  drawn={eye,hand,bodyScale:b.sc,headAngle:(head+b.rot)*Math.PI/180};
+ }
+ function refraction(strength,t){
+  if(!g||!geo||!drawn)return;
+  const {s,rad,dm}=geo,c=cv.width/2;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  if(strength<.018)return;
+  g.translate(c,c);const front=e(CUE.eye,3.52,t),D=rad*dm,S=s*dm*drawn.bodyScale;
+  for(let j=10;j>0;j--){
+   const r=j*D/10,prev=(j-1)*D/10,q=j/10;
+   g.save();g.beginPath();g.arc(0,0,r+.4,0,Math.PI*2);if(j>1)g.arc(0,0,prev,0,Math.PI*2);g.clip('evenodd');
+   g.globalAlpha=strength*(1-q*q*.95);g.rotate(drawn.headAngle+front*(1-q*.88)**2*2.75*strength);
+   g.drawImage(image,-EYE[0]*S,-EYE[1]*S,W*S,H*S);g.restore();
+  }
+ }
+ function animateFiles(t){
+  const gates=[CUE.first,CUE.second];
+  for(let i=0;i<dock.length;i++){
+   const card=dock[i],start=gates[i],u=clamp((t-start)/1.04),end=geo.anchors[i];
+   card.dataset.emerging=u<.62?'on':'off';
+   const release=i?.31:.30;
+   if(u<=release||!from[i])from[i]=[...drawn.hand];
+   if(t<start){card.style.opacity='0';continue;}
+   if(u>=1){card.style.opacity='1';card.style.transform='';continue;}
+   const a=from[i],dir=i?1:-1,f=clamp((u-release)/(1-release)),arc=Math.sin(Math.PI*f),k=1-(1-f)**2.6,impact=pulse(.66,.82,.86,1,f);
+   let x=blend(a[0],end[0],k)-end[0]+dir*geo.w*.13*arc,y=blend(a[1],end[1],k)-end[1]-(i?.23:.17)*geo.h*arc;
+   card.style.opacity=e(0,.22,u).toFixed(3);card.style.transform='translate('+px(x)+','+px(y)+') rotate('+deg(dir*(76*(1-k)+14*arc))+') scale('+(.12+.88*k+.035*impact).toFixed(3)+')';
+  }
+ }
+ function atmosphere(t){
+  const open=e(0,.94,t),fold=e(1.53,2.82,t),exit=pulse(.80,1.20,2.12,2.87,t);
+  set('--iris-open',(.047+.98*open-.33*fold-.47*e(4.62,CUE.done,t)).toFixed(3));
+  set('--iris-alpha',(.95*open-.57*fold-.34*e(4.54,CUE.done,t)).toFixed(3));
+  set('--turn',deg(-260+284*e(0,2.57,t)+17*e(2.7,CUE.done,t)));
+  set('--rim-alpha',(.84*exit).toFixed(3));set('--rim-turn',deg(-115+210*e(.10,2.7,t)));set('--rim-scale',(.13+1.04*e(.2,2.27,t)).toFixed(3));
+  const contact=pulse(2.08,2.23,2.30,2.88,t);
+  set('--plant',contact.toFixed(3));set('--plant-size',(.35+.85*e(2.10,2.53,t)).toFixed(3));
+  const eye=pulse(CUE.eye,3.14,3.45,4.12,t),gate=pulse(CUE.gate,3.68,4.34,5.1,t),kicks=.25*(pulse(4.11,4.25,4.33,4.60,t)+pulse(5.24,5.38,5.44,5.81,t));
+  set('--eye-warp',(eye*.91).toFixed(3));set('--eye-alpha',eye.toFixed(3));
+  set('--eye-size',(.04+1.03*e(CUE.eye,4.06,t)).toFixed(3));set('--eye-turn',deg(-87+241*e(CUE.eye,4.13,t)));
+  set('--hand-alpha',(gate*.86).toFixed(3));set('--hand-size',(.08+.79*gate+kicks).toFixed(3));
+  set('--hand-turn',deg(-160+450*e(CUE.gate,6.26,t)));
+  return eye;
+ }
+ function particles(t){
+  for(const {el,angle,reach,offset} of flock){
+   const age=t-offset,sw=e(.02,.92,age),kick=e(1.19,2.58,age),spin=angle+2.6*sw+kick;
+   const rad=geo.w*reach*(.14+.47*sw+.25*kick);
+   el.style.setProperty('--dx',px(Math.cos(spin)*rad));el.style.setProperty('--dy',px(Math.sin(spin)*rad*.81));
+   el.style.setProperty('--dust-alpha',(pulse(.14,.71,1.87,2.82,age)*(.47+reach*.35)).toFixed(3));
+  }
+ }
+ function play(){
+  stop();
+  if(reduced.matches||!image.complete||!joints.cabeca)return false;
+  geo=measure();if(!geo)return false;
+  frame=requestAnimationFrame(start=>{art.dataset.kamPlay='on';body.dataset.rig='pieces';animate(start,start);});
+  return true;
+ }
+ function animate(now,start){
+  const t=(now-start)/1000;
+  if(t>=CUE.done){stop();queueEye();return;}
+  const stage=t<CUE.emerge?'portal':t<CUE.plant?'emerge':t<CUE.eye?'settle':t<CUE.gate?'eye':t<CUE.first?'hand':t<CUE.second?'first-file':t<4.99?'second-file':'land';
+  setPhase(stage);draw(t);const power=atmosphere(t);paintCuedEye(t,now,power);animateFiles(t);
+  if(t<3.02)particles(t);if(t>=CUE.eye&&t<4.20)refraction(power,t);
+  frame=requestAnimationFrame(n=>animate(n,start));
+ }
+ function firstPlay(){if(!seen&&visible&&play())seen=true;}
+ if(typeof IntersectionObserver==='function'){
+  visible=false;
+  const obs=new IntersectionObserver(entries=>{visible=entries.some(x=>x.isIntersecting&&x.intersectionRatio>.29);if(!visible&&!frame)resetEye();firstPlay();if(visible&&!frame)queueEye();},{threshold:[.3,.52]});
+  obs.observe(hero);
+  image.addEventListener('load',firstPlay,{once:true});
+  document.addEventListener('akatsuki:ready',firstPlay);
+ }
+
+ art.addEventListener('focusin',ev=>{if(frame&&ev.target.closest('.kam-card'))stop();});
+ reduced.addEventListener('change',()=>{if(reduced.matches)stop();else queueEye();});
+ // iOS changes visual viewport dimensions as the address bar moves. Don't cancel on height alone.
+ let lastWidth=art.clientWidth;
+ window.addEventListener('resize',()=>{const width=art.clientWidth;if(width!==lastWidth){lastWidth=width;if(art.dataset.kamPlay)stop();}queueEye();},{passive:true});
+
+})();
+</script>
+<script src="obito-missao-motion.js" defer></script>
+<script src="missoes-3d.js?v=gedo1" defer></script>
+</body></html>
