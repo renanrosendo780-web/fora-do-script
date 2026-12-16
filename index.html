@@ -704,7 +704,7 @@ body:not(.fd-on){background:#100b10}
 .kam-eye-live[data-ob-eye]{display:block}
 @media(prefers-reduced-motion:reduce){.kam-eye-live{display:none!important}}
 
-</style></head>
+</style><link href="missoes-3d.css" rel="stylesheet"></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
 <div class="wrap" id="topo">
@@ -1809,5 +1809,26 @@ reduced.addEventListener('change',reset);reset();
  window.addEventListener('resize',()=>{const width=art.clientWidth;if(width!==lastWidth){lastWidth=width;if(art.dataset.kamPlay)stop();}queueEye();},{passive:true});
 
 })();
-</script></body>
+</script>
+<dialog class="pr3-dialog" id="pr3-dialog" aria-labelledby="pr3-title">
+ <div class="pr3-root" data-route="jarvis">
+   <header class="pr3-head"><div><p id="pr3-label" class="pr3-label"></p><h2 id="pr3-title"></h2></div><button type="button" class="pr3-close">Fechar ×</button></header>
+   <div class="pr3-stage">
+     <canvas id="pr3-canvas" tabindex="0" role="img" aria-label="Modelo em três dimensões. Use as setas para girar."></canvas>
+     <div class="pr3-status" id="pr3-status" aria-hidden="true">↔ Arraste para girar o modelo</div>
+   </div>
+   <div class="pr3-controls"><div class="pr3-turn" aria-label="Girar o modelo"><button type="button" data-turn="-1" aria-label="Girar à esquerda">↶</button><button type="button" data-turn="1" aria-label="Girar à direita">↷</button></div><button type="button" class="pr3-action" aria-controls="pr3-details" aria-expanded="false">Ver detalhes</button></div>
+   <p class="pr3-brief" id="pr3-brief"></p>
+   <section class="pr3-content" id="pr3-details" hidden>
+     <p class="pr3-label">Como funciona</p>
+     <h3 id="pr3-flow-title" tabindex="-1"></h3>
+     <ol class="pr3-flow" id="pr3-flow"></ol>
+     <p class="pr3-example" id="pr3-example"></p>
+   </section>
+   <p id="pr3-live" class="cover-sr" role="status" aria-live="polite"></p>
+ </div>
+</dialog>
+
+<script src="missoes-3d.js" defer></script>
+</body>
 </html>
