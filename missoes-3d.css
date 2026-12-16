@@ -68,3 +68,17 @@
 @media(max-width:530px){.arms{display:grid;grid-template-columns:repeat(5,1fr)}.arms button:first-child{grid-row:span 2;height:100%}.pr3-root[data-route=tupa]{padding:10px}}
 
 .pr3-inline[aria-busy=true],.kam-card[aria-busy=true]{cursor:progress}.pr3-fallback{font-size:.9rem;color:#f6cbad}
+
+/* Refúgio: a interface recua para deixar o personagem dominar. */
+.pr3-dialog{background:#160f0e;border-color:#70423a;border-radius:4px;color:#f2e3cb}
+.pr3-dialog::backdrop{background:#0d0808ea;backdrop-filter:blur(3px)}
+.pr3-root,.pr3-root[data-route=tupa]{background:#160f0e;--pr3-accent:#e6ad90;--pr3-rgb:220,139,112}
+.pr3-head h2{font:700 clamp(1.5rem,5vw,3rem)/1 Georgia,serif;color:#f2e3cb;letter-spacing:-.02em}
+.pr3-close{background:transparent;color:#f2e3cb;border-color:#785449;border-radius:3px}
+[data-route=jarvis] .pr3-stage,[data-route=tupa] .pr3-stage{border-color:#5d3930;border-radius:3px;background:linear-gradient(#130d0cd9,#0c0808e5),url("gedo-mazo.webp") center 43%/cover,#16100f}
+.pr3-brief{padding-top:9px;color:#dac0ac}
+.pr3-content{border-top-color:#785449}
+.pr3-content h3{font:700 1.42rem Georgia,serif;color:#f2e3cb}
+.pr3-flow{gap:10px}
+.pr3-flow li,.pr3-example{border:0;border-top:1px solid #634439;border-radius:0;background:none;color:#e3c9b4;padding-inline:0}
+.pr3-example{color:#c6aa95}

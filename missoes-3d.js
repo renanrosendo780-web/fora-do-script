@@ -56,11 +56,8 @@ async function open(k,a){
  if(reduced.matches)finish();else{root.dataset.pose='jump';paint();resume()}
  }catch(err){if(id===serial){if(dialog.open)dialog.close();location.hash='projeto-'+k;const card=document.getElementById('projeto-'+k);card.scrollIntoView();let hint=card.querySelector('.pr3-fallback');if(!hint){hint=document.createElement('p');hint.className='pr3-fallback';hint.setAttribute('role','status');card.append(hint)}hint.textContent='A cena em 3D não abriu neste navegador. A descrição do projeto continua disponível aqui.' }}finally{if(old===null)a.removeAttribute('aria-busy');else a.setAttribute('aria-busy',old);}
 }
-for(let k in projects){
- const a=document.createElement('a');a.href='#projeto-'+k;a.className='pr3-inline';a.textContent='Abrir missão '+projects[k][1];document.getElementById('projeto-'+k).append(a)
-}
 document.addEventListener('click',e=>{
- const a=e.target.closest('.kam-card,.pr3-inline')
+ const a=e.target.closest('.kam-card')
  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
  let k=a.hash.slice(9);if(!projects[k])return;e.preventDefault();open(k,a)
 })
