@@ -664,6 +664,34 @@ body:not(.fd-on){background:#100b10}
 .kam-body .kam-rig-layers{opacity:0;pointer-events:none;overflow:visible}
 .kam-body[data-rig="pieces"] .kam-rig-layers{opacity:1}
 .kam-body[data-rig="pieces"] .kam-source{opacity:0}
+/* Kamui cinematográfico: o relógio da pose também dirige o cenário e os arquivos. */
+.kam-visual{--portal-x:51%;--portal-y:43%;--iris-open:1;--iris-alpha:.87;--turn:22deg}
+.kam-visual .kam-iris{transform:translate(-50%,-50%) rotate(var(--iris-tilt,-3deg)) scale(var(--iris-open),calc(var(--iris-open)*.89));opacity:var(--iris-alpha);filter:drop-shadow(0 0 12px #9a547b7a)}
+.kam-visual .kam-spin{transform:rotate(var(--turn))}
+.kam-visual[data-kam-play] :is(.kam-iris,.kam-spin,.kam-obito,.kam-portal-front,.kam-card,.kam-eye-ant,.kam-hand-gate,.kam-particles i){animation:none}
+.kam-visual[data-kam-play] .kam-obito{opacity:var(--body-alpha,0);transform:translate(var(--body-x,0px),var(--body-y,0px)) rotate(var(--body-angle,0deg)) scale(var(--body-scale,1));transform-origin:0 0;clip-path:ellipse(var(--reveal-x,130%) var(--reveal-y,130%) at 56% 45%)}
+.kam-obito{filter:drop-shadow(-3px 2px 3px #8d50757d) drop-shadow(8px 8px 13px #050407);mask-image:linear-gradient(#000 0 87%,#000d 93%,transparent 100%)}
+.kam-ink-rim{position:absolute;z-index:3;left:var(--portal-x);top:var(--portal-y);width:clamp(136px,66%,540px);overflow:visible;opacity:0;transform:translate(-50%,-50%) rotate(var(--rim-turn,0deg)) scale(var(--rim-scale,1));pointer-events:none}
+.kam-visual[data-kam-play] .kam-ink-rim{opacity:var(--rim-alpha,0)}
+.kam-ink-rim path:nth-child(1){stroke:#120b17;stroke-width:7;stroke-dasharray:102 26 42 14;filter:drop-shadow(2px 1px 1px #d795bd8e)}
+.kam-ink-rim path:nth-child(2){stroke:#cc879f;stroke-width:1.2;stroke-dasharray:52 16 91 35}
+.kam-ink-rim path:nth-child(3){stroke:#eec0c1;stroke-width:1;stroke-dasharray:16 9 29}
+.kam-contact{position:absolute;z-index:1;left:var(--plant-x,65%);top:var(--plant-y,80%);width:28%;height:8%;opacity:var(--plant,0);transform:translate(-50%,-50%) scale(var(--plant-size,.5));border-radius:50%;background:radial-gradient(ellipse,#060409 0%,#160d1bdc 36%,#a9658433 50%,transparent 69%)}
+.kam-visual[data-kam-play] .kam-eye-ant{opacity:var(--eye-alpha,0);transform:translate(-50%,-50%) rotate(var(--eye-turn,0deg)) scale(var(--eye-size,.1));}
+.kam-eye-ant path{stroke-dasharray:60 15 38 12;stroke-width:1.15}
+.kam-visual[data-kam-play] .kam-hand-gate{opacity:var(--hand-alpha,0);transform:translate(-50%,-50%) rotate(var(--hand-turn,0deg)) scale(var(--hand-size,.1));}
+.kam-hand-gate svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px #d38bb1)}
+.kam-hand-gate path{stroke:#c186b5;stroke-width:1.4;stroke-dasharray:80 11 37}
+.kam-hand-gate path:nth-child(2){stroke:#a74b78;stroke-width:2.5}
+.kam-hand-gate path:nth-child(3){stroke:#e5b2c6;stroke-width:.9}
+.kam-visual[data-kam-play] .kam-particles i{opacity:var(--dust-alpha,0);transform:translate(var(--dx),var(--dy)) scale(var(--dust-size,.6)) rotate(45deg);background:var(--dust-color,#c59fba)}
+.kam-dock{z-index:6}
+.kam-card{contain:layout paint}
+@media(max-width:660px){.kam-visual{--portal-x:46%;--portal-y:41%}.kam-ink-rim{width:73%}}
+@media(prefers-reduced-motion:reduce){.kam-ink-rim,.kam-contact{display:none}}
+@media(min-width:661px){.kam-body .kam-source{object-position:50% 100%}}
+.kam-visual:not([data-kam-play]) .kam-particles i{opacity:0}
+
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -738,10 +766,13 @@ body:not(.fd-on){background:#100b10}
   M580 281C581 244 597 198 642 170C691 140 742 149 766 174" fill="none" stroke="#602d28" stroke-width="10"/>
   <path d="M582 277C617 241 655 233 696 244M586 282C627 281 654 320 650 355M575 285Q544 349 502 347M574 280Q516 293 490 247M583 268Q571 213 605 176" fill="none" stroke="#f9ba76" opacity=".65" stroke-width="4"/>
  </g>
+ <path d="M495 233C488 288 527 345 579 375M508 173C547 133 606 112 659 119M640 422Q711 390 738 336" fill="none" stroke="#58282a" stroke-width="3" opacity=".55"/>
+ <path d="M562 279C533 274 529 242 538 218M595 286C626 309 646 354 627 395M588 266C617 233 677 224 709 238" fill="none" stroke="#ffd199" stroke-width="2.2" opacity=".66"/>
+ <path d="M767 154l7 13m-6 4 5 15m-8 5 3 10M520 326l4 7m4 5 5 7" fill="none" stroke="#4a2428" stroke-width="2.5" opacity=".7"/>
  <path d="M563 269Q576 259 595 271Q604 283 589 292Q573 297 563 287Q555 278 563 269Z" fill="#15121b" stroke="#613327" stroke-width="5"/>
  <circle cx="580" cy="282" r="13" fill="#ec463f" stroke="none" opacity=".32" filter="url(#ob-iris-soft)"/>
  <circle cx="580" cy="282" r="8.5" fill="#b92f36" stroke="#130e17" stroke-width="2"/>
- <circle cx="580" cy="282" r="2.8" fill="#150b16" stroke="none"/><path d="M576 278l1 2m8 2l-2 1m-6 4l2-1" stroke="#210c1a" stroke-width="1.5"/><path d="M576 277l2-.8" stroke="#ffd4ab" stroke-width="1.8"/>
+ <g class="ob-mangekyo" aria-hidden="true" stroke="none" fill="#170b16"><path d="M580 282q-2.7-3 .4-6.5L583 278l-.7 3.6 3.8 1.1-1.1 2.5-4.5-1.2-1.5 4-2.6-1.8z"/><circle cx="580" cy="282" r="1.9"/></g><path d="M576 278l1 2m8 2l-2 1m-6 4l2-1" stroke="#210c1a" stroke-width="1.5"/><path d="M576 277l2-.8" stroke="#ffd4ab" stroke-width="1.8"/>
  <path d="M526 175Q553 147 580 142M507 320L513 341M725 386L699 408" fill="none" stroke="#efaf72" stroke-width="4" opacity=".56"/></g>
  <g data-body-part="collar"><path d="M382 299Q417 260 482 280L495 327Q533 396 618 424Q682 439 744 390L783 342L817 368Q842 416 809 464L747 542L658 634Q570 594 501 528Q452 476 421 420Z" fill="url(#ob-side)"/>
  <path d="M393 313Q428 285 472 294L488 334Q521 391 570 413L551 442L464 403Z" fill="url(#ob-lined)" stroke="none"/>
@@ -752,6 +783,8 @@ body:not(.fd-on){background:#100b10}
 </svg>
 </div>
  <div class="kam-portal-front" aria-hidden="true"></div>
+ <svg class="kam-ink-rim" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><path d="M23 156C8 102 36 53 83 29C140 1 202 33 217 83C231 130 206 172 170 190C144 204 108 202 89 189"/><path d="M77 205C32 186 15 144 22 113C40 49 116 24 168 57C204 80 211 120 194 150C183 170 155 183 135 177"/><path d="M41 171Q75 227 139 218M205 44Q226 61 233 93M46 50Q62 36 74 33"/></g></svg>
+ <div class="kam-contact" aria-hidden="true"></div>
  <canvas class="kam-refraction" aria-hidden="true"></canvas>
  <svg class="kam-eye-ant" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
   <path d="M70 70c1-8 12-10 18-2 11 15-5 33-25 29-25-6-34-36-16-56 20-23 63-28 84 0"/>
@@ -759,7 +792,7 @@ body:not(.fd-on){background:#100b10}
   <path d="M70 70c5 4 3 10-2 13-15 9-32-1-36-18-5-23 11-42 34-46 27-5 52 12 59 36"/>
   <circle class="kam-eye-core" cx="70" cy="70" r="2.2"/>
  </svg>
- <div class="kam-hand-gate" aria-hidden="true"></div>
+ <div class="kam-hand-gate" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke-linecap="round"><path d="M61 59C44 41 69 27 86 43C112 68 87 99 61 96C26 91 10 56 27 30"/><path d="M61 60C75 72 64 87 48 79C18 65 37 36 58 31C80 24 105 44 105 68"/><path d="M45 107Q88 126 108 95M12 43Q13 17 43 11"/></g></svg></div>
  <nav class="kam-dock" aria-label="Projetos revelados pelo Kamui">
   <a class="kam-card kam-card--one" href="#projeto-tupa"><small>Missão 01</small><strong>Tupã</strong></a>
   <a class="kam-card kam-card--two" href="#projeto-jarvis"><small>Missão 02</small><strong>JARVIS</strong></a>
@@ -1407,42 +1440,62 @@ reduced.addEventListener('change',reset);reset();
 (()=>{
  const hero=document.getElementById('ak-hero'),art=document.getElementById('kam-visual'),image=art.querySelector('.kam-source'),replay=document.getElementById('kam-replay');
  const cv=art.querySelector('.kam-refraction'),g=cv.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),dock=[...art.querySelectorAll('.kam-card')];
- /* KAMUI CUES START */
- const KAM_CUES={emerge:.60,settle:2.20,eye:2.65,gate:3.25,file1:3.82,file2:4.29,done:5.48};
- const envelope=(a,b,t)=>{const q=Math.max(0,Math.min(1,(t-a)/(b-a)));return q*q*(3-2*q);};
- const kamWarp=t=>envelope(KAM_CUES.eye,2.98,t)*(1-envelope(3.55,4.34,t));
- function kamStage(t){
-  return t<KAM_CUES.emerge?'portal':t<KAM_CUES.settle?'emerge':t<KAM_CUES.eye?'settle':t<KAM_CUES.file1?'eye':t<KAM_CUES.file2?'first-file':t<KAM_CUES.done?'second-file':'done';
- }
- /* KAMUI CUES END */
- const set=(key,n)=>art.style.setProperty(key,n);
- for(const [key,val] of Object.entries({'--cue-emerge':KAM_CUES.emerge,'--cue-eye':KAM_CUES.eye,'--cue-gate':KAM_CUES.gate,'--cue-file-1':KAM_CUES.file1,'--cue-file-2':KAM_CUES.file2}))set(key,val+'s');
- let frame=0,seen=false,measurements=null,lastPhase='';
- /* OBITO CUTOUT START */
- // Source coordinates are in the 1024 × 1536 drawing, not in the screen.
- const PARTS=[
+ const CUE={open:.54,emerge:.76,plant:2.18,eye:2.88,gate:3.52,first:4.15,second:5.29,done:6.82};
+ const clamp=(v)=>Math.max(0,Math.min(1,v));
+ const e=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u);};
+ const pulse=(a,b,c,d,t)=>e(a,b,t)*(1-e(c,d,t));
+ const blend=(a,b,t)=>a+(b-a)*t;
+ const set=(k,n)=>art.style.setProperty(k,n);
+ const px=n=>n.toFixed(2)+'px', deg=n=>n.toFixed(2)+'deg';
+  const PARTS=[
   ['innerHem','trunk',613,1070],['hemLeft','trunk',600,999],['hemRight','trunk',716,1031],
   ['farSleeve','trunk',773,504],['farHand','farSleeve',952,1168],['trunk',null,636,963],
   ['nearUpper','trunk',423,463],['nearSleeve','nearUpper',271,738],['nearPalm','nearSleeve',200,940],
   ['nearThumb','nearPalm',119,979],['fingerA','nearPalm',133,1038],['fingerB','nearPalm',163,1055],
   ['fingerC','nearPalm',199,1060],['fingerD','nearPalm',226,1040],['head','trunk',622,393],['collar','trunk',618,449]
  ].map(([id,parent,x,y])=>({id,parent,pivot:[x,y]}));
+
+ // Head leads; the sleeve and hem overshoot after the weight transfer.
+ // Times in seconds: torso angle, lift, head, shoulder, elbow, wrist, thumb,
+ // fingers, back arm, back wrist, two independent sides of the cloak.
  const TONES=[
- // seconds, torso lean/lift, chin, upper arm, forearm, wrist, thumb, fingers, far sleeve/hand, left/right hem
- [0,-4,8,-6,-18,15,-9,-4,11,5,2,-2,3],[.70,-5,8,-7,-21,20,-10,-5,14,5,5,-3,4],
- [1.27,-3,2,-5,-17,14,-12,-5,9,4,8,-1,4],[1.89,2,-6,2,-11,12,-3,-3,7,-4,-8,3,-2],
- [2.21,0,0,0,-15,12,-2,0,4,-2,-5,1,0],[2.65,0,0,-4,-14,11,-4,0,5,-3,-1,0,1],
- [3.12,-1,1,6,-17,19,1,3,9,-1,4,1,-2],[3.43,-2,3,4,-19,20,9,4,11,1,5,2,-2],
- [3.72,2,-3,2,4,-9,6,-6,-4,-5,-5,3,2],[3.82,2,-3,1,4,-10,3,-2,-2,-3,-8,4,1],
- [4.02,-1,1,-2,-9,4,-11,12,25,3,7,-2,-4],[4.15,-2,3,-3,-15,15,-12,11,21,4,8,-3,-5],
- [4.33,2,-3,1,5,-8,2,-6,-4,-3,-6,3,2],[4.44,2,-2,1,4,-9,0,0,1,-3,-6,3,0],
- [4.63,-2,4,-3,-14,14,-12,9,24,4,8,-4,-5],[4.94,0,1,2,-8,8,-4,4,11,0,-2,2,-2],
- [5.24,0,0,0,-2,2,-1,0,2,0,1,0,0],[5.44,0,0,0,0,0,0,0,0,0,0,0,0]
- ];
+ [0,-13,17,-14,-26,22,-20,-8,20,18,4,-7,13],
+ [.86,-12,21,-9,-29,23,-22,-9,26,20,2,-7,12],
+ [1.17,-9,13,-3,-24,23,-14,-6,21,15,1,-12,16],
+ [1.66,-4,4,4,-11,18,-8,-3,9,8,-2,-14,14],
+ [1.94,-1,-5,8,-5,10,4,0,6,-2,-11,2,-4],
+ [2.18,4,13,-3,3,3,10,-3,7,-10,-9,9,-8],
+ [2.42,0,-7,-7,-5,11,-3,1,9,3,3,-5,6],
+ [2.75,-1,0,-2,-8,14,-7,2,10,1,2,1,-3],
+ [2.99,-1,0,-7,-10,12,-7,1,11,0,0,1,0],
+ [3.28,-4,-4,6,-15,18,1,5,18,1,2,-2,5],
+ [3.55,-5,0,7,-27,22,11,12,26,6,4,-5,8],
+ [3.81,-4,4,4,-26,19,14,8,16,7,5,-4,6],
+ [4.06,1,-8,0,13,-14,5,-8,-8,-6,-7,7,-7],
+ [4.23,5,-11,-4,21,-18,0,-9,-13,-9,-8,10,-9],
+ [4.48,0,5,-1,8,-5,-7,13,28,-1,3,3,1],
+ [4.76,-3,1,-3,-7,8,-16,10,24,4,9,-4,6],
+ [5.05,-5,5,6,-21,27,17,9,23,9,6,-10,10],
+ [5.23,1,-7,4,16,-13,4,-9,-12,-5,-6,6,-6],
+ [5.43,6,-13,-2,25,-22,-4,-11,-15,-10,-10,12,-10],
+ [5.67,-2,6,-3,9,-2,-9,15,32,7,4,2,5],
+ [5.96,-2,-4,4,-3,8,-7,8,16,1,0,-5,5],
+ [6.25,1,2,-2,0,-1,3,-2,6,-2,-1,3,-3],
+ [6.70,0,0,0,0,0,0,0,0,0,0,0,0]];
+  const PART_MAP=new Map(PARTS.map(a=>[a.id,a]));
  const IDENT=[1,0,0,1,0,0];
  const smoothCut=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
  const loc=(a,b,t)=>a+(b-a)*t;
- function pickSplitPose(t){let i=1;while(i<TONES.length-1&&t>TONES[i][0])i++;const a=TONES[i-1],b=TONES[i],u=smoothCut((t-a[0])/(b[0]-a[0]));return a.slice(1).map((p,j)=>loc(p,b[j+1],u));}
+ function pickSplitPose(t){
+  let i=1;while(i<TONES.length-1&&t>TONES[i][0])i++;
+  const a=TONES[i-1],b=TONES[i],before=TONES[Math.max(0,i-2)],after=TONES[Math.min(TONES.length-1,i+1)],dt=b[0]-a[0],u=clamp((t-a[0])/dt);
+  return a.slice(1).map((p,k)=>{
+   const j=k+1,q=b[j],v=(q-p)/dt;
+   const slope=(u,w)=>u*w<=0?0:Math.sign(u)*Math.min(Math.abs(u),Math.abs(w));
+   const m0=slope((p-before[j])/(a[0]-before[0]||1),v)*dt,m1=slope(v,(after[j]-q)/(after[0]-b[0]||1))*dt;
+   return p+(q-p)*(3*u*u-2*u*u*u)+m0*(u*u*u-2*u*u+u)+m1*(u*u*u-u*u);
+  });
+ }
  function locateSplit(m,p){return [m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]];}
  function compose(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];}
  function around([x,y],a,dx=0,dy=0){const t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return [c,s,-s,c,x-c*x+s*y+dx,y-s*x-c*y+dy];}
@@ -1456,118 +1509,144 @@ reduced.addEventListener('change',reset);reset();
    fingerC:[-fingers*.31,-fingers*.04,-Math.max(0,fingers)*.37],
    fingerD:[-fingers*.74,-fingers*.08,-Math.max(0,fingers)*.24],head:[chin],collar:[chin*.13]
   };
-  const out={};const map=new Map(PARTS.map(a=>[a.id,a]));
+  const out={};const map=PART_MAP;
   function solve(id){if(out[id])return out[id];const q=map.get(id);return out[id]=compose(q.parent?solve(q.parent):IDENT,around(q.pivot,...settings[id]));}
   for(const x of PARTS)solve(x.id);return out;
  }
- /* OBITO CUTOUT END */
- const pieces=art.querySelector('.kam-rig-layers'),body=art.querySelector('.kam-body');
- let rigAnchor=null,cutStage=[],rigLast=-1;
- function initRig(){
-  if(cutStage.length)return;
-  pieces.setAttribute('preserveAspectRatio',matchMedia('(max-width:660px)').matches?'xMaxYMax meet':'xMidYMax meet');
-  cutStage=[...pieces.querySelectorAll('[data-body-part]')].map(e=>[e.dataset.bodyPart,e]);
-  if(new Set(cutStage.map(([k])=>k)).size!==PARTS.length||PARTS.some(p=>!cutStage.some(([k])=>k===p.id)))cutStage=[];
- }
- let rigPose=null;
- function drawRig(t,now){
-  rigPose=partMatrices(pickSplitPose(t));
-  if(now-rigLast<24||!cutStage.length)return;
-  rigLast=now;
-  for(const [id,element] of cutStage)element.setAttribute('transform','matrix('+rigPose[id].map(n=>n.toFixed(4)).join(' ')+')');
-  body.dataset.rig='pieces';
- }
- function placeRigMarks(mat,t){
-  if(!mat||!rigAnchor||!measurements)return;
-  const {left,top,drawW,drawH,from}=rigAnchor,eye=locateSplit(mat.head,[580,282]),hand=locateSplit(mat.nearPalm,[155,1000]);
-  const x=(p)=>left+p[0]/1024*drawW,y=(p)=>top+p[1]/1536*drawH;
-  set('--eye-x',x(eye)+'px');set('--eye-y',y(eye)+'px');set('--hand-x',x(hand)+'px');set('--hand-y',y(hand)+'px');
-  for(let i=0;i<dock.length;i++){
-   if(t>=[KAM_CUES.file1,KAM_CUES.file2][i])continue;
-   dock[i].style.setProperty('--kam-from-x',(x(hand)-from[i][0])+'px');
-   dock[i].style.setProperty('--kam-from-y',(y(hand)-from[i][1])+'px');
-  }
- }
- const dust=art.querySelector('.kam-particles');
- for(let i=0;i<24;i++){
-  const x=18+(i*47)%80,y=7+(i*23)%75,s=1+i%4,node=document.createElement('i');
-  node.style.cssText='--px:'+x+'%;--py:'+y+'%;--sz:'+s+'px;--dx:'+(48-x)*2+'px;--dy:'+(40-y)*3+'px;--lag:'+(i%8*.07)+'s';
-  dust.append(node);
- }
+
+ const pieces=art.querySelector('.kam-rig-layers'),body=art.querySelector('.kam-body'),dust=art.querySelector('.kam-particles');
+ const rows=[...pieces.querySelectorAll('[data-body-part]')].map(element=>[element.dataset.bodyPart,element]);
+ const mobile=matchMedia('(max-width:660px)');
+ const flock=Array.from({length:20},(_,i)=>{
+  const el=document.createElement('i'),angle=i*2.399963,reach=.19+(i%9)*.080;
+  el.style.cssText='--px:var(--portal-x);--py:var(--portal-y);--sz:'+(1+i%3)+'px;--dust-color:'+['#dfadb0','#916b90','#542d57','#bc6090'][i%4];
+  dust.append(el);return {el,angle,reach,offset:(i%7)*.049};
+ });
+ let frame=0,seen=false,geo=null,lastPhase='',from=[],drawn=null,visible=true;
+ function setPhase(p){if(lastPhase!==p){art.dataset.kamStage=p;lastPhase=p;}}
  function stop(){
-  cancelAnimationFrame(frame);frame=0;delete art.dataset.kamPlay;art.dataset.kamStage='done';lastPhase='';set('--eye-warp','0');g?.clearRect(0,0,cv.width,cv.height);delete body.dataset.rig;rigLast=-1;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;delete art.dataset.kamPlay;delete body.dataset.rig;setPhase('done');
+  drawn=null;from=[];
+  for(const card of dock){card.style.removeProperty('transform');card.style.removeProperty('opacity');}
+  for(const p of flock){p.el.style.removeProperty('--dust-alpha');p.el.style.removeProperty('--dx');p.el.style.removeProperty('--dy');}
+  for(const prop of ['--eye-warp','--iris-open','--iris-alpha','--turn','--plant'])art.style.removeProperty(prop);
+  g?.clearRect(0,0,cv.width,cv.height);
  }
  function measure(){
-  const stage=art.getBoundingClientRect(),i=image.getBoundingClientRect(),style=getComputedStyle(image),iw=image.naturalWidth,ih=image.naturalHeight;
-  if(!iw||!ih||!i.width||!i.height)return null;
-  const scale=Math.min(i.width/iw,i.height/ih),pos=style.objectPosition.split(' '),part=(v,f)=>v?.endsWith('%')?parseFloat(v)/100:f;
-  const left=i.left-stage.left+(i.width-iw*scale)*part(pos[0],.55),top=i.top-stage.top+(i.height-ih*scale)*part(pos[1],1);
-  const sx=iw*.566,sy=ih*.184,ex=left+sx*scale,ey=top+sy*scale;
-  const hx=left+iw*.153*scale,hy=top+ih*.651*scale;
-  set('--eye-x',ex+'px');set('--eye-y',ey+'px');set('--hand-x',hx+'px');set('--hand-y',hy+'px');
-  const radius=Math.max(34,Math.min(stage.width*.21,91)), dpr=Math.min(devicePixelRatio||1,1.32);
-  set('--refine-diameter',2*radius+'px');cv.width=cv.height=Math.round(2*radius*dpr);
-  const from=[];
-  for(const card of dock){
-   const r=card.getBoundingClientRect();from.push([r.left-stage.left+r.width/2,r.top-stage.top+r.height/2]);
-   card.style.setProperty('--kam-from-x',(hx+stage.left-r.left-r.width/2)+'px');
-   card.style.setProperty('--kam-from-y',(hy+stage.top-r.top-r.height/2)+'px');
-  }
-  rigAnchor={left,top,drawW:iw*scale,drawH:ih*scale,from};
-  return {sx,sy,scale,radius,dpr};
+  const a=art.getBoundingClientRect(),b=body.getBoundingClientRect();
+  if(!a.width||!b.width||!image.naturalWidth)return null;
+  const s=Math.min(b.width/1024,b.height/1536),bw=1024*s,bh=1536*s;
+  const dm=Math.min(devicePixelRatio||1,1.45),rad=Math.max(34,Math.min(a.width*.19,86));
+  const anchors=dock.map(c=>{const r=c.getBoundingClientRect();return [r.left-a.left+r.width/2,r.top-a.top+r.height/2];});
+  set('--refine-diameter',px(2*rad)); cv.width=cv.height=Math.round(2*rad*dm);
+  pieces.setAttribute('preserveAspectRatio',mobile.matches?'xMaxYMax meet':'xMidYMax meet');
+  return {w:a.width,h:a.height,left:b.left-a.left,top:b.top-a.top,bw,bh,s,rad,dm,landX:(b.width-bw)*(mobile.matches?1:.5),landY:b.height-bh,anchors};
+ }
+ function bodyFrame(t){
+  const walk=e(CUE.emerge,2.06,t),plant=e(2.03,2.20,t),settle=e(2.20,2.65,t);
+  const k=(1-walk),h=pulse(1.02,1.64,1.89,2.22,t),j=(plant-settle);
+  const sc=.29+.71*walk-.022*j;
+  const rot=-14*k+1.5*j;
+  const tx=-geo.bw*.055*k+geo.bw*.024*j;
+  const ty=geo.bh*.36*k-geo.bh*.052*h+geo.bh*.025*j;
+  return {tx,ty,sc,rot,walk};
+ }
+ function transformMark(draw,p){
+  const {tx,ty,sc,rot}=draw, theta=rot*Math.PI/180;
+  const x=geo.landX+p[0]*geo.s,y=geo.landY+p[1]*geo.s;
+  return [geo.left+tx+sc*(x*Math.cos(theta)-y*Math.sin(theta)),geo.top+ty+sc*(x*Math.sin(theta)+y*Math.cos(theta))];
+ }
+ function draw(t){
+  // Pose, effect origin and dossier origins share a single rendered state.
+  const mat=partMatrices(pickSplitPose(t)), b=bodyFrame(t);
+  for(const [id,el] of rows)el.setAttribute('transform','matrix('+mat[id].map(n=>n.toFixed(3)).join(' ')+')');
+  set('--body-x',px(b.tx));set('--body-y',px(b.ty));set('--body-angle',deg(b.rot));set('--body-scale',b.sc.toFixed(4));
+  set('--body-alpha',e(CUE.emerge,1.26,t).toFixed(3));
+  const open=e(.81,1.93,t);set('--reveal-x',(10+120*open)+'%');set('--reveal-y',(15+115*open)+'%');
+  const eye=transformMark(b,locateSplit(mat.head,[580,282])),hand=transformMark(b,locateSplit(mat.nearPalm,[160,990])),foot=transformMark(b,[661,1480]);
+  set('--eye-x',px(eye[0]));set('--eye-y',px(eye[1]));set('--hand-x',px(hand[0]));set('--hand-y',px(hand[1]));
+  set('--plant-x',px(foot[0]));set('--plant-y',px(foot[1]));
+  drawn={eye,hand,bodyScale:b.sc,headAngle:Math.atan2(mat.head[1],mat.head[0])+(b.rot*Math.PI/180)};
  }
  function refraction(strength,t){
-  if(!g||!measurements)return;
-  const {sx,sy,scale,radius,dpr}=measurements,c=cv.width/2;
+  if(!g||!geo||!drawn)return;
+  const {s,rad,dm}=geo,c=cv.width/2;
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
-  if(strength<.02)return;
-  g.translate(c,c);
-  const rings=12,front=envelope(KAM_CUES.eye,3.38,t);
-  const rIn=radius*dpr;
-  for(let j=rings;j>0;j--){
-   const r=(j/rings)*rIn,prev=(j-1)/rings*rIn,q=j/rings;
-   const sweep=Math.max(0,1-q*.92)*front;
-   g.save();g.beginPath();g.arc(0,0,r+.4,0,Math.PI*2);
-   if(j>1)g.arc(0,0,prev,0,Math.PI*2);
-   g.clip('evenodd');
-   g.globalAlpha=strength*(1-q*q*.93);
-   g.rotate(sweep*sweep*2.45*strength);
-   const s=scale*dpr;
-   g.drawImage(image,-sx*s,-sy*s,image.naturalWidth*s,image.naturalHeight*s);
-   g.restore();
+  if(strength<.018)return;
+  g.translate(c,c);const front=e(CUE.eye,3.52,t),D=rad*dm,S=s*dm*drawn.bodyScale;
+  for(let j=10;j>0;j--){
+   const r=j*D/10,prev=(j-1)*D/10,q=j/10;
+   g.save();g.beginPath();g.arc(0,0,r+.4,0,Math.PI*2);if(j>1)g.arc(0,0,prev,0,Math.PI*2);g.clip('evenodd');
+   g.globalAlpha=strength*(1-q*q*.95);g.rotate(drawn.headAngle+front*(1-q*.88)**2*2.75*strength);
+   g.drawImage(image,-580*S,-282*S,1024*S,1536*S);g.restore();
+  }
+ }
+ function animateFiles(t){
+  const gates=[CUE.first,CUE.second];
+  for(let i=0;i<dock.length;i++){
+   const card=dock[i],start=gates[i],u=clamp((t-start)/1.04),end=geo.anchors[i];
+   if(!from[i]||t<start)from[i]=[...drawn.hand];
+   if(t<start){card.style.opacity='0';continue;}
+   if(u>=1){card.style.opacity='1';card.style.transform='';continue;}
+   const a=from[i],dir=i?1:-1,arc=Math.sin(Math.PI*u),k=1-(1-u)**2.6,impact=pulse(.66,.82,.86,1,u);
+   let x=blend(a[0],end[0],k)-end[0]+dir*geo.w*.13*arc,y=blend(a[1],end[1],k)-end[1]-(i?.23:.17)*geo.h*arc;
+   card.style.opacity=e(0,.22,u).toFixed(3);card.style.transform='translate('+px(x)+','+px(y)+') rotate('+deg(dir*(76*(1-k)+14*arc))+') scale('+(.12+.88*k+.035*impact).toFixed(3)+')';
+  }
+ }
+ function atmosphere(t){
+  const open=e(0,.94,t),fold=e(1.53,2.82,t),exit=pulse(.80,1.20,2.12,2.87,t);
+  set('--iris-open',(.047+.98*open-.33*fold+.31*e(5.98,CUE.done,t)).toFixed(3));
+  set('--iris-alpha',(.95*open-.57*fold+.47*e(5.94,CUE.done,t)).toFixed(3));
+  set('--turn',deg(-260+284*e(0,2.57,t)+17*e(2.7,CUE.done,t)));
+  set('--rim-alpha',(.84*exit).toFixed(3));set('--rim-turn',deg(-115+210*e(.10,2.7,t)));set('--rim-scale',(.13+1.04*e(.2,2.27,t)).toFixed(3));
+  const contact=pulse(2.08,2.23,2.30,2.88,t);
+  set('--plant',contact.toFixed(3));set('--plant-size',(.35+.85*e(2.10,2.53,t)).toFixed(3));
+  const eye=pulse(CUE.eye,3.14,3.45,4.12,t),gate=pulse(CUE.gate,3.89,5.48,6.22,t),kicks=.25*(pulse(4.11,4.25,4.33,4.60,t)+pulse(5.24,5.38,5.44,5.81,t));
+  set('--eye-warp',(eye*.91).toFixed(3));set('--eye-alpha',eye.toFixed(3));
+  set('--eye-size',(.04+1.03*e(CUE.eye,4.06,t)).toFixed(3));set('--eye-turn',deg(-87+241*e(CUE.eye,4.13,t)));
+  set('--hand-alpha',(gate*.86).toFixed(3));set('--hand-size',(.08+.79*gate+kicks).toFixed(3));
+  set('--hand-turn',deg(-160+450*e(CUE.gate,6.26,t)));
+  return eye;
+ }
+ function particles(t){
+  for(const {el,angle,reach,offset} of flock){
+   const age=t-offset,sw=e(.02,.92,age),kick=e(1.19,2.58,age),spin=angle+2.6*sw+kick;
+   const rad=geo.w*reach*(.14+.47*sw+.25*kick);
+   el.style.setProperty('--dx',px(Math.cos(spin)*rad));el.style.setProperty('--dy',px(Math.sin(spin)*rad*.81));
+   el.style.setProperty('--dust-alpha',(pulse(.14,.71,1.87,2.82,age)*(.47+reach*.35)).toFixed(3));
   }
  }
  function play(){
   stop();
-  if(reduced.matches||!image.complete||!image.naturalWidth)return;
-  measurements=measure();
-  if(!measurements)return;
-  initRig();
-  frame=requestAnimationFrame(begin);
-  function begin(now){art.dataset.kamPlay='on';animation(now,now);}
+  if(reduced.matches||!image.complete||rows.length!==PARTS.length)return false;
+  geo=measure();if(!geo)return false;
+  frame=requestAnimationFrame(start=>{art.dataset.kamPlay='on';body.dataset.rig='pieces';animate(start,start);});
+  return true;
  }
- function animation(now,start){
-  const t=(now-start)/1000;if(t>=KAM_CUES.done){stop();return;}
-  const phase=kamStage(t);
-  if(phase!==lastPhase){art.dataset.kamStage=phase;lastPhase=phase;}
-  drawRig(t,now);placeRigMarks(rigPose,t);
-  const e=kamWarp(t);set('--eye-warp',e.toFixed(4));
-  if(t>=KAM_CUES.eye&&t<4.4)refraction(e,t);
-  frame=requestAnimationFrame(n=>animation(n,start));
+ function animate(now,start){
+  const t=(now-start)/1000;
+  if(t>=CUE.done){stop();return;}
+  const stage=t<CUE.emerge?'portal':t<CUE.plant?'emerge':t<CUE.eye?'settle':t<CUE.gate?'eye':t<CUE.first?'hand':t<CUE.second?'first-file':t<6.33?'second-file':'land';
+  setPhase(stage);draw(t);const power=atmosphere(t);animateFiles(t);
+  if(t<3.02)particles(t);if(t>=CUE.eye&&t<4.20)refraction(power,t);
+  frame=requestAnimationFrame(n=>animate(n,start));
  }
+ function firstPlay(){if(!seen&&visible&&!document.querySelector('#ak-transition:not([hidden])')&&play())seen=true;}
  if(typeof IntersectionObserver==='function'){
-  const obs=new IntersectionObserver(entries=>{
-   if(seen||!entries.some(e=>e.isIntersecting&&e.intersectionRatio>.29)||!image.complete||document.querySelector('#ak-transition:not([hidden])'))return;
-   seen=true;obs.disconnect();play();
-  },{threshold:[.3,.52]});
+  visible=false;
+  const obs=new IntersectionObserver(entries=>{visible=entries.some(x=>x.isIntersecting&&x.intersectionRatio>.29);firstPlay();},{threshold:[.3,.52]});
   obs.observe(hero);
-  document.addEventListener('akatsuki:ready',()=>{if(!seen){obs.unobserve(hero);obs.observe(hero);}});
-  image.addEventListener('load',()=>{if(seen)return;obs.unobserve(hero);obs.observe(hero);},{once:true});
+  image.addEventListener('load',firstPlay,{once:true});
+  document.addEventListener('akatsuki:ready',firstPlay);
  }
- replay.addEventListener('click',()=>{hero.scrollIntoView({block:'start',behavior:'instant'});play();});
- art.addEventListener('focusin',e=>{if(e.target.closest('.kam-card'))stop();});
+ replay.addEventListener('click',()=>{hero.scrollIntoView({block:'start',behavior:'instant'});if(play())seen=true;});
+ art.addEventListener('focusin',ev=>{if(frame&&ev.target.closest('.kam-card'))stop();});
  reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
- window.addEventListener('resize',()=>{if(art.dataset.kamPlay)stop();},{passive:true});
+ // iOS changes visual viewport dimensions as the address bar moves. Don't cancel on height alone.
+ let lastWidth=art.clientWidth;
+ window.addEventListener('resize',()=>{const width=art.clientWidth;if(width!==lastWidth){lastWidth=width;if(art.dataset.kamPlay)stop();}},{passive:true});
+
 })();
 </script></body>
 </html>

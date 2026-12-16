@@ -56,10 +56,13 @@
   M580 281C581 244 597 198 642 170C691 140 742 149 766 174" fill="none" stroke="#602d28" stroke-width="10"/>
   <path d="M582 277C617 241 655 233 696 244M586 282C627 281 654 320 650 355M575 285Q544 349 502 347M574 280Q516 293 490 247M583 268Q571 213 605 176" fill="none" stroke="#f9ba76" opacity=".65" stroke-width="4"/>
  </g>
+ <path d="M495 233C488 288 527 345 579 375M508 173C547 133 606 112 659 119M640 422Q711 390 738 336" fill="none" stroke="#58282a" stroke-width="3" opacity=".55"/>
+ <path d="M562 279C533 274 529 242 538 218M595 286C626 309 646 354 627 395M588 266C617 233 677 224 709 238" fill="none" stroke="#ffd199" stroke-width="2.2" opacity=".66"/>
+ <path d="M767 154l7 13m-6 4 5 15m-8 5 3 10M520 326l4 7m4 5 5 7" fill="none" stroke="#4a2428" stroke-width="2.5" opacity=".7"/>
  <path d="M563 269Q576 259 595 271Q604 283 589 292Q573 297 563 287Q555 278 563 269Z" fill="#15121b" stroke="#613327" stroke-width="5"/>
  <circle cx="580" cy="282" r="13" fill="#ec463f" stroke="none" opacity=".32" filter="url(#ob-iris-soft)"/>
  <circle cx="580" cy="282" r="8.5" fill="#b92f36" stroke="#130e17" stroke-width="2"/>
- <circle cx="580" cy="282" r="2.8" fill="#150b16" stroke="none"/><path d="M576 278l1 2m8 2l-2 1m-6 4l2-1" stroke="#210c1a" stroke-width="1.5"/><path d="M576 277l2-.8" stroke="#ffd4ab" stroke-width="1.8"/>
+ <g class="ob-mangekyo" aria-hidden="true" stroke="none" fill="#170b16"><path d="M580 282q-2.7-3 .4-6.5L583 278l-.7 3.6 3.8 1.1-1.1 2.5-4.5-1.2-1.5 4-2.6-1.8z"/><circle cx="580" cy="282" r="1.9"/></g><path d="M576 278l1 2m8 2l-2 1m-6 4l2-1" stroke="#210c1a" stroke-width="1.5"/><path d="M576 277l2-.8" stroke="#ffd4ab" stroke-width="1.8"/>
  <path d="M526 175Q553 147 580 142M507 320L513 341M725 386L699 408" fill="none" stroke="#efaf72" stroke-width="4" opacity=".56"/></g>
  <g data-body-part="collar"><path d="M382 299Q417 260 482 280L495 327Q533 396 618 424Q682 439 744 390L783 342L817 368Q842 416 809 464L747 542L658 634Q570 594 501 528Q452 476 421 420Z" fill="url(#ob-side)"/>
  <path d="M393 313Q428 285 472 294L488 334Q521 391 570 413L551 442L464 403Z" fill="url(#ob-lined)" stroke="none"/>
