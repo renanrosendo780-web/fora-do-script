@@ -692,6 +692,13 @@ body:not(.fd-on){background:#100b10}
 @media(min-width:661px){.kam-body .kam-source{object-position:50% 100%}}
 .kam-visual:not([data-kam-play]) .kam-particles i{opacity:0}
 
+
+/* Kamui: jointed stride, unobstructed landing and a quiet portal at rest. */
+.kam-body.kam-obito{mask-image:none}
+.kam-visual[data-kam-play] .kam-obito{clip-path:var(--body-cut,none)}
+.kam-visual:not([data-kam-play]) .kam-iris{opacity:.29;transform:translate(-50%,-50%) rotate(-3deg) scale(.67,.60)}
+.kam-visual[data-kam-play] .kam-ink-rim{filter:drop-shadow(0 0 7px #da64736b)}
+
 </style></head>
 <body><section id="capa" class="comic-cover" aria-labelledby="titulo-capa"><div class="book-stage"><div class="book-sheet"><div class="book-shell"><h1 id="titulo-capa" class="cover-sr">Fora do Script, portfólio de Renan Rosendo</h1><img class="cover-painting" width="1024" height="1536" alt="Capa de Fora do Script: Super-Choque em azul, amarelo e preto, com raios finos e título em alto-relevo" src="capa-hq.webp" fetchpriority="high" decoding="sync" draggable="false"><div class="book-corner-art" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div></div></div><svg class="turn-art" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paper-turn" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fcfcfc"/><stop offset=".21" stop-color="#eee"/><stop offset=".66" stop-color="#b0b0b0"/><stop offset=".93" stop-color="#777"/><stop offset="1" stop-color="#cacaca"/></linearGradient><linearGradient id="paper-shadow"><stop stop-color="#000" stop-opacity=".83"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><path id="paper-cast" fill="url(#paper-shadow)"/><path id="paper-fold" fill="url(#paper-turn)" stroke="#555" stroke-width=".7"/><path id="paper-ridge" fill="none" stroke="#ebebeb" stroke-width="1.25"/></svg><a href="#leitura" id="virar-hq" class="book-turn" title="Arraste para a esquerda ou toque para virar">Virar página <span aria-hidden="true">↗</span></a></div></section><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -720,11 +727,36 @@ body:not(.fd-on){background:#100b10}
  <path id="ob-mask-contour" d="M512 148C551 98 644 88 717 115C769 135 793 194 785 254C776 327 722 414 651 440C607 451 544 415 510 367C475 316 470 246 491 193Z"/>
  <clipPath id="ob-shape-mask"><use href="#ob-mask-contour"/></clipPath>
  <filter id="ob-iris-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+<clipPath id="obito-coat-cut"><path d="M0 0H1024V1380Q982 1354 881 1366Q784 1400 658 1398Q585 1349 488 1377Q228 1427 0 1373Z"/></clipPath>
 </defs>
 <g stroke="#100f18" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
- <g data-body-part="innerHem"><path d="M446 868L838 905L913 1320L884 1536H208L258 1302L326 1074Z" fill="#191b29"/><path d="M621 1046L646 1312L606 1536H732L753 1287L701 1062Z" fill="#313347" stroke="none"/><path d="M662 1267L689 1398L673 1525M529 1192L494 1430" fill="none" stroke="#4d4054" stroke-width="4"/></g>
- <g data-body-part="hemLeft"><path d="M431 927Q498 967 623 982Q585 1204 491 1403L419 1536H134Q178 1446 199 1328C241 1203 342 1134 386 1058Z" fill="url(#ob-wrap)"/><path d="M490 1012L491 1187L306 1529H205L355 1345L405 1190Z" fill="#161721" stroke="none"/><path d="M432 1027Q395 1156 282 1275M216 1345Q190 1427 151 1525" fill="none" stroke="#9b6372" stroke-width="5" opacity=".66"/><use href="#ob-crest" transform="translate(191 1268) rotate(-27) scale(.97)" fill="url(#ob-cloud)" stroke="#e1aaab" stroke-width="5"/><path d="M352 1449L320 1518M479 1138L447 1242" fill="none" stroke="#474356" stroke-width="4"/></g>
- <g data-body-part="hemRight"><path d="M663 1008Q754 944 851 963L942 1036L978 1247L1021 1536H669L682 1390L637 1220Z" fill="url(#ob-side)"/><path d="M782 1010L840 1153L807 1418L882 1536H1003L929 1195L891 1069Z" fill="#161722" stroke="none"/><path d="M817 1179Q810 1279 783 1356M700 1269L744 1411L714 1526" fill="none" stroke="#50495d" stroke-width="4"/><use href="#ob-crest" transform="translate(816 1342) rotate(18) scale(.7)" fill="url(#ob-cloud)" stroke="#c8919b" stroke-width="5"/></g>
+<g data-body-part="farThigh"><g transform="translate(682 0) scale(1 1)"><path d="M-52 1066Q-65 1190-43 1330Q-6 1351 42 1334L55 1176L49 1082Z" fill="#373945"/>
+ <path d="M-52 1079Q-63 1190-43 1330L-24 1337L-22 1255L0 1106Z" fill="#20222d" stroke="none"/>
+ <path d="M-16 1275Q7 1283 33 1273" stroke="#242631" stroke-width="5" fill="none"/></g></g>
+<g data-body-part="farShin"><g transform="translate(682 0) scale(1 1)"><path d="M-43 1294Q0 1305 41 1297L38 1340L31 1467L-31 1471L-38 1369Z" fill="#353744"/>
+ <path d="M-38 1342Q-1 1354 38 1342L31 1469Q-2 1480-31 1470Z" fill="#9d99a1"/>
+ <path d="M-34 1352L-20 1358L-12 1468L-31 1470Z" fill="#686877" stroke="none"/>
+ <path d="M-30 1379Q-5 1391 32 1379M-29 1405Q-4 1415 32 1402M-27 1435Q1 1443 31 1429" fill="none" stroke="#555360" stroke-width="4"/></g></g>
+<g data-body-part="farFoot"><g transform="translate(682 0) scale(1 1)"><path d="M-32 1457L25 1455L44 1471Q83 1482 91 1500L85 1511L-36 1515Q-44 1496-32 1457Z" fill="#24242e"/>
+ <path d="M39 1476Q73 1483 85 1499L83 1503L33 1505Z" fill="#ab756a" stroke-width="3"/>
+ <path d="M-12 1461L27 1458L56 1482L42 1498L-17 1492Z" fill="#444553" stroke-width="5"/>
+ <path d="M-36 1503L84 1500Q94 1499 90 1509L83 1518L-36 1519Q-46 1515-36 1503Z" fill="#13141d" stroke-width="4"/>
+ <path d="M63 1492L66 1499M72 1494L75 1499" stroke="#655a76" stroke-width="3"/></g></g>
+<g data-body-part="nearThigh"><g transform="translate(555 0) scale(-1 1)"><path d="M-52 1066Q-65 1190-43 1330Q-6 1351 42 1334L55 1176L49 1082Z" fill="#373945"/>
+ <path d="M-52 1079Q-63 1190-43 1330L-24 1337L-22 1255L0 1106Z" fill="#20222d" stroke="none"/>
+ <path d="M-16 1275Q7 1283 33 1273" stroke="#242631" stroke-width="5" fill="none"/></g></g>
+<g data-body-part="nearShin"><g transform="translate(555 0) scale(-1 1)"><path d="M-43 1294Q0 1305 41 1297L38 1340L31 1467L-31 1471L-38 1369Z" fill="#353744"/>
+ <path d="M-38 1342Q-1 1354 38 1342L31 1469Q-2 1480-31 1470Z" fill="#9d99a1"/>
+ <path d="M-34 1352L-20 1358L-12 1468L-31 1470Z" fill="#686877" stroke="none"/>
+ <path d="M-30 1379Q-5 1391 32 1379M-29 1405Q-4 1415 32 1402M-27 1435Q1 1443 31 1429" fill="none" stroke="#555360" stroke-width="4"/></g></g>
+<g data-body-part="nearFoot"><g transform="translate(555 0) scale(-1 1)"><path d="M-32 1457L25 1455L44 1471Q83 1482 91 1500L85 1511L-36 1515Q-44 1496-32 1457Z" fill="#24242e"/>
+ <path d="M39 1476Q73 1483 85 1499L83 1503L33 1505Z" fill="#ab756a" stroke-width="3"/>
+ <path d="M-12 1461L27 1458L56 1482L42 1498L-17 1492Z" fill="#444553" stroke-width="5"/>
+ <path d="M-36 1503L84 1500Q94 1499 90 1509L83 1518L-36 1519Q-46 1515-36 1503Z" fill="#13141d" stroke-width="4"/>
+ <path d="M63 1492L66 1499M72 1494L75 1499" stroke="#655a76" stroke-width="3"/></g></g>
+ <g data-body-part="innerHem" clip-path="url(#obito-coat-cut)"><path d="M446 868L838 905L913 1320L884 1536H208L258 1302L326 1074Z" fill="#191b29"/><path d="M621 1046L646 1312L606 1536H732L753 1287L701 1062Z" fill="#313347" stroke="none"/><path d="M662 1267L689 1398L673 1525M529 1192L494 1430" fill="none" stroke="#4d4054" stroke-width="4"/></g>
+ <g data-body-part="hemLeft" clip-path="url(#obito-coat-cut)"><path d="M431 927Q498 967 623 982Q585 1204 491 1403L419 1536H134Q178 1446 199 1328C241 1203 342 1134 386 1058Z" fill="url(#ob-wrap)"/><path d="M490 1012L491 1187L306 1529H205L355 1345L405 1190Z" fill="#161721" stroke="none"/><path d="M432 1027Q395 1156 282 1275M216 1345Q190 1427 151 1525" fill="none" stroke="#9b6372" stroke-width="5" opacity=".66"/><use href="#ob-crest" transform="translate(191 1268) rotate(-27) scale(.97)" fill="url(#ob-cloud)" stroke="#e1aaab" stroke-width="5"/><path d="M352 1449L320 1518M479 1138L447 1242" fill="none" stroke="#474356" stroke-width="4"/></g>
+ <g data-body-part="hemRight" clip-path="url(#obito-coat-cut)"><path d="M663 1008Q754 944 851 963L942 1036L978 1247L1021 1536H669L682 1390L637 1220Z" fill="url(#ob-side)"/><path d="M782 1010L840 1153L807 1418L882 1536H1003L929 1195L891 1069Z" fill="#161722" stroke="none"/><path d="M817 1179Q810 1279 783 1356M700 1269L744 1411L714 1526" fill="none" stroke="#50495d" stroke-width="4"/><use href="#ob-crest" transform="translate(816 1342) rotate(18) scale(.7)" fill="url(#ob-cloud)" stroke="#c8919b" stroke-width="5"/></g>
  <g data-body-part="farSleeve"><path d="M732 442L821 445Q867 477 879 554L922 715L984 951L1003 1129Q966 1174 897 1188Q853 1118 828 1000L767 827L716 606Z" fill="url(#ob-side)"/><path d="M867 540L887 740L960 961L992 1122L947 1154L906 944L840 811L803 583Z" fill="#161621" stroke="none"/><path d="M902 915L956 1060L965 1114M821 709L862 842" fill="none" stroke="#615366" stroke-width="4"/><path d="M894 1148Q954 1126 995 1118L1002 1147Q963 1171 903 1185Z" fill="url(#ob-lined)" stroke-width="5"/></g>
  <g data-body-part="farHand"><path d="M916 1154Q951 1144 980 1159L997 1217L1007 1282Q1006 1311 993 1322L976 1329L966 1359Q945 1370 937 1348L921 1335L912 1290L902 1238Z" fill="url(#ob-hand)" stroke-width="7"/><path d="M927 1207L939 1279L943 1329M951 1211L962 1285L960 1326M975 1224L985 1286" fill="none" stroke="#25212c" stroke-width="5"/><path d="M917 1199Q923 1244 922 1260" fill="none" stroke="#9c6870" stroke-width="4"/></g>
  <g data-body-part="trunk"><path d="M395 394Q470 349 529 366L706 361Q840 396 880 486Q901 554 881 664L849 856L906 1028Q825 1071 720 1094L602 1121L456 1084L336 1056L359 892L359 720L335 564Q320 464 395 394Z" fill="url(#ob-wrap)"/>
@@ -1448,6 +1480,8 @@ reduced.addEventListener('change',reset);reset();
  const set=(k,n)=>art.style.setProperty(k,n);
  const px=n=>n.toFixed(2)+'px', deg=n=>n.toFixed(2)+'deg';
   const PARTS=[
+  ['farThigh','trunk',682,1090],['farShin','farThigh',682,1312],['farFoot','farShin',682,1463],
+  ['nearThigh','trunk',555,1090],['nearShin','nearThigh',555,1312],['nearFoot','nearShin',555,1463],
   ['innerHem','trunk',613,1070],['hemLeft','trunk',600,999],['hemRight','trunk',716,1031],
   ['farSleeve','trunk',773,504],['farHand','farSleeve',952,1168],['trunk',null,636,963],
   ['nearUpper','trunk',423,463],['nearSleeve','nearUpper',271,738],['nearPalm','nearSleeve',200,940],
@@ -1499,7 +1533,7 @@ reduced.addEventListener('change',reset);reset();
  function locateSplit(m,p){return [m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]];}
  function compose(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];}
  function around([x,y],a,dx=0,dy=0){const t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return [c,s,-s,c,x-c*x+s*y+dx,y-s*x-c*y+dy];}
- function partMatrices(p){
+ function partMatrices(p,t,b){
   const [torso,lift,chin,upper,lower,wrist,thumb,fingers,far,other,hemL,hemR]=p;
   const settings={
    innerHem:[(hemL+hemR)*.21],hemLeft:[hemL],hemRight:[hemR],trunk:[torso,torso*1.1,lift],
@@ -1509,6 +1543,27 @@ reduced.addEventListener('change',reset);reset();
    fingerC:[-fingers*.31,-fingers*.04,-Math.max(0,fingers)*.37],
    fingerD:[-fingers*.74,-fingers*.08,-Math.max(0,fingers)*.24],head:[chin],collar:[chin*.13]
   };
+  const gait=(rootX, lead)=>{
+   const toe=e(.90,1.31,t), pass=e(1.32,1.92,t), weight=e(1.93,2.36,t), trail=e(1.78,2.14,t)-e(2.18,2.53,t);
+   let angles=lead?[-20*toe+26*pass-6*weight,32*toe-40*pass+8*weight,-8*toe+9*pass-weight]
+                    :[13*toe-13*pass-13*trail,18*trail,-2*trail];
+   const pin=lead ? pulse(1.91,2.15,2.27,2.68,t):0;
+   if(pin>0){
+    const root=around([636,963],torso,torso*1.1,lift),hip=locateSplit(root,[rootX,1090]);
+    const mark=transformMark(bodyFrame(2.60),[rootX-17,1460]);
+    const theta=-b.rot*Math.PI/180,ux=(mark[0]-geo.left-b.tx)/b.sc,uy=(mark[1]-geo.top-b.ty)/b.sc;
+    const goal=[(ux*Math.cos(theta)-uy*Math.sin(theta)-geo.landX)/geo.s,(ux*Math.sin(theta)+uy*Math.cos(theta)-geo.landY)/geo.s];
+    const vx=goal[0]-hip[0],vy=goal[1]-hip[1],A=222,B=151,d=Math.max(79,Math.min(A+B-1,Math.hypot(vx,vy)));
+    const rad=180/Math.PI;
+    const knee=Math.acos((d*d-A*A-B*B)/(2*A*B))*rad;
+    const aim=-Math.atan2(vx,vy)*rad-Math.acos((A*A+d*d-B*B)/(2*A*d))*rad;
+    const planted=[aim-torso,knee,-aim-knee-b.rot];
+    angles=angles.map((value,i)=>blend(value,planted[i],pin));
+   }
+   const k=lead?'near':'far';
+   [settings[k+'Thigh'],settings[k+'Shin'],settings[k+'Foot']]=angles.map(a=>[a]);
+  };
+  gait(555,true);gait(682,false);
   const out={};const map=PART_MAP;
   function solve(id){if(out[id])return out[id];const q=map.get(id);return out[id]=compose(q.parent?solve(q.parent):IDENT,around(q.pivot,...settings[id]));}
   for(const x of PARTS)solve(x.id);return out;
@@ -1530,7 +1585,7 @@ reduced.addEventListener('change',reset);reset();
   drawn=null;from=[];
   for(const card of dock){card.style.removeProperty('transform');card.style.removeProperty('opacity');}
   for(const p of flock){p.el.style.removeProperty('--dust-alpha');p.el.style.removeProperty('--dx');p.el.style.removeProperty('--dy');}
-  for(const prop of ['--eye-warp','--iris-open','--iris-alpha','--turn','--plant'])art.style.removeProperty(prop);
+  for(const prop of ['--eye-warp','--iris-open','--iris-alpha','--turn','--plant','--body-cut'])art.style.removeProperty(prop);
   g?.clearRect(0,0,cv.width,cv.height);
  }
  function measure(){
@@ -1559,12 +1614,13 @@ reduced.addEventListener('change',reset);reset();
  }
  function draw(t){
   // Pose, effect origin and dossier origins share a single rendered state.
-  const mat=partMatrices(pickSplitPose(t)), b=bodyFrame(t);
+  const b=bodyFrame(t),mat=partMatrices(pickSplitPose(t),t,b);
   for(const [id,el] of rows)el.setAttribute('transform','matrix('+mat[id].map(n=>n.toFixed(3)).join(' ')+')');
   set('--body-x',px(b.tx));set('--body-y',px(b.ty));set('--body-angle',deg(b.rot));set('--body-scale',b.sc.toFixed(4));
   set('--body-alpha',e(CUE.emerge,1.26,t).toFixed(3));
-  const open=e(.81,1.93,t);set('--reveal-x',(10+120*open)+'%');set('--reveal-y',(15+115*open)+'%');
-  const eye=transformMark(b,locateSplit(mat.head,[580,282])),hand=transformMark(b,locateSplit(mat.nearPalm,[160,990])),foot=transformMark(b,[661,1480]);
+  const open=e(.81,2.02,t);
+  set('--body-cut',open>=1?'none':'ellipse('+(10+120*open)+'% '+(15+115*open)+'% at 56% 45%)');
+  const eye=transformMark(b,locateSplit(mat.head,[580,282])),hand=transformMark(b,locateSplit(mat.nearPalm,[160,990])),foot=transformMark(b,locateSplit(mat.nearFoot,[532,1515]));
   set('--eye-x',px(eye[0]));set('--eye-y',px(eye[1]));set('--hand-x',px(hand[0]));set('--hand-y',px(hand[1]));
   set('--plant-x',px(foot[0]));set('--plant-y',px(foot[1]));
   drawn={eye,hand,bodyScale:b.sc,headAngle:Math.atan2(mat.head[1],mat.head[0])+(b.rot*Math.PI/180)};
@@ -1586,18 +1642,19 @@ reduced.addEventListener('change',reset);reset();
   const gates=[CUE.first,CUE.second];
   for(let i=0;i<dock.length;i++){
    const card=dock[i],start=gates[i],u=clamp((t-start)/1.04),end=geo.anchors[i];
-   if(!from[i]||t<start)from[i]=[...drawn.hand];
+   const release=i?.31:.30;
+   if(u<=release||!from[i])from[i]=[...drawn.hand];
    if(t<start){card.style.opacity='0';continue;}
    if(u>=1){card.style.opacity='1';card.style.transform='';continue;}
-   const a=from[i],dir=i?1:-1,arc=Math.sin(Math.PI*u),k=1-(1-u)**2.6,impact=pulse(.66,.82,.86,1,u);
+   const a=from[i],dir=i?1:-1,f=clamp((u-release)/(1-release)),arc=Math.sin(Math.PI*f),k=1-(1-f)**2.6,impact=pulse(.66,.82,.86,1,f);
    let x=blend(a[0],end[0],k)-end[0]+dir*geo.w*.13*arc,y=blend(a[1],end[1],k)-end[1]-(i?.23:.17)*geo.h*arc;
    card.style.opacity=e(0,.22,u).toFixed(3);card.style.transform='translate('+px(x)+','+px(y)+') rotate('+deg(dir*(76*(1-k)+14*arc))+') scale('+(.12+.88*k+.035*impact).toFixed(3)+')';
   }
  }
  function atmosphere(t){
   const open=e(0,.94,t),fold=e(1.53,2.82,t),exit=pulse(.80,1.20,2.12,2.87,t);
-  set('--iris-open',(.047+.98*open-.33*fold+.31*e(5.98,CUE.done,t)).toFixed(3));
-  set('--iris-alpha',(.95*open-.57*fold+.47*e(5.94,CUE.done,t)).toFixed(3));
+  set('--iris-open',(.047+.98*open-.33*fold-.47*e(5.98,CUE.done,t)).toFixed(3));
+  set('--iris-alpha',(.95*open-.57*fold-.34*e(5.94,CUE.done,t)).toFixed(3));
   set('--turn',deg(-260+284*e(0,2.57,t)+17*e(2.7,CUE.done,t)));
   set('--rim-alpha',(.84*exit).toFixed(3));set('--rim-turn',deg(-115+210*e(.10,2.7,t)));set('--rim-scale',(.13+1.04*e(.2,2.27,t)).toFixed(3));
   const contact=pulse(2.08,2.23,2.30,2.88,t);
