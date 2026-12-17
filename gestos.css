@@ -1,0 +1,23 @@
+.gesture-panel {margin-top:1rem;max-width:40rem;color:#f2e5df;font:400 .875rem/1.5 system-ui,sans-serif}
+.gesture-panel [hidden],.gesture-modal[hidden]{display:none!important}
+.gesture-heading{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center}
+.gesture-toggle{border:1px solid #c36364;background:#241416;color:#fff3ef;padding:.68rem 1rem;min-height:44px;font:600 .875rem/1.25 system-ui,sans-serif;border-radius:.35rem;cursor:pointer}
+.gesture-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gesture-toggle[aria-pressed=true]{background:#7b3034}
+.gesture-privacy,.gesture-status{color:#d7bbb7;font-size:.82rem;margin:.5rem 0}
+.gesture-active{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:.75rem;background:#170e10;border:1px solid #6c3838;padding:.6rem;border-radius:.4rem}
+.gesture-preview{position:relative;overflow:hidden;width:144px;aspect-ratio:4/3;background:#241416;border:1px solid #9d5558;border-radius:.3rem;flex-shrink:0}
+.gesture-preview video{display:block;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+.gesture-cross{position:absolute;inset:0 50% 0 auto;border-left:1px dashed #fff8;pointer-events:none}
+.gesture-marker{position:absolute;bottom:4px;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#ed5e60;transform:translateX(-50%)}
+.gesture-guide{flex:1;min-width:12rem}
+.gesture-guide p{margin:.45rem 0;font-size:.83rem}
+.gesture-options{display:flex;gap:.5rem}
+.gesture-options span{flex:1;padding:.25rem .5rem;border:1px solid #84494c;text-align:center;border-radius:.25rem;color:#eedbd5}
+.gesture-options .selected{background:#81343a;border-color:#ffb4b4;color:white}
+.gesture-guide progress{width:100%;height:.35rem;accent-color:#e67a7b}
+.kam-card.gesture-selected{outline:3px solid #ffb0ac!important;outline-offset:4px;box-shadow:0 0 1.5rem #a91d37!important}
+.gesture-modal{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.5rem 0;color:#f2e5df;font:400 .85rem/1.5 system-ui,sans-serif}
+.gesture-panel{margin-inline:auto}
+.gesture-heading{justify-content:center}
+.gesture-guide{text-align:left}
