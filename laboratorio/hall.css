@@ -1,0 +1,192 @@
+
+:root {--tint:#99e6ff;--hair:#9ad6fd45;--shade:#07111dda}
+body {background:#040b12}
+.mast {
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  height:86px;padding:0 clamp(24px,4vw,84px);
+  position:absolute;inset:0 0 auto;z-index:5;
+  background:linear-gradient(180deg,#050c14f5,#06101cd9);border-bottom:1px solid #9ab9da30;
+}
+.mast button,#hall button:not(.primary),.back {
+  background:none;border:0;border-radius:4px;color:#d6e5ee;
+  min-height:44px;padding:6px 10px;box-shadow:none
+}
+.mast button:hover:not(:disabled),#hall button:hover:not(.primary),.back:hover:not(:disabled) {
+  background:none;color:white;text-shadow:0 0 12px #8cdeffd0;box-shadow:none
+}
+.mast .brand {display:flex;align-items:center;gap:11px;padding:0;text-align:left;color:#f3f6fa;font:700 21px/1 Arial,sans-serif;letter-spacing:-.6px}
+.brand small {display:block;font:600 10px/1.3 Barlow,sans-serif;color:#a7bdcd;letter-spacing:.26em;margin-top:5px}
+.mast nav {display:flex;align-items:center;gap:clamp(13px,2.1vw,38px)}
+.mast nav button {font-size:16px;padding-inline:4px;position:relative}
+.mast nav button.navhome {color:#abecff}
+.navhome::after {content:"";position:absolute;left:6%;right:6%;bottom:-21px;height:2px;background:#92e0ff;box-shadow:0 0 11px #8ddaff}
+.mast .tools {display:flex;gap:6px;background:none;border:none;align-items:center}
+.mast .tools button {display:flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid #799fb54f;background:#17304060;border-radius:22px;min-height:40px;font-size:14px}
+.mast .tools svg {display:block;color:var(--tint)}
+#gesture[aria-pressed=true] {border-color:#67eacb;background:#124136}
+#gesture[aria-pressed=true] svg {color:#7efedf}
+#gestureState {display:none;position:absolute;right:4vw;top:calc(100% + 10px);background:#0a211fee;color:#a3ffdb;border:1px solid #69d6bf75;padding:7px 11px;border-radius:18px;font-size:13px;white-space:nowrap}
+#gesture[aria-pressed=true] #gestureState {display:block}
+#gestureState::before {content:"●  ";color:#75fbbe}
+#hall {height:100svh;min-height:500px;position:relative;isolation:isolate;overflow:clip;--accent:#a7ebff;--base:clamp(18px,4vh,55px)}
+#world,#still,#shader {position:absolute;inset:0;height:100%;width:100%;display:block}
+#world {touch-action:none;outline-offset:-5px}
+#shader {pointer-events:none;background:radial-gradient(ellipse at center,transparent 51%,#03090e45 84%,#03090ea8),linear-gradient(#02070d80,transparent 25%,transparent 68%,#0208119c)}
+#loading,#lite {position:absolute;left:50%;transform:translateX(-50%);font-size:14px;color:#b6cada;padding:8px 14px;text-align:center}
+#loading {top:47%}
+#lite {top:96px;white-space:nowrap;font-size:12px;letter-spacing:.03em;background:#0a1521a8;border-radius:25px}
+#hall[aria-busy=true] #stations,#hall[aria-busy=true] #dock,#hall[aria-busy=true] #welcome {visibility:hidden}
+#stations button,#pieces button {
+  position:absolute;transform:translate(-50%,-50%);font-size:clamp(17px,1.4vw,25px);
+  font-weight:600;white-space:nowrap;letter-spacing:.025em;text-shadow:0 2px 6px #000
+}
+#stations button span {display:flex;align-items:center;justify-content:center;gap:10px}
+#stations button span::after {content:"";width:6px;height:6px;transform:rotate(-45deg) translateY(1px);border:solid var(--tint);border-width:0 1.6px 1.6px 0}
+#stations button:not(#tab-hq)::after {
+  content:"";position:absolute;top:100%;left:50%;width:1px;height:clamp(12px,2.7vh,32px);background:linear-gradient(#9bdffd98,transparent)
+}
+#stations button.lit span,#stations button:hover span,#stations button:focus-visible span {color:white;text-shadow:0 0 18px #78deff}
+#hall #tab-hq {font-size:14px;color:#ffdb9d;background:#190e06b8;border-radius:5px;border:1px solid #ce9f613b;padding:6px 13px;min-height:36px}
+#tab-hq span::after {border-color:#ffcd92}
+#welcome {display:flex;gap:12px;align-items:center;position:absolute;bottom:var(--base);left:50%;transform:translateX(-50%);font-size:15px;color:#d1dfe9;white-space:nowrap;text-shadow:0 1px 5px black;pointer-events:none}
+#welcome svg {color:#8edfff}
+#welcome i {width:3px;height:3px;border-radius:50%;background:#88bad1}
+#back {position:absolute;left:4vw;top:104px;font-size:15px;z-index:2}
+#selector {position:absolute;left:50%;top:106px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:26px}
+#selector h1 {font-size:clamp(21px,1.75vw,30px);letter-spacing:.02em;white-space:nowrap;text-shadow:0 2px 10px #000}
+#hall #selector button {font:300 31px/1 Arial,sans-serif;border:1px solid #b8e3fa38;border-radius:50%;background:#07121d99;display:grid;place-items:center;width:44px;height:44px;padding:0 0 4px;color:#b4d4e6}
+#hall #selector button:hover {border-color:#77c8e9;color:white}
+#hall.focused #shader {background:radial-gradient(ellipse at center,transparent 35%,#0309149c 95%),linear-gradient(#04091370,transparent 24%,transparent 54%,#040c16c9 75%,#030a11 100%)}
+#dock {
+  position:absolute;bottom:var(--base);left:50%;transform:translateX(-50%);width:min(92%,650px);
+  display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;
+}
+.rotation {display:flex;gap:8px;align-items:center;color:#d0e6f2;font-size:14px;text-shadow:0 2px 5px black}
+#hall .rotation button {font-size:23px;width:44px;line-height:1;color:var(--tint)}
+#dock .view-controls {
+  display:flex;position:static;align-items:center;gap:9px;font-size:14px;background:#081623ee;
+  border:1px solid #51779594;border-radius:32px;padding:3px 10px;width:min(100%,476px)
+}
+#dock .view-controls button {font-size:14px;font-weight:600}
+#spread {min-width:40px;flex:1;cursor:ew-resize;accent-color:var(--tint)}
+#percent {font-size:12px;min-width:32px;color:#a9c5d6;font-variant-numeric:tabular-nums}
+#purpose {font-size:15px;color:#c5d9e6;line-height:1.4;text-shadow:0 2px 6px #000;margin:4px 0}
+#purpose:empty {display:none}
+#activate {min-width:188px;min-height:46px;font-size:16px;margin:3px 0;padding:8px 24px;border-radius:26px;color:#062436}
+#activate::after {content:" →";margin-left:8px}
+#hall #pieces button {background:#071623e6;border:1px solid #73c6ff69;border-radius:6px;min-height:40px;padding:8px 15px;font-size:15px;color:#c5efff}
+#hall #pieces button:hover {background:#174769;border-color:#9ce3ff}
+.opening #pieces {position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);display:flex;gap:6px}
+.opening #pieces button {position:static;transform:none}
+#tool {min-height:100svh;padding:110px 4vw 55px;background:radial-gradient(ellipse at top,#183044,#07111b 76%)}
+.tool-head {display:flex;align-items:center;justify-content:space-between;max-width:1030px;margin:0 auto 15px}
+.tool-head button {min-height:44px;padding:8px 13px}
+#tool .work {max-width:1030px;margin:auto;padding:clamp(18px,2.3vw,36px)}
+#tool .work::after {display:none}
+#tool #panelContent {gap:22px}
+#tool .table-wrap {max-height:45vh}
+#tool table {font-size:14px}
+#tool .bar button,#tool .search,#tool .guide {font-size:14px;min-height:37px}
+#tool .head h2 {font-size:22px}
+#tool .head p,#tool .tables h3 {font-size:15px}
+#tool td,#tool th {padding:8px 5px}
+#tool .pipe button,#tool .actions button {font-size:16px;padding:10px 15px;min-height:51px}
+#tool .pipe small,#tool .actions small {font-size:13px}
+#tool .actions button {min-width:0;flex:1}
+#tool .inspect {min-height:22px}
+#notice:not(:empty) {z-index:9;bottom:auto;top:92px}
+#hall.illustrated #still {object-fit:cover}
+.illustrated .rotation,.illustrated #welcome svg,.illustrated #welcome i,.illustrated #welcome span:last-child {display:none}
+.illustrated #tab-tupa {left:28%!important;top:24%!important}
+.illustrated #tab-bancada {left:53%!important;top:24%!important}
+.illustrated #tab-jarvis {left:78%!important;top:24%!important}
+.illustrated #tab-hq {left:10%!important;top:63%!important}
+.illustrated #pieces {position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;left:50%;top:60%;transform:translateX(-50%)}
+.illustrated #pieces button {position:static;transform:none}
+.illustrated.focused #lite {top:90px}
+.illustrated.focused #selector {top:124px}
+#hall.illustrated:not(.compact) #still {object-fit:cover}
+@media (max-width:1100px) {
+  .mast {padding-inline:3vw;gap:10px}
+  .mast .brand {font-size:17px;gap:8px}
+  .mast nav {gap:14px}
+  .mast .tools button {font-size:13px;padding:8px 10px}
+  .mast nav button {font-size:14px}
+  #hall #stations button {font-size:15px}
+  #hall #stations #tab-hq {font-size:13px}
+  #tool table {font-size:12px}
+}
+@media (max-width:840px) {
+  .mast .tools button {width:42px;height:42px;justify-content:center}
+  .mast .tools button>span {display:none}
+  .mast nav {gap:10px}
+  .mast nav .navhome {display:none}
+  .mast .tools svg {width:20px;height:20px}
+}
+#hall.compact #selector {width:min(96%,510px);top:19%;justify-content:space-between;gap:8px;padding:0 12px}
+#hall.compact #selector h1 {font-size:clamp(19px,5.4vw,27px);white-space:normal;text-align:center}
+#hall.compact #dock {bottom:6%;gap:8px}
+#hall.compact.focused #dock {bottom:clamp(14px,3.5svh,33px)}
+#hall.compact #back {top:93px;left:3vw;font-size:14px}
+#hall.compact #pieces button {font-size:13px;padding:6px 10px;min-height:40px}
+#hall.compact.opening #pieces,#hall.compact.illustrated #pieces {flex-wrap:wrap;width:98%;gap:4px}
+#hall.compact #control {padding:1px 6px;gap:4px;max-width:440px}
+#hall.compact #control button {padding:4px 6px;font-size:13px}
+#hall.compact #purpose {font-size:14px;max-width:380px}
+#hall.compact #shader {background:linear-gradient(#030812d9,transparent 30%,transparent 61%,#020910cd 81%,#030a11 99%)}
+#hall.compact.illustrated #lite {top:10%;font-size:11px}
+#hall.compact.illustrated.focused #lite {top:14%}
+#hall.compact.illustrated #still {object-fit:cover}
+@media(max-width:680px) {
+  .mast {height:71px;padding:0 15px;gap:6px}
+  .mast .brand {font-size:15px;gap:5px;letter-spacing:-.25px}
+  .brand small {font-size:8px;letter-spacing:.23em}
+  .brand svg {width:25px;height:28px}
+  .mast nav {gap:6px}
+  .mast nav button {font-size:13px}
+  .mast nav button[data-dialog=contato] {display:none}
+  .mast .tools {gap:4px}
+  .mast .tools button {width:44px;height:44px;min-height:44px;padding:5px}
+  #gestureState {font-size:10px;top:calc(100% + 6px)}
+  #notice:not(:empty) {top:78px}
+  #tool {padding:86px 10px 30px}
+  #tool .work {padding:12px}
+  #tool #panelContent {gap:13px}
+  #tool .head h2 {font-size:16px}
+  #tool .head p,#tool .bar button,#tool .guide {font-size:12px}
+  #tool .pipe button,#tool .actions button {font-size:12px;padding:6px 3px}
+  #tool .table-wrap {max-height:40svh}
+  #tool td,#tool th {padding:5px 3px}
+  .tool-head button {font-size:14px;padding-inline:8px}
+  #hall.compact #back {top:76px}
+}
+@media(max-width:365px) {
+  .mast .brand {font-size:13px}
+  .mast {padding-inline:8px}
+  .mast nav {gap:2px}
+  .mast .tools button {width:44px;min-height:44px;padding:4px}
+  #tool table {font-size:11px}
+  #hall.compact #control button {font-size:12px}
+}
+@media(max-height:780px) {
+  #hall.focused #dock {gap:3px;bottom:14px}
+  #hall:not(.compact) #selector {top:87px}
+  #hall:not(.compact) #back {top:88px}
+  #hall.compact.focused #dock {gap:1px;bottom:12px}
+  #hall.compact.focused #selector {top:18.5%}
+  #purpose {font-size:13px;margin:0}
+  #dock .view-controls {padding-block:0}
+}
+@media(max-height:660px) {
+  .mast {height:60px}
+  #hall.compact #back,#hall:not(.compact) #back {top:62px}
+  #hall.focused #purpose {display:none}
+  #hall.focused .rotation {display:none}
+  #hall:not(.compact) #selector {top:60px}
+  #hall:not(.compact) #selector h1 {font-size:17px}
+  #hall #selector button {width:39px;height:39px;min-height:39px}
+  #welcome {font-size:13px}
+  .navhome::after {bottom:-8px}
+  #hall.compact #selector {top:18%}
+  .mast nav button {font-size:13px}
+}

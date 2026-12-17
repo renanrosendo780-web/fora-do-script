@@ -1,5 +1,5 @@
 import {csv, compare, defaults, fields, models, readRecipe, recipe, report, rules} from './data.mjs?v=3'
-import {$, all, close, controls, esc, fmt, icon, layers, notify, panel, show, signed} from './ui.js?v=3'
+import {$, all, close, esc, fmt, icon, notify, panel, show, signed} from './ui.js?v=3'
 
 const stages = [
   ['import', 'Importar', 'Arquivos CSV', 'import'],
@@ -53,7 +53,7 @@ function commit(next) {
 }
 export function sample() { commit(run(example('estoque'))) }
 
-export function renderBench(spread) {
+export function renderBench() {
   const {changes, label, model, opts} = result
   const only = opts.steps.includes('altered-only')
   const count = changes.length
@@ -64,7 +64,6 @@ export function renderBench(spread) {
       <p id="benchStatus">${label} · ${count} ${count === 1 ? 'diferença' : 'diferenças'} · Selecione a chave para ver a origem</p>
     </div>
     <div class="workspace">
-      ${layers(stages, spread)}
       <div class="table-region">
         <div class="bar">
           <button data-action="filter" aria-pressed="${filter}">Diferenças (${count})</button>
@@ -81,7 +80,7 @@ export function renderBench(spread) {
       <button data-action="blank">Criar do zero<small>Colar ou importar CSV</small></button>
       <button data-action="failures">Bancada de falhas<small>Testar e corrigir</small></button>
     </div>
-    ${controls(spread)}`
+    `
   tables()
 }
 

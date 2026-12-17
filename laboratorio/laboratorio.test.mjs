@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from "node:fs"
 import {csv,compare,defaults,models,recipe,readRecipe,report} from './data.mjs'
 import {commands,intent} from './commands.mjs'
 import {pinching,tracker} from './gesture-math.mjs'
@@ -108,4 +109,14 @@ test('uma palma mantida durante um diálogo não reabre o painel', () => {
   assert.ok(track(palm,750).open)
   for (let t=800;t<=1600;t+=100) track(null,t,1,false)
   for (let t=1700;t<=3000;t+=100) assert.ok(!track(palm,t).open)
+})
+
+test('modo ilustrado inclui renderizações WebP em todos os estados e tamanhos', () => {
+  const scenes = ['mesa', 'hq', 'tupa', 'tupa-aberto', 'jarvis', 'jarvis-aberto', 'bancada', 'bancada-aberto']
+  for (const key of [...scenes, ...scenes.slice(1).map(k => 'mobile-' + k)]) {
+    const bytes = readFileSync(new URL('./renders/' + key + '.webp', import.meta.url))
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', key)
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', key)
+    assert.ok(bytes.length > 4096 && bytes.length < 250000, key)
+  }
 })

@@ -1,10 +1,16 @@
 # Fora do Script · Laboratório holográfico
 
-[Abra o laboratório no GitHub Pages](https://renanrosendo780-web.github.io/fora-do-script/laboratorio/). A raiz do repositório conserva a edição anterior. O laboratório usa HTML, CSS e módulos JavaScript. Dispensa instalação de pacotes.
+[Abra o laboratório no GitHub Pages](https://renanrosendo780-web.github.io/fora-do-script/laboratorio/). A raiz do repositório conserva a edição anterior. O laboratório usa HTML, CSS, JavaScript e WebGL2, com uma cópia local do Three.js (licença MIT). Não exige instalar pacotes para rodar.
+
+## Explore o laboratório
+
+Na entrada, selecione Tupã, JARVIS ou Bancada de Dados na mesa, ou abra a HQ na vitrine. A cena é renderizada a partir de malhas com volume, materiais, luzes, profundidade e peças separadas. Arraste um modelo ou use os controles para girar. Na visão de projeto, altere a separação com o controle deslizante, **Montado**, **Desmontado** ou a pinça. Selecione uma peça para acessar sua função. Os recursos da bancada só aparecem depois de abrir a ferramenta. No celular, as setas trocam o holograma central.
+
+Sem WebGL2, o laboratório mostra imagens renderizadas dos mesmos modelos. A rotação fica indisponível, mas a seleção, os dois estados visuais, os botões das peças e o acesso às ferramentas são preservados.
 
 ## Primeiro teste em menos de um minuto
 
-1. Selecione **Usar modelo → Comparação de estoque → Prévia e colunas**. As duas fontes fictícias são editáveis.
+1. Na mesa, abra **Bancada de Dados → Abrir ferramenta**, depois selecione **Usar modelo → Comparação de estoque → Prévia e colunas**. As duas fontes fictícias são editáveis.
 2. Confira a chave `id` e o valor `quantidade` dos dois lados. Selecione **Executar comparação**.
 3. Abra **#1026**. O Raio-X mostra os dois registros de origem e a diferença de 15 menos 18, ou seja, −3.
 4. Em **Exportar**, baixe o CSV com os resultados ou a receita JSON para repetir a comparação.
@@ -42,7 +48,7 @@ A voz requer permissão e reconhecimento local de português do Brasil já dispo
 
 Em **Ativar gestos**, leia as instruções e escolha **Ativar câmera**. O MediaPipe e seu modelo de mãos são baixados sob demanda. O vídeo é processado no dispositivo. Mantenha a palma aberta por cerca de 750 ms para abrir os comandos, depois abaixe a mão. Para controlar as camadas, feche a pinça entre polegar e indicador por um instante e afaste os dedos gradualmente. Junte-os para remontar. Desligue em **Desligar gestos** ou saia da aba.
 
-Sem câmera, use a barra de camadas, as setas do teclado e os botões **Montado** e **Desmontado**. As setas também trocam de projeto quando uma aba está selecionada. Os atalhos de 1 a 5 seguem a navegação superior. **Esc** fecha o painel.
+Sem câmera, use a barra de camadas, as setas do teclado e os botões **Montado** e **Desmontado**. Com foco no canvas ou no título, as setas trocam de projeto ou giram o holograma. As teclas 1 a 5 navegam para a mesa, projetos, sobre, resultados e contato. **Esc** fecha o painel.
 
 ## Rodar e testar
 
@@ -60,4 +66,4 @@ Com Node.js recente, rode os testes de CSV, receitas, comandos e gestos.
 node --test laboratorio/laboratorio.test.mjs
 ```
 
-Para reverter esta atualização, use `git revert` com o identificador do commit da atualização, revise o diff e execute os testes antes de publicar. A versão anterior do laboratório está no commit `00ed9a442213fce0dcb0c2c95684f249d9259b44`.
+Para reverter esta atualização, use `git revert` com o identificador do commit da atualização, revise o diff e execute os testes antes de publicar. A versão anterior do laboratório está no commit `6ff398eb90467ba6863a18db8d384c323d155326`.
