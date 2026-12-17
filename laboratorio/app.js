@@ -1,90 +1,237 @@
-import {csv,compare,report,recipe,sampleLeft,sampleRight} from './data.mjs';
-const $=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n===null||n===undefined?'—':new Intl.NumberFormat('pt-BR').format(n);
-const dlg=$('#popup'),body=$('#dialogBody'),title=$('#dialogTitle'),content=$('#panelContent'),notice=$('#notice');
-const defaults={format:'fora-workflow/1',ka:'id',qa:'quantidade',kb:'id',qb:'quantidade',steps:['trim']};
-let project='bancada',left,right,rows=[],opts={...defaults},sample=true,error='',filter=false,term='',spread=0,hq=0,previousFocus;
-const comicPages=['assets/hq-capa.webp','assets/hq-pagina-1.webp','assets/hq-pagina-2.webp','assets/hq-pagina-3.webp','assets/hq-pagina-4.webp'];
-const projects={
- bancada:{parts:['Arquivos','Regras','Raio-X','Relatório'],desc:['Escolha ou troque os arquivos sem enviar nada.','Configure a chave, quantidade e regras de comparação.','Confira as duas linhas que originaram a diferença.','Baixe um CSV ou guarde as regras como receita.']},
- tupa:{title:'TUPÃ • Plataforma de estudos',intro:'Estude em blocos curtos e use os erros pra decidir o que revisar. Esta é uma amostra com conteúdo público, sem conexão com a alfa privada.',parts:['Treino','Caderno de erros','Progresso'],desc:['Resolva uma questão de probabilidade.','Veja por que a resposta funciona e o que revisar.','Conheça o fluxo de treino, revisão e nova tentativa.']},
- jarvis:{title:'JARVIS • Assistente & Automação',intro:'Duas frentes: os Atalhos de iPhone que o Renan criou e o Jarvis, assistente de IA com quem ele trabalha no ChatGPT. A demo abaixo não acessa nem o iPhone nem o assistente pessoal.',parts:['Entrada','Atalhos','Saída'],desc:['Escolha um exemplo sem enviar dados pessoais.','A rotina demonstra como as informações poderiam ser organizadas.','Veja o resumo resultante e o próximo passo.']}
-};
-function loadSample(fault=false){left=csv(sampleLeft+(fault?'\n#1026,Duplicado,1':''));right=csv(sampleRight);opts={...defaults,steps:[...defaults.steps]};sample=true;updateRows()}
-function updateRows(){try{rows=left&&right?compare(left,right,opts):[];error=''}catch(e){rows=[];error=e.message}return !error}
-function show(name,html){if(!dlg.open)previousFocus=document.activeElement;title.textContent=name;body.innerHTML=html;if(!dlg.open)dlg.showModal();$('#close').focus()}
-function close(){if(dlg.open)dlg.close()}
-dlg.addEventListener('close',()=>{if(previousFocus?.isConnected)previousFocus.focus()});
-$('#close').onclick=close;
-dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
-function setProject(p){if(!projects[p])return;project=p;term='';filter=false;spread=0;qa('[data-project]').forEach(b=>{const a=b.dataset.project===p;b.setAttribute('aria-selected',a);b.tabIndex=a?0:-1});$('#projectPanel').setAttribute('aria-labelledby','tab-'+p);render()}
-function spanControls(){return '<label class="view-controls">Montado <input id="spread" type="range" min="0" max="100" value="'+spread+'" aria-label="Separação das partes"> Desmontado</label>'}
-function parts(cls=''){return '<div class="layers '+cls+'" style="--spread:'+(spread/100)+'">'+projects[project].parts.map((p,i)=>'<button class="layer" style="--x:'+((i-(projects[project].parts.length-1)/2)*3)+'" data-part="'+i+'">'+esc(p)+'</button>').join('')+'</div>'}
-function render(){if(project!=='bancada'){let p=projects[project];content.innerHTML='<div class="head"><h2>'+esc(p.title)+'</h2></div><p class="project-copy">'+esc(p.intro)+'</p>'+parts()+'<p class="active-part" id="partText">Selecione uma parte para conhecer o projeto.</p><div class="actions"><button class="primary" data-action="project-demo">Experimentar demonstração</button></div>'+spanControls();return}
- const count=rows.filter(x=>x.kind!=='Igual').length;
- content.innerHTML='<div class="head"><h2>BANCADA DE DADOS • Sistema de Conciliação de Estoques &amp; Auditoria</h2><p id="benchStatus">Módulo: Comparação de arquivos · '+(sample?'Dados de exemplo':'Arquivos locais')+' · '+count+' '+(count===1?'divergência':'divergências')+'</p></div>'+parts('data-explode'+(spread?' on':''))+'<div class="table-region"><div class="bar"><button data-action="filter" aria-pressed="'+filter+'">Ver divergências ('+count+')</button><button data-action="all" aria-pressed="'+!filter+'">Todos os itens</button><input type="search" id="search" placeholder="Buscar…" aria-label="Buscar por item ou código" value="'+esc(term)+'"></div>'+(error?'<p class="error" role="alert">'+esc(error)+'</p>':'')+'<div class="tables" id="benchTables"></div></div><div class="pipe"><button class="lit" data-action="import">Importar<small>.csv · 01</small></button><button data-action="compare">Comparar<small>Chave ID · 02</small></button><button data-action="review">Revisar<small>Conflitos · 03</small></button><button data-action="export">Exportar<small>.csv / receita · 04</small></button></div><div class="actions"><button class="primary" data-action="model">Usar modelo<small>Carregar exemplo padrão</small></button><button data-action="blank">Criar do zero<small>Iniciar novo fluxo</small></button></div>'+spanControls();tables();
+import {$, all, body, close, dialog, esc, notify, panel, show} from './ui.js?v=3'
+import {action, benchClick, initBench, renderBench, sample} from './bench.js?v=3'
+import {commands, intent} from './commands.mjs?v=3'
+import {projectClick, renderProject} from './projects.js?v=3'
+
+let project, spread = 0, mic, camera
+
+function selectProject(key) {
+  project = key
+  all('[data-project]').forEach(b => {
+    const active = b.dataset.project === project
+    b.setAttribute('aria-selected', active)
+    b.tabIndex = active ? 0 : -1
+  })
+  $('#projectPanel').setAttribute('aria-labelledby','tab-' + key)
+  if (key === 'bancada') renderBench(0)
+  else renderProject(key, 0)
+  setSpread(0)
 }
-function tables(){let out=$('#benchTables');if(!out)return;const match=rows.filter(r=>(!filter||r.kind!=='Igual')&&((r.name+' '+r.id).toLocaleLowerCase().includes(term.toLocaleLowerCase())));out.innerHTML=['Estoque Matriz (Sistema ERP)','Estoque Filial (Inventário Físico)'].map((h,i)=>'<section><h3>'+h+'</h3><div class="table-wrap"><table aria-label="'+h+'"><thead><tr><th>ID</th><th>Produto</th><th>Qtd.</th><th>Dif.</th><th>Status</th></tr></thead><tbody>'+(match.map(r=>'<tr class="'+(r.kind==='Igual'?'':'diff')+'"><td><button class="inspect" data-inspect="'+esc(r.id)+'" aria-label="Raio-X de '+esc(r.id)+'">'+esc(r.id)+'</button></td><td>'+esc(r.name)+'</td><td>'+fmt(i?r.new:r.old)+'</td><td>'+fmt(r.delta)+'</td><td>'+(r.kind==='Igual'?'<span class="ok">Ok</span>':'<mark>'+esc(r.kind)+'</mark>')+'</td></tr>').join('')||'<tr><td colspan="5">Nenhum item para mostrar.</td></tr>')+'</tbody></table></div></section>').join('')}
-const stageAction=['import','compare','review','export'];
-function action(a){switch(a){
- case 'import':show('Importar planilhas',importForm());break;
- case 'blank':left=right=null;rows=[];error='';sample=false;opts={...defaults,steps:[],ka:'',kb:'',qa:'',qb:''};render();show('Criar fluxo do zero',importForm());break;
- case 'model':loadSample();render();announce('Modelo de estoque fictício carregado.');break;
- case 'compare':show('Comparar e configurar regras',left&&right?mapForm():importForm());break;
- case 'review':filter=true;render();show('Revisar divergências',rows.some(r=>r.kind!=='Igual')?'<p>Abra o Raio-X de um item para ver seus registros de origem.</p><ul>'+rows.filter(r=>r.kind!=='Igual').map(r=>'<li><button data-inspect="'+esc(r.id)+'">'+esc(r.id+' · '+r.name+' · '+r.kind)+'</button></li>').join('')+'</ul>':'<p>Nenhuma divergência disponível. Primeiro compare dois arquivos válidos.</p>');break;
- case 'export':show('Exportar', '<p>O relatório contém os itens comparados. A receita guarda somente o mapeamento e as regras, nunca as linhas carregadas.</p><div class="inline"><button data-download="csv" '+(!rows.length?'disabled':'')+'>Baixar relatório CSV</button><button data-download="recipe" '+(!opts.ka||!opts.kb?'disabled':'')+'>Baixar receita</button></div>');break;
- case 'filter':filter=true;render();break;
- case 'all':filter=false;render();break;
- case 'project-demo':demo();break;
-}}
-function announce(t){notice.textContent=t}
-function importForm(){return '<p>Escolha dois CSVs. O processamento acontece neste navegador; os arquivos não são enviados. Limite de 5 MB por arquivo.</p><form id="importForm"><div class="cols"><label>Matriz<input name="a" type="file" accept=".csv,.tsv,text/csv" required></label><label>Filial<input name="b" type="file" accept=".csv,.tsv,text/csv" required></label></div><label>Receita salva (opcional)<input name="rec" type="file" accept=".json,application/json"></label><div class="inline"><button type="submit">Ler planilhas</button><button type="button" data-dialog="lab">Ver opções de demonstração</button></div><p class="error" data-error role="alert"></p></form>'}
-function pick(t,n,value,label){return '<label>'+label+'<select name="'+n+'" required><option value="">Escolher coluna</option>'+t.headers.map(h=>'<option '+(h===value?'selected':'')+' value="'+esc(h)+'">'+esc(h)+'</option>').join('')+'</select></label>'}
-function mapForm(){return '<p>Escolha o código e a quantidade em cada arquivo. Você pode ligar ou desligar cada regra antes de executar.</p><form id="mapForm"><div class="cols"><div>'+pick(left,'ka',opts.ka,'Código da matriz')+pick(left,'qa',opts.qa,'Quantidade da matriz')+'</div><div>'+pick(right,'kb',opts.kb,'Código da filial')+pick(right,'qb',opts.qb,'Quantidade da filial')+'</div></div><fieldset><legend>Blocos da automação</legend>'+[['trim','Remover espaços dos códigos'],['uppercase','Padronizar códigos em maiúsculas'],['altered-only','Manter somente divergências']].map(([k,t])=>'<label><input type="checkbox" name="steps" value="'+k+'" '+(opts.steps.includes(k)?'checked':'')+'> '+t+'</label>').join('')+'</fieldset><button type="submit">Executar comparação</button><p class="error" data-error role="alert"></p></form>'}
-function download(file,data,type){let url=URL.createObjectURL(new Blob([data],{type}));let a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function record(r){return r?'<dl>'+Object.entries(r).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>':'<p>Nenhum registro deste lado.</p>'}
-function inspect(id){let r=rows.find(x=>x.id===id);if(r)show('Raio-X · '+id,'<p>'+esc(r.name)+' · '+esc(r.kind)+' · diferença: '+fmt(r.delta)+'</p><div class="cols"><section><h3>Registro da matriz</h3>'+record(r.a)+'</section><section><h3>Registro da filial</h3>'+record(r.b)+'</section></div>')}
-function demo(){if(project==='tupa')show('Tupã · Questão de exemplo','<p>Uma moeda equilibrada é lançada duas vezes. Qual a chance de sair cara nas duas?</p><div class="inline"><button data-answer="false">50%</button><button data-answer="true">25%</button><button data-answer="false">75%</button></div><p id="answer" role="status"></p>');
- else show('JARVIS · Rotina demonstrativa','<p>Veja uma simulação local de uma rotina inspirada nos atalhos de iPhone do Renan. Não é uma conta conectada.</p><div class="inline"><button data-answer="morning">Simular rotina da manhã</button><button data-answer="weekly">Simular revisão semanal</button></div><p id="answer" role="status"></p>')}
-function comic(){show('Vitrine · Fora do Script','<img class="comic-page" src="'+comicPages[hq]+'" alt="'+(hq?'Página '+hq+' da HQ':'Capa da HQ Fora do Script')+'"><div class="inline"><button data-hq="-1" '+(!hq?'disabled':'')+'>Anterior</button><span>'+(!hq?'Capa':'Página '+hq)+'</span><button data-hq="1" '+(hq===comicPages.length-1?'disabled':'')+'>Próxima</button></div>')}
-function dialog(which){switch(which){
- case 'lab':show('Laboratório','<p>Experimente com dados fictícios ou trabalhe nos seus arquivos. Não é necessário cadastro.</p><div class="inline"><button data-lab="demo">Carregar exemplo</button><button data-lab="fault">Simular código duplicado</button><button data-action="import">Selecionar meus CSVs</button></div>');break;
- case 'sobre':show('Sobre mim','<p>Sou Renan Rosendo. Desenvolvo interfaces web, automações e ferramentas de estudo. Uso HTML, CSS, JavaScript e Node.js para transformar ideias em projetos que dá pra testar.</p>');break;
- case 'resultados':show('Resultados &amp; projetos','<ul><li>Bancada: comparação e exportação local de dois CSVs.</li><li>Tupã: práticas de estudo e revisão.</li><li>JARVIS: rotinas e atalhos do iPhone, além da colaboração com o assistente no ChatGPT.</li><li>Fora do Script: experiência visual e HQ autoral.</li></ul><p>O laboratório não exibe dados de usuários do Tupã.</p>');break;
- case 'contato':show('Contato','<p>Acompanhe o trabalho de Renan ou abra o repositório público do portfólio.</p><p><a href="https://github.com/renanrosendo780-web" target="_blank" rel="noopener">Perfil no GitHub</a> · <a href="https://github.com/renanrosendo780-web/fora-do-script" target="_blank" rel="noopener">Código do Fora do Script</a></p>');break;
- case 'hq':hq=0;comic();break;
- case 'comandos':show('Painel de comandos','<p>Experimente “abrir HQ”, “mostrar projetos” ou “testar a bancada”. O microfone é opcional e só é ativado quando o português puder ser reconhecido no aparelho.</p><form id="commandForm"><label>Comando<input name="cmd" placeholder="Ex.: abrir a HQ"></label><div class="inline"><button type="submit">Executar</button><button id="voice" type="button">Falar comando</button></div><p id="cmdStatus" role="status"></p></form>');break;}}
-function command(raw){let t=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^jarvis /,'');if(['abrir hq','abrir a hq','ver hq'].includes(t)){dialog('hq');return}if(['mostrar projetos','abrir projetos','projetos'].includes(t)){close();$('#projetos').scrollIntoView();return}if(['testar a bancada','testar bancada','testar a bancada com dados de exemplo'].includes(t)){setProject('bancada');loadSample();render();close();return}if(['abrir tupa','mostrar tupa'].includes(t)){setProject('tupa');close();return}if(['abrir jarvis','mostrar jarvis'].includes(t)){setProject('jarvis');close();return}$('#cmdStatus').textContent='Comando não reconhecido. Tente “abrir a HQ”.'}
-let recognizer=null;
-async function voice(){const status=$('#cmdStatus');const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(recognizer){recognizer.abort();recognizer=null;status.textContent='Microfone desligado.';return}
- if(!R||!R.available||!('processLocally' in R.prototype)){status.textContent='Reconhecimento local indisponível. Use o comando digitado.';return}
- try{if(await R.available({langs:['pt-BR'],processLocally:true})!=='available'||!dlg.open||!status.isConnected){if(status.isConnected)status.textContent='Português local indisponível. Use o comando digitado.';return}
- const r=new R();recognizer=r;r.lang='pt-BR';r.processLocally=true;r.continuous=false;r.onstart=()=>{if(status.isConnected)status.textContent='Ouvindo…'};r.onresult=e=>{if(status.isConnected)command(e.results[0][0].transcript)};r.onend=()=>{if(recognizer===r)recognizer=null;if(status.isConnected&&status.textContent==='Ouvindo…')status.textContent='Microfone desligado.'};r.onerror=()=>{if(status.isConnected)status.textContent='Não foi possível ouvir. Você pode digitar.'};r.start()}catch{status.textContent='Não foi possível usar a voz local.'}}
-dlg.addEventListener('close',()=>{recognizer?.abort();recognizer=null});
-function setSpread(value){spread=Math.max(0,Math.min(100,Number(value)||0));const layer=$('.layers',content);if(layer){layer.style.setProperty('--spread',spread/100);if(project==='bancada')layer.classList.toggle('on',spread>0)}const s=$('#spread');if(s)s.value=spread}
-let gestures=null, enabling=false;
-$('#gesture').onclick=async()=>{if(enabling)return;const b=$('#gesture'),s=$('#gestureState');if(gestures){gestures();gestures=null;b.setAttribute('aria-pressed','false');s.textContent='Câmera desligada';return}
- try{enabling=true;b.disabled=true;s.textContent='Carregando…';const m=await import('./gestures.js');gestures=await m.start({setSpread,active:()=>!dlg.open&&$('#spread')?.getBoundingClientRect().top<window.innerHeight,openInterface:()=>{if(!dlg.open)dialog('comandos')},notice:announce});s.textContent='Pinça ativa';announce('Sustente a palma para abrir os comandos. Afaste os dedos para separar as peças.');b.setAttribute('aria-pressed','true')}catch(e){s.textContent='Indisponível';announce(e.message);show('Gestos indisponíveis','<p>'+esc(e.message)+'</p><p>Use o controle Montado / Desmontado, o teclado ou toque.</p>')}finally{b.disabled=false;enabling=false}};
-window.addEventListener('pagehide',()=>{gestures?.();gestures=null});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.project)setProject(d.project);
- if(d.action)action(d.action);
- if(d.dialog)dialog(d.dialog);
- if(d.inspect!==undefined)inspect(d.inspect);
- if(d.part!==undefined){let i=+d.part;if(project==='bancada')action(stageAction[i]);else $('#partText').textContent=projects[project].desc[i]}
- if(d.hq){hq=Math.min(comicPages.length-1,Math.max(0,hq+Number(d.hq)));comic()}
- if(d.lab){setProject('bancada');loadSample(d.lab==='fault');render();close()}
- if(d.download==='csv')download('fora-script-conciliacao.csv',report(rows),'text/csv;charset=utf-8');
- if(d.download==='recipe')download('fora-script-receita.json',JSON.stringify(recipe(opts),null,2),'application/json');
- if(d.answer!==undefined){let out=$('#answer');if(out)out.textContent=({true:'Certo! 1/2 × 1/2 = 1/4 (25%).',false:'Tente de novo: os lançamentos são independentes.',morning:'Entrada: agenda fictícia → Atalho: prioriza compromissos → Saída: revisar o projeto às 10h.',weekly:'Entrada: três pendências fictícias → organiza por prazo → Saída: revisar primeiro a entrega de segunda.'})[d.answer]}
- if(b.id==='voice')voice();
-});
-document.addEventListener('input',e=>{if(e.target.id==='search'){term=e.target.value;tables()}if(e.target.id==='spread')setSpread(e.target.value)});
-document.addEventListener('keydown',e=>{let el=e.target.closest('[role=tab]');if(el&&['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();let t=qa('[role=tab]'),i=t.indexOf(el);i=e.key==='Home'?0:e.key==='End'?t.length-1:(i+(e.key==='ArrowRight'?1:-1)+t.length)%t.length;t[i].click();t[i].focus()}if(e.ctrlKey||e.metaKey||e.altKey||dlg.open||e.target.closest('input,button,a,select'))return;if(e.key==='1')$('#projetos').scrollIntoView();if(e.key==='2')dialog('lab');if(e.key==='3')dialog('sobre');if(e.key==='4')dialog('resultados');if(e.key==='5')dialog('contato')});
-document.addEventListener('submit',async e=>{e.preventDefault();let form=e.target, fd=new FormData(form),err=$('[data-error]',form);
- try{if(form.id==='importForm'){const a=fd.get('a'),b=fd.get('b'),re=fd.get('rec');if(!a.size||!b.size||a.size>5000000||b.size>5000000)throw Error('Escolha dois CSVs de até 5 MB.');const l=csv(await a.text()),r=csv(await b.text());let recipeOpts=re?.size?(re.size<=32768?recipe(JSON.parse(await re.text())):null):null;if(re?.size&&!recipeOpts)throw Error('Receita muito grande.');left=l;right=r;sample=false;rows=[];opts=recipeOpts||{...defaults,steps:['trim']};show('Configurar comparação',mapForm())}
- if(form.id==='mapForm'){opts=recipe({format:defaults.format,ka:fd.get('ka'),qa:fd.get('qa'),kb:fd.get('kb'),qb:fd.get('qb'),steps:fd.getAll('steps')});if(!updateRows())throw Error(error);render();close();announce('Comparação concluída.')}
- if(form.id==='commandForm')command(String(fd.get('cmd')||''));}catch(e){if(err)err.textContent=e.message}});
-loadSample();setProject('bancada');
+initBench(selectProject)
+selectProject('bancada')
+
+function setSpread(value) {
+  spread = Math.max(0, Math.min(100, Number(value) || 0))
+  panel.classList.toggle('expanded',spread > 0)
+  $('.layers',panel).style.setProperty('--spread', spread / 100)
+  $('#spread').value = spread
+  $('#percent').textContent = spread + '%'
+}
+$('#projetos').addEventListener('input', e => { if (e.target.id === 'spread') setSpread(e.target.value) })
+
+async function readComic(step) {
+  if (!step) show('Vitrine', '<p>Carregando a HQ…</p>')
+  const current = body.firstElementChild
+  try {
+    const {comic} = await import('./hq.js?v=3')
+    if (dialog.open && current === body.firstElementChild) comic(step)
+  } catch {
+    if (dialog.open && current === body.firstElementChild) show('Vitrine', '<p>Confira a conexão e tente abrir a HQ novamente.</p>')
+  }
+}
+
+function open(which) {
+  switch (which) {
+    case 'lab': action('lab'); break
+    case 'sobre':
+      show('Sobre mim', `<p>Sou Renan Rosendo. Trabalho com desenvolvimento web, automação e IA aplicada. Criei o Fora do Script para você experimentar as ferramentas e conhecer minha história em quadrinhos.</p>
+        <div class="inline"><button data-dialog="hq">Ler a HQ</button><button data-dialog="contato">Contato</button></div>`)
+      break
+    case 'resultados':
+      show('Resultados e projetos', `<div class="choices">
+        <button data-jump="bancada"><b>Bancada de Dados</b>Compare dois arquivos, confira a origem de cada diferença e exporte o resultado.</button>
+        <button data-jump="tupa"><b>Tupã · Em desenvolvimento</b>Treino e revisão com perguntas de exemplo.</button>
+        <button data-jump="jarvis"><b>JARVIS · Demonstração</b>Simule uma rotina de organização de tarefas.</button>
+        <button data-dialog="hq"><b>Fora do Script</b>Leia as páginas da HQ autoral.</button></div>`)
+      break
+    case 'contato':
+      show('Contato', `<p>Acompanhe o trabalho de Renan Rosendo no GitHub.</p><div class="inline">
+        <a href="https://github.com/renanrosendo780-web" target="_blank" rel="noopener">Perfil do Renan ↗︎</a>
+        <a href="https://github.com/renanrosendo780-web/fora-do-script" target="_blank" rel="noopener">Código do portfólio ↗︎</a></div>`)
+      break
+    case 'hq': readComic(0); break
+    case 'comandos':
+      show('Painel de comandos', `<p>Digite, toque ou fale. O prefixo “Jarvis” é opcional.</p>
+        <form id="commandForm">
+          <label>Comando<input name="cmd" placeholder="Jarvis, abrir a HQ" autocomplete="off" maxlength="160"></label>
+          <div class="inline"><button type="submit" class="primary">Executar</button>
+            <button id="voice" type="button" aria-pressed="false">Falar comando</button></div>
+          <p id="cmdStatus" role="status">O microfone só liga ao pedir, com permissão e voz local em português. Uma frase por vez.</p>
+        </form>
+        <div class="suggestions">${commands.map(([k,name]) =>
+          `<button data-command="${k}">${name}</button>`).join('')}</div>
+        <p class="muted">Use a barra de camadas com toque ou setas. A palma aberta chama este painel.</p>
+        <button data-dialog="gestos">Como usar gestos</button>`)
+      $('#commandForm').onsubmit = e => { e.preventDefault(); execute(intent(e.target.elements.cmd.value)) }
+      if (matchMedia('(pointer:fine)').matches) $('#commandForm input').focus()
+      break
+    case 'gestos':
+      show('Controle por gestos', `<ol class="steps">
+        <li>Mostre a palma aberta por 750 ms para chamar o painel de comandos. Abaixe a mão antes de repetir.</li>
+        <li>Com o painel fechado, junte o polegar e o indicador por um instante. Afaste os dedos para abrir as camadas.</li>
+        <li>Varie a distância ou feche a pinça para remontar. Você também pode usar a barra, o toque ou as setas.</li></ol>
+        <p>A câmera é opcional. O detector é baixado ao ativar. Os quadros são processados no aparelho. Sair da aba desliga a câmera.</p>
+        <button class="primary" id="enableCamera">${camera ? 'Desligar gestos' : 'Ativar câmera'}</button>`)
+      break
+  }
+}
+
+function focusTable() {
+  $('#projetos').scrollIntoView({block:'start'})
+  $('#tab-' + project).focus({preventScroll:true})
+}
+function execute(key) {
+  stopVoice()
+  switch (key) {
+    case 'hq': open('hq'); break
+    case 'tupa':
+    case 'jarvis': close(); selectProject(key); focusTable(); break
+    case 'sample': sample(); focusTable(); break
+    case 'model':
+    case 'failures':
+    case 'review':
+    case 'inspect': action(key); break
+    case 'projects': close(); focusTable(); break
+    case 'split': close(); setSpread(100); focusTable(); break
+    case 'join':
+    case 'table': close(); setSpread(0); focusTable(); break
+    case 'close': close(); break
+    default:
+      $('#cmdStatus').textContent = 'Comando não reconhecido. Tente “abrir a HQ” ou escolha uma opção abaixo.'
+      $('#commandForm input').focus()
+  }
+}
+
+function stopVoice(message = 'Microfone desligado.') {
+  if (!mic) return
+  const current = mic
+  mic = null
+  current.abort()
+  if ($('#voice')) {
+    $('#voice').textContent = 'Falar comando'
+    $('#voice').setAttribute('aria-pressed','false')
+    $('#cmdStatus').textContent = message
+  }
+}
+async function toggleVoice() {
+  if (mic) { stopVoice(); return }
+  const session = mic = new AbortController()
+  const status = msg => { if (mic === session) $('#cmdStatus').textContent = msg }
+  const finish = (msg, text) => {
+    if (mic !== session) return
+    stopVoice(msg)
+    if (text && dialog.open && !document.hidden) execute(intent(text))
+  }
+  $('#voice').textContent = 'Interromper'
+  $('#voice').setAttribute('aria-pressed','true')
+  status('Verificando voz local…')
+  const timer = setTimeout(() => finish('Tempo esgotado. Microfone desligado.'),15000)
+  session.signal.addEventListener('abort', () => clearTimeout(timer), {once:true})
+  try {
+    const {listen} = await import('./voice.js?v=3')
+    await listen({signal:session.signal,status,finish})
+  } catch { finish('Voz indisponível. Digite ou escolha um comando.') }
+}
+dialog.addEventListener('panelchange', () => stopVoice())
+window.addEventListener('blur', () => stopVoice())
+
+function stopCamera() {
+  if (!camera) return
+  camera.abort()
+  camera = null
+  $('#gestureLabel').textContent = 'Ativar gestos'
+  $('#gestureState').textContent = 'Câmera desligada'
+  $('#gesture').setAttribute('aria-pressed','false')
+  $('#stopCamera').hidden = true
+  if ($('#enableCamera')) $('#enableCamera').textContent = 'Ativar câmera'
+}
+async function toggleCamera() {
+  if (camera) { stopCamera(); return }
+  const session = camera = new AbortController()
+  const status = text => {
+    if (camera === session && $('#gestureState').textContent !== text) $('#gestureState').textContent = text
+  }
+  const fail = message => {
+    if (camera !== session) return
+    stopCamera()
+    const fallback = ' Use o controle de camadas com toque, mouse ou teclado.'
+    if (dialog.open) {
+      const info = document.createElement('p')
+      info.setAttribute('role','alert')
+      info.textContent = message + fallback
+      body.append(info)
+    } else show('Gestos indisponíveis', '<p>' + esc(message) + fallback + '</p>')
+  }
+  $('#gestureLabel').textContent = 'Desligar gestos'
+  $('#gesture').setAttribute('aria-pressed','true')
+  $('#stopCamera').hidden = false
+  status('Iniciando…')
+  const timer = setTimeout(() => fail('Tempo de ativação esgotado.'),90000)
+  session.signal.addEventListener('abort', () => clearTimeout(timer), {once:true})
+  try {
+    const {start} = await import('./gestures.js?v=3')
+    await start({
+      signal:session.signal, status, fail, setSpread,
+      openInterface:() => open('comandos'),
+      active:() => !dialog.open && !document.hidden && panel.getBoundingClientRect().bottom > 0
+    })
+    if (camera === session) notify('Câmera ativa. Junte os dedos para iniciar a pinça ou mostre a palma por 750 ms.')
+  } catch (error) { fail(error.message.startsWith('Failed') ? 'Não foi possível carregar os gestos.' : error.message) }
+  finally { clearTimeout(timer) }
+}
+function stopDevices() { stopVoice(); stopCamera() }
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopDevices() })
+window.addEventListener('pagehide', stopDevices)
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button')
+  if (!b || b.disabled) return
+  const d = b.dataset
+  if (d.project) selectProject(d.project)
+  if (d.jump) { close(); selectProject(d.jump); focusTable() }
+  if (d.dialog) open(d.dialog)
+  if (d.command) execute(d.command)
+  if (d.spread !== undefined) setSpread(d.spread)
+  if (d.hq) readComic(Number(d.hq))
+  if (d.action) action(d.action)
+  if (d.part && project === 'bancada') action(d.part)
+  benchClick(d)
+  projectClick(d)
+  if (b.id === 'gesture') camera ? stopCamera() : open('gestos')
+  if (b.id === 'enableCamera') { close(); toggleCamera() }
+  if (b.id === 'stopCamera') stopCamera()
+  if (b.id === 'voice') toggleVoice()
+})
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea,[contenteditable]')) return
+  if (dialog.open) {
+    if ($('.comic-page') && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+      e.preventDefault()
+      readComic(e.key === 'ArrowLeft' ? -1 : 1)
+    }
+    return
+  }
+  const tab = e.target.closest('[role=tab]')
+  if (tab && ['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) {
+    e.preventDefault()
+    const tabs = all('[role=tab]')
+    const i = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 :
+      (tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+    tabs[i].click()
+    tabs[i].focus()
+    return
+  }
+  if (e.key === '1') focusTable()
+  const target = {'2':'lab','3':'sobre','4':'resultados','5':'contato','/':'comandos'}[e.key]
+  if (target) { e.preventDefault(); open(target) }
+})

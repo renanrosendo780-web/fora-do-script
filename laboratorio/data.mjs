@@ -1,28 +1,188 @@
-export function csv(raw){
- const s=raw.replace(/^\uFEFF/,'');const line=s.split(/\r?\n/,1)[0].replace(/"(?:[^"]|"")*"/g,'');
- const delim=[';',',','\t'].sort((a,b)=>line.split(b).length-line.split(a).length)[0];
- const records=[];let row=[],value='',quoted=false,closed=false;
- function field(){row.push(value);value='';closed=false}
- function record(){field();if(row.some(v=>v.trim()))records.push(row);row=[]}
- for(let i=0;i<s.length;i++){const ch=s[i];if(quoted){if(ch==='"'){if(s[i+1]==='"'){value+='"';i++}else{quoted=false;closed=true}}else value+=ch;continue}
- if(ch===delim){field();continue}if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;record();continue}
- if(ch==='"'&&!value&&!closed){quoted=true;continue}if(closed||ch==='"')throw Error('Aspas inválidas no CSV.');value+=ch}
- if(quoted)throw Error('CSV com aspas abertas.');if(row.length||value||closed)record();
- const headers=(records.shift()||[]).map(x=>x.trim());if(headers.length<2||headers.some(x=>!x)||new Set(headers).size!==headers.length)throw Error('Cabeçalho inválido ou duplicado.');
- const rows=records.map((r,i)=>{if(r.length!==headers.length)throw Error('Quantidade de colunas incorreta no registro '+(i+2)+'.');return Object.fromEntries(headers.map((h,j)=>[h,r[j]]))});
- if(!rows.length)throw Error('O CSV não tem registros.');return {headers,rows};
+// O parser mantém o número do registro, inclusive após uma linha em branco.
+export function csv(raw, source = 'CSV') {
+  function fail(message) { throw new Error(source + ' • ' + message) }
+  const s = raw.replace(/^\uFEFF/, '')
+  if (s.includes('\u0000') || s.includes('\uFFFD')) fail('Salve o arquivo em UTF-8 e tente novamente.')
+  const head = s.split(/[\r\n]/, 1)[0].replace(/"(?:[^"]|"")*"/g, '')
+  const delim = [';', ',', '\t'].sort((a, b) => head.split(b).length - head.split(a).length)[0]
+  const rows = [], numbers = []
+  let headers, row = [], value = '', quoted = false, closed = false, number = 1
+  function field() {
+    if (row.length >= 200) fail('Mantenha até 200 colunas por arquivo.')
+    row.push(value)
+    value = ''
+    closed = false
+  }
+  function record() {
+    field()
+    if (row.length > 1 || row[0].trim()) {
+      if (!headers) {
+        headers = row.map(x => x.trim())
+        if (headers.length < 2 || headers.some(h => !h || h.length > 200) || new Set(headers).size !== headers.length) {
+          fail('Use pelo menos dois cabeçalhos distintos com 1 a 200 caracteres cada.')
+        }
+      } else {
+        if (row.length !== headers.length) {
+          fail('Registro ' + number + ' com ' + row.length + ' campos. Confira os separadores e preencha as ' + headers.length + ' colunas.')
+        }
+        if (rows.length >= 50000 || (rows.length + 1) * headers.length > 500000) {
+          fail('Divida o CSV em partes de até 50 mil registros e 500 mil células.')
+        }
+        rows.push(Object.fromEntries(headers.map((key, i) => [key, row[i]])))
+        numbers.push(number)
+      }
+    }
+    number++
+    row = []
+  }
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i]
+    if (quoted) {
+      if (ch !== '"') value += ch
+      else if (s[i + 1] === '"') { value += '"'; i++ }
+      else { quoted = false; closed = true }
+      continue
+    }
+    if (ch === delim) { field(); continue }
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && s[i + 1] === '\n') i++
+      record()
+      continue
+    }
+    if (ch === '"' && !value && !closed) { quoted = true; continue }
+    if (closed || ch === '"') fail('Confira as aspas no registro ' + number + '.')
+    value += ch
+  }
+  if (quoted) fail('Feche as aspas no registro ' + number + '.')
+  if (row.length || value || closed) record()
+  if (!rows.length) fail('Inclua o cabeçalho e pelo menos um registro.')
+  return { headers, rows, numbers }
 }
-const allowed=['trim','uppercase','altered-only'];
-export function recipe(o){if(!o||o.format!=='fora-workflow/1'||!Array.isArray(o.steps)||o.steps.some(x=>!allowed.includes(x)))throw Error('Receita incompatível.');let r={format:o.format,steps:[...new Set(o.steps)]};for(let k of ['ka','qa','kb','qb']){if(typeof o[k]!=='string'||o[k].length>200)throw Error('Mapeamento incompatível.');r[k]=o[k]}return r;}
-export function compare(L,R,o){
- const left=side(L,o.ka,o.qa,'Matriz',o.steps||[]),right=side(R,o.kb,o.qb,'Filial',o.steps||[]);
- return [...new Set([...left.keys(),...right.keys()])].map(id=>{const l=left.get(id),r=right.get(id),old=l?.qty??null,n=r?.qty??null,delta=(n??0)-(old??0);return {id,name:r?.name||l?.name||id,old,new:n,delta,kind:!l?'Adicionado':!r?'Removido':delta?'Alterado':'Igual',a:l?.record??null,b:r?.record??null}})
- .filter(x=>!o.steps?.includes('altered-only')||x.kind!=='Igual');
+
+export const models = {
+  estoque: {
+    title: 'Conciliação de estoques', sides: ['Estoque matriz', 'Estoque filial'],
+    key: 'id', value: 'quantidade', unit: 'Qtd.',
+    a: 'id,produto,quantidade\n#1024,Cabo óptico 10m,240\n#1025,Conectores RJ45,1150\n#1026,Switch L2 24P,18\n#1027,Roteador Mesh V3,42\n#1028,Módulos SFP+ 10G,85',
+    b: 'id,produto,quantidade\n#1024,Cabo óptico 10m,240\n#1025,Conectores RJ45,1150\n#1026,Switch L2 24P,15\n#1027,Roteador Mesh V3,42\n#1028,Módulos SFP+ 10G,72\n#1029,Patch panel,6'
+  },
+  simulados: {
+    title: 'Resultados de simulados', sides: ['Simulado 1', 'Simulado 2'],
+    key: 'codigo', value: 'nota', unit: 'Nota',
+    a: 'codigo;disciplina;nota\nMAT;Matemática;7,5\nLPT;Português;8\nBIO;Biologia;6,5\nGEO;Geografia;7\nHIS;História;9',
+    b: 'codigo;disciplina;nota\nMAT;Matemática;8,5\nLPT;Português;8\nBIO;Biologia;8\nGEO;Geografia;6\nHIS;História;9'
+  },
+  livre: {
+    title: 'Comparação personalizada', sides: ['Fonte A', 'Fonte B'],
+    key: '', value: '', unit: 'Valor', a: '', b: ''
+  }
 }
-function side(t,key,q,label,steps){if(!key||!q||key===q||!t.headers.includes(key)||!t.headers.includes(q))throw Error(label+': escolha colunas diferentes de código e quantidade.');let m=new Map();
- t.rows.forEach((record,i)=>{let id=record[key];if(steps.includes('trim'))id=id.trim();if(steps.includes('uppercase'))id=id.toUpperCase();const raw=record[q].trim().replace(',','.');if(!id.trim())throw Error(label+': código vazio no registro '+(i+2)+'.');if(m.has(id))throw Error(label+': código duplicado “'+id+'”, registro '+(i+2)+'.');if(!/^\d+(\.\d+)?$/.test(raw)||!Number.isFinite(+raw))throw Error(label+': quantidade inválida no registro '+(i+2)+'.');m.set(id,{qty:+raw,record,name:record.produto||record.Produto||record.nome||record.Nome||id})});return m;
+
+export const rules = {
+  trim: 'Remover espaços nas pontas da chave',
+  uppercase: 'Converter a chave para maiúsculas',
+  'altered-only': 'Incluir somente diferenças no resultado'
 }
-const escapeCell=x=>'"'+String(x??'').replace(/^[\t\r\n ]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
-export function report(rows){return '\uFEFFID;Produto;Matriz;Filial;Diferença;Status\r\n'+rows.map(r=>[escapeCell(r.id),escapeCell(r.name),r.old??'',r.new??'',r.delta,escapeCell(r.kind)].join(';')).join('\r\n')}
-export const sampleLeft='id,produto,quantidade\n#1024,Cabos Ópticos 10m,240\n#1025,Conectores RJ45,1150\n#1026,Switch L2 24P,18\n#1027,Roteador Mesh V3,42\n#1028,Módulos SFP+ 10G,85';
-export const sampleRight='id,produto,quantidade\n#1024,Cabos Ópticos 10m,240\n#1025,Conectores RJ45,1150\n#1026,Switch L2 24P,15\n#1027,Roteador Mesh V3,42\n#1028,Módulos SFP+ 10G,72\n#1029,Patch Panel,6';
+export const fields = ['ka', 'qa', 'kb', 'qb']
+export function defaults(model) {
+  const {key, value} = models[model]
+  return {ka: key, kb: key, qa: value, qb: value, steps: ['trim']}
+}
+
+function steps(list) {
+  if (!Array.isArray(list) || list.some(k => typeof k !== 'string' || !Object.hasOwn(rules, k))) {
+    throw new Error('Regras desconhecidas. Confira a receita ou importe sem ela.')
+  }
+  return [...new Set(list)]
+}
+
+// Nomes de coluna podem conter dados pessoais. Só salvamos posições (a partir de 1).
+export function recipe({model, a, b, opts}) {
+  if (!Object.hasOwn(models, model)) throw new Error('Modelo desconhecido.')
+  const columns = fields.map((k, i) => (i < 2 ? a : b).headers.indexOf(opts[k]) + 1)
+  if (columns.includes(0) || columns[0] === columns[1] || columns[2] === columns[3]) {
+    throw new Error('Selecione chaves e valores distintos.')
+  }
+  return {format:'fora-workflow/2', model, columns, steps: steps(opts.steps)}
+}
+
+export function readRecipe(raw, a, b) {
+  function invalid() { throw new Error('Receita inválida. Selecione um JSON do Fora do Script ou retire a receita.') }
+  let data
+  try { data = JSON.parse(raw.replace(/^\uFEFF/, '')) } catch { invalid() }
+  if (!data || typeof data !== 'object') invalid()
+  const opts = {steps: steps(data.steps)}
+  if (data.format === 'fora-workflow/1') {
+    for (const k of fields) {
+      if (typeof data[k] !== 'string' || !data[k] || data[k].length > 200) invalid()
+      opts[k] = data[k]
+    }
+    return {model: 'livre', opts}
+  }
+  const {model, columns} = data
+  if (data.format !== 'fora-workflow/2' || typeof model !== 'string' || !Object.hasOwn(models, model) ||
+      !Array.isArray(columns) || columns.length !== 4 || columns.some(i => !Number.isInteger(i) || i < 1 || i > 200)) invalid()
+  fields.forEach((k, i) => { opts[k] = (i < 2 ? a : b).headers[columns[i] - 1] || '' })
+  return {model, opts}
+}
+
+function side(table, key, quantity, label, opts) {
+  for (const field of [key, quantity]) {
+    if (!field || !table.headers.includes(field)) {
+      throw new Error(label + ' • ' + (field ? 'Coluna “' + field + '” ausente. ' : '') + 'Selecione a coluna correspondente ou corrija o cabeçalho.')
+    }
+  }
+  if (key === quantity) throw new Error(label + ' • Escolha colunas diferentes para a chave e o valor.')
+  const index = new Map()
+  const name = table.headers.find(h => /^(produto|disciplina|nome|item|descri[cç][aã]o)$/i.test(h) && h !== quantity)
+  table.rows.forEach((record, i) => {
+    const number = table.numbers[i]
+    let id = record[key]
+    if (opts.steps.includes('trim')) id = id.trim()
+    if (opts.steps.includes('uppercase')) id = id.toUpperCase()
+    if (!id.trim()) throw new Error(label + ' • Chave vazia no registro ' + number + '. Preencha “' + key + '”.')
+    if (index.has(id)) {
+      throw new Error(label + ' • Chave duplicada “' + id.slice(0,80) + '” nos registros ' +
+        index.get(id).number + ' e ' + number + '. Corrija um código, escolha outra chave ou confira as regras de espaços e maiúsculas.')
+    }
+    const raw = record[quantity].trim().replace(',', '.')
+    const [whole, frac = ''] = raw.split('.')
+    const units = Number(whole + frac.padEnd(6, '0'))
+    if (!/^\d+(\.\d{1,6})?$/.test(raw) || !Number.isSafeInteger(units) || units > 9e15) {
+      throw new Error(label + ' • Valor inválido em “' + quantity + '”, registro ' + number +
+        '. Use um número de 0 a 9 bilhões, sem separador de milhar e com até 6 casas decimais.')
+    }
+    index.set(id, {units, record, number, name: name ? record[name] : ''})
+  })
+  return index
+}
+
+export function compare(a, b, opts, model = 'livre') {
+  const [left, right] = models[model].sides
+  const from = side(a, opts.ka, opts.qa, left, opts)
+  const to = side(b, opts.kb, opts.qb, right, opts)
+  const rows = []
+  // A diferença é feita em inteiros para evitar resíduos como 0,3 − 0,2 = 0,0999…
+  for (const id of new Set([...from.keys(), ...to.keys()])) {
+    const l = from.get(id), r = to.get(id)
+    const delta = ((r?.units ?? 0) - (l?.units ?? 0)) / 1e6
+    const kind = !l ? 'Adicionado' : !r ? 'Removido' : delta ? 'Alterado' : 'Igual'
+    if (opts.steps.includes('altered-only') && kind === 'Igual') continue
+    rows.push({
+      id, name: r?.name || l?.name || id, nameA:l?.name, nameB:r?.name, kind, delta,
+      old: l ? l.units / 1e6 : null, new: r ? r.units / 1e6 : null,
+      a: l?.record, b: r?.record, lineA: l?.number, lineB: r?.number
+    })
+  }
+  return rows
+}
+
+const safe = text => '"' + String(text).replace(/^[\s\u0000-\u001f]*[=+@-]/, match => "'" + match).replace(/"/g, '""') + '"'
+const decimal = n => n === null ? '' : String(n).replace('.', ',')
+export function report(rows, model = 'estoque') {
+  const [left, right] = models[model].sides
+  const header = ['Chave','Descrição',left,right,'Diferença','Status','Registro A','Registro B']
+  return '\uFEFF' + header.join(';') + '\r\n' + rows.map(r =>
+    [safe(r.id),safe(r.name),decimal(r.old),decimal(r.new),decimal(r.delta),safe(r.kind),r.lineA,r.lineB].join(';')
+  ).join('\r\n')
+}
